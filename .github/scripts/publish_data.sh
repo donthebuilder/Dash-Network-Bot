@@ -145,6 +145,13 @@ ODDS_KEEP=120
 ML_PRICES_GLOB="moneyline_prices_20*.json"
 ML_PRICES_KEEP=200
 
+# NFL graded weeks (2026-09-05), one file per week: nfl_results_2026_w03.json.
+# Same reason as GRADED_JSON_GLOB -- nfl_results.json is rewritten every
+# grading pass, and without these the football record could only ever be the
+# last run. ~100 KB a week; 60 keeps three seasons.
+NFL_RESULTS_GLOB="nfl_results_20*.json"
+NFL_RESULTS_KEEP=60
+
 # MODEL FOUNDATION (2026-08-21, Tasks 4 & 5). Two append-only logs, same
 # accumulate-and-cap treatment as GRADED/ODDS above -- carry_forward()'s
 # trim loop already generalizes over a list of (glob, keep) pairs, so this
@@ -278,6 +285,7 @@ stage_local() {
            "$SRC"/data/$GRADED_JSON_GLOB "$SRC"/data/current/$GRADED_JSON_GLOB \
            "$SRC"/data/$ODDS_GLOB "$SRC"/data/current/$ODDS_GLOB \
            "$SRC"/data/$ML_PRICES_GLOB "$SRC"/data/current/$ML_PRICES_GLOB \
+           "$SRC"/data/$NFL_RESULTS_GLOB "$SRC"/data/current/$NFL_RESULTS_GLOB \
            "$SRC"/data/$PRED_LOG_GLOB "$SRC"/data/current/$PRED_LOG_GLOB \
            "$SRC"/data/$OUTCOME_LOG_GLOB "$SRC"/data/current/$OUTCOME_LOG_GLOB \
            "$SRC"/data/$POR_LOG_GLOB "$SRC"/data/current/$POR_LOG_GLOB; do
@@ -323,7 +331,7 @@ carry_forward() {
   # glob matched nothing and the script died trying to count zero files.
   # find exits 0 on no matches.
   for spec in "$GRADED_GLOB:$GRADED_KEEP" "$GRADED_JSON_GLOB:$GRADED_KEEP" "$ODDS_GLOB:$ODDS_KEEP" \
-              "$ML_PRICES_GLOB:$ML_PRICES_KEEP" \
+              "$ML_PRICES_GLOB:$ML_PRICES_KEEP" "$NFL_RESULTS_GLOB:$NFL_RESULTS_KEEP" \
               "$PRED_LOG_GLOB:$PRED_LOG_KEEP" "$OUTCOME_LOG_GLOB:$OUTCOME_LOG_KEEP" \
               "$POR_LOG_GLOB:$POR_LOG_KEEP"; do
     glob="${spec%:*}"; keep="${spec##*:}"

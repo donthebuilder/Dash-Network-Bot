@@ -172,11 +172,23 @@ def main() -> int:
     ap.add_argument("--prefix", type=str, default="")
     a = ap.parse_args()
 
+    # THE WEEK BEING GRADED IS THE CARD'S WEEK. The scheduled workflow passes
+    # no --week, and until 2026-09-05 this returned 2 here -- so from the first
+    # regular-season run onward nothing would ever have been graded. The card
+    # this run just wrote carries its week; that is the week its rungs were
+    # promised for, so that is the week to grade. ESPN's current week is the
+    # fallback for a run with no card, then the calendar.
+    card_week = None
+    try:
+        cp0 = Path(a.card)
+        if cp0.exists():
+            card_week = (json.loads(cp0.read_text()) or {}).get("week")
+    except Exception:
+        card_week = None
+    if a.mode == "week" and not a.week:
+        a.week = int(card_week) if card_week else nfl_espn.resolve_week(a.season, None)
     print(f"grading {a.mode} · season {a.season}" + (f" · week {a.week}" if a.week else ""))
     if a.mode == "week":
-        if not a.week:
-            print("--week is required in week mode")
-            return 2
         lines = _reg_lines(a.season, a.week)
     else:
         lines = _pre_lines(a.season, a.week)
@@ -210,16 +222,39 @@ def main() -> int:
         "graded_at_human": now.strftime("%b %-d, %-I:%M %p UTC"),
         "bars": {k: m["bar"] for k, m in MODELS.items()},
         # Every player who recorded a line — see the module docstring.
-        "lines": {pid: {k: v for k, v in vals.items() if v} for pid, vals in actual.items()},
+        #
+        # ZERO IS A VALUE (2026-09-05). This used to be `if v`, which dropped a
+        # market whose actual was exactly 0 -- and 0 is the ONLY way to miss the
+        # TD bar of 1. Every published TD line was >= 1, so TD could never be
+        # graded a miss: a man who played and scored nothing looked identical
+        # to a man who never dressed. The site's Accountability tab has carried
+        # a caveat about this since 08-24. Now a played-but-zero line is 0 and
+        # only a player with no line at all is absent (void).
+        "lines": {pid: {k: v for k, v in vals.items() if v is not None} for pid, vals in actual.items()},
         "names": {str(r["player_id"]): r["name"] for r in lines.iter_rows(named=True)},
         "card": graded,
         "totals": totals,
     }
 
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+    body = json.dumps(payload, separators=(",", ":"))
     dest = out / f"{a.prefix}results.json"
-    dest.write_text(json.dumps(payload, separators=(",", ":")))
+    dest.write_text(body)
     print(f"wrote {dest} ({dest.stat().st_size / 1024:.0f} KB)")
+    # THE ARCHIVE (2026-09-05). results.json is overwritten every grading pass,
+    # so the site could only ever show the last run -- no week picker, no
+    # season-to-date record. This is the MLB shape (graded_results_<date>.json,
+    # accumulated on the data branch by publish_data.sh's carry_forward and
+    # harvested by the browser): one file per graded week under a name the
+    # site can guess. Rewritten in place on every pass of the same week, so
+    # the Thursday-night grade and the Monday-night grade land in one file
+    # and the last one wins. Preseason weeks get a `p` so they never collide
+    # with the regular season's.
+    if a.week:
+        tag = f"{'p' if a.mode == 'preseason' else 'w'}{int(a.week):02d}"
+        arch = out / f"{a.prefix}results_{a.season}_{tag}.json"
+        arch.write_text(body)
+        print(f"wrote {arch}")
     for k, t in totals.items():
         if t["n"]:
             print(f"  {k:<9} {t['hit']}/{t['n']}  {t['pct']:.0f}%"
