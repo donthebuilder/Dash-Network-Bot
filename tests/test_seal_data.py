@@ -143,11 +143,59 @@ def test_run_logs_sealed_only_while_live(tmp_path):
         assert not sealed_data.is_sealed_name(n), n
 
 
+def test_week_and_dated_records_sealed_only_while_live(tmp_path):
+    """2026-11-29: the week's graded card / graded calls and the dated slate copy named unplayed men in plain text."""
+    key = secrets.token_hex(64)
+    marker = "nfl_prediction_log_2026-wk12.202108Z.gha-1.jsonl"          # what makes week 12 the live week
+    live = ["nfl_results.json", "nfl_results_2026_w12.json", "nfl_game_calls_graded_2026_w12.json",
+            "slate_2026-11-10_slim.json", "slate_2026-11-11_slim.json"]
+    past = ["nfl_results_2026_w11.json", "nfl_game_calls_graded_2026_w11.json", "nfl_results_2026_w01.json", "slate_2026-11-09_slim.json"]
+    plain = ["nfl_results_2026_p01.json", "nfl_game_calls_totals_2026.json", "graded_results_2026-11-10.json", "nfl_logs.json"]
+    for n in [marker] + live + past + plain:
+        (tmp_path / n).write_text('{"TEST": "' + n + '"}\n')
+    (tmp_path / (past[0] + ".sealed")).write_text("DSEAL1.was-live")       # last week, sealed while it was live: back to plain
+    r = _run(f'source "{SCRIPT}"; SEAL_CUTOFF=2026-11-10 seal_tree "{tmp_path}"', key, tmp_path)
+    assert r.returncode == 0, r.stderr
+    names = {p.name for p in tmp_path.iterdir()}
+    for n in live:
+        assert n + ".sealed" in names and n not in names, n
+    for n in past + plain:
+        assert n in names and n + ".sealed" not in names, n
+    # a second publish of the same tree changes nothing
+    before = {p.name: p.read_bytes() for p in tmp_path.iterdir()}
+    for n in [marker] + live:
+        (tmp_path / n).write_text('{"TEST": "' + n + '"}\n')
+    _run(f'source "{SCRIPT}"; SEAL_CUTOFF=2026-11-10 seal_tree "{tmp_path}"', key, tmp_path)
+    assert {p.name: p.read_bytes() for p in tmp_path.iterdir()} == before
+    # no key: the live week's card is never published plain
+    (tmp_path / "nfl_results_2026_w12.json").write_text("{}")
+    r = _run(f'source "{SCRIPT}"; SEAL_CUTOFF=2026-11-10 seal_tree "{tmp_path}"', None, tmp_path)
+    assert r.returncode != 0
+    import sys
+    sys.path.insert(0, str(SCRIPT.parent.parent.parent / "bots"))
+    import sealed_data
+    for n in live + past:
+        assert sealed_data.is_sealed_name(n), n        # a reader asks for the sealed copy first, plain on a 404
+    for n in plain:
+        assert not sealed_data.is_sealed_name(n), n
+
+
+def test_no_run_log_on_the_branch_means_no_live_week(tmp_path):
+    """Offseason: with no nfl_prediction_log there is no live week, so every week file is a finished one and stays plain."""
+    key = secrets.token_hex(64)
+    for n in ["nfl_results_2026_w18.json", "nfl_game_calls_graded_2026_w18.json"]:
+        (tmp_path / n).write_text('{"TEST": 1}\n')
+    r = _run(f'source "{SCRIPT}"; SEAL_CUTOFF=2027-02-01 seal_tree "{tmp_path}"', key, tmp_path)
+    assert r.returncode == 0, r.stderr
+    assert {p.name for p in tmp_path.iterdir()} == {"nfl_results_2026_w18.json", "nfl_game_calls_graded_2026_w18.json"}
+
+
 if __name__ == "__main__":   # tests.yml runs each file as a script
     import tempfile
     for fn in (test_round_trip_and_same_bytes, test_changed_or_wrong_key_is_refused,
                test_only_listed_files_and_orphans, test_no_key_never_publishes_a_listed_file,
-               test_run_logs_sealed_only_while_live):
+               test_run_logs_sealed_only_while_live, test_week_and_dated_records_sealed_only_while_live,
+               test_no_run_log_on_the_branch_means_no_live_week):
         with tempfile.TemporaryDirectory() as d:
             fn(Path(d))
     print("test_seal_data: ok")

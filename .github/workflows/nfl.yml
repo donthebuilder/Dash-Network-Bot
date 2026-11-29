@@ -20,6 +20,10 @@ on:
     - cron: "3 21 * * 4"    # Thu 2pm PHX  — TNF lock
     - cron: "33 5 * * 5"    # Thu 10:30pm PHX — grade TNF (11-05: was 4:33Z, ~8 min after a TNF final in EST)
     - cron: "3 23 * * 5"    # Fri 4pm PHX  — official Q/D/O designations
+    # A FRIDAY GAME HAD NO GRADE SLOT (2026-11-29): the Black Friday game sat pending until Sunday night, and so did every pick on
+    # it (the site's Double, its total, 18 touchdown rows). The league's stat file lands overnight, so the slot is Saturday morning.
+    # November and December only: Black Friday, and a Christmas that falls on a Friday. Nine runs a year.
+    - cron: "3 15 * 11,12 6"  # Sat 8am PHX — grade a Friday game
     # ── Sunday ──
     - cron: "3 15 * * 0"    # Sun 8am PHX  — main slate build
     - cron: "33 18 * * 0"   # Sun 11:30am PHX — inactives, 90 min before the 1pm ET wave
@@ -419,6 +423,7 @@ jobs:
         if: steps.lock.outcome == 'failure'
         run: echo "::error::the card lock failed -- grading skipped this run so the live (possibly post-kickoff) card is never graded"
       - name: Grade the card
+        id: grade
         if: steps.lock.outcome != 'failure'
         continue-on-error: true
         working-directory: bots/nfl
@@ -454,8 +459,13 @@ jobs:
       # secret (insert-only: a graded row is never rewritten). Grading runs only
       # (TNF grade, Sunday final grade, Monday night close -- 11-05: MNF TDs waited till Friday --, manual), so it adds no polling.
       # The script refuses to write if its grade disagrees with the bot's own graded calls.
+      # 2026-11-29: PENDING IS NOT A DISAGREEMENT. This step read the branch's graded calls (one run old), found two called men still
+      # pending there, counted them as disagreements and refused to write anything; under continue-on-error the run stayed green and the
+      # site graded no touchdown row of week 12. Now: it reads THIS run's graded calls first, holds back only a game the bot has not graded
+      # yet, and a real refusal turns the run red in the last step below (after the publish, so one bad grade never blocks the slate).
       - name: TD board log
-        if: github.event.schedule == '3 7 * * 1' || github.event.schedule == '33 6 * * 2' || github.event.schedule == '33 5 * * 5' || github.event_name == 'workflow_dispatch'
+        id: tdlog
+        if: github.event.schedule == '3 7 * * 1' || github.event.schedule == '33 6 * * 2' || github.event.schedule == '33 5 * * 5' || github.event.schedule == '3 15 * 11,12 6' || github.event_name == 'workflow_dispatch'
         continue-on-error: true
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
@@ -501,3 +511,12 @@ jobs:
         env:
           DATA_SEAL_KEY: ${{ secrets.DATA_SEAL_KEY }}   # seal_data.sh: sealed copies of the files that name tonight's calls (2026-11-09)
         run: bash .github/scripts/publish_data.sh "NFL slate"
+
+      # NOT A QUIET GREEN (2026-11-29). The two grading steps above run under continue-on-error so a bad grade never stops the slate
+      # from publishing. Until now that also meant nobody heard about it: the run was green. This is the last step, after the publish:
+      # if either one failed, the run fails and GitHub mails the owner.
+      - name: Say a grading step failed
+        if: always() && (steps.grade.outcome == 'failure' || steps.tdlog.outcome == 'failure')
+        run: |
+          echo "::error::grading did not finish: card grade=${{ steps.grade.outcome }}, TD board log=${{ steps.tdlog.outcome }}. The slate was published; the grade it names was not written. Read that step's log."
+          exit 1

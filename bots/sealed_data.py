@@ -31,11 +31,14 @@ SEALED_RE = re.compile(
     r"|pair_builder_latest\.json|nfl_pick_lock\.json|pick_lock\.json|nhl_board_latest\.json|nba_board_latest\.json"
     r"|nba_first_board_latest\.json|(nhl|nba)_sim_latest\.json|nfl_(next_)?picks_[0-9]{4}_w[0-9]{2}\.json|nfl_td_log_[0-9]{4}\.jsonl"
     r"|nfl_game_calls_log_[0-9]{4}_w[0-9]{2}\.jsonl|por_rows_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl"
-    r"|(today|tomorrow)\.txt|results_live\.txt|moonshot_v4_latest\.json|mlb_board_latest\.json)$"
+    r"|(today|tomorrow)\.txt|results_live\.txt|moonshot_v4_latest\.json|mlb_board_latest\.json|nfl_results\.json)$"
 )
 # Run logs are sealed only while their game is still ahead (seal_data.sh log_is_live); an older one is plain. A reader
 # cannot tell which from the name, so it asks for the sealed copy first and takes the plain one on a 404.
 LOG_RE = re.compile(r"^(nfl_(next_)?(prediction|signal)_log|prediction_log)_.*\.jsonl$")
+# The week's graded card and graded game calls, and the dated copy of the daily slate (2026-11-29): sealed only while the week or the day is
+# still live (seal_data.sh rec_is_live), plain once it is finished. Same rule for a reader: the sealed copy first, the plain one on a 404.
+REC_RE = re.compile(r"^((nfl_results|nfl_game_calls_graded)_[0-9]{4}_w[0-9]{2}\.json|slate_[0-9]{4}-[0-9]{2}-[0-9]{2}_slim\.json)$")
 MAGIC = b"DSEAL1."
 
 
@@ -45,7 +48,7 @@ class SealError(RuntimeError):
 
 def is_sealed_name(name: str) -> bool:
     base = name.rsplit("/", 1)[-1]
-    return bool(SEALED_RE.match(base) or LOG_RE.match(base))
+    return bool(SEALED_RE.match(base) or LOG_RE.match(base) or REC_RE.match(base))
 
 
 def sealed_url(url: str) -> str:
