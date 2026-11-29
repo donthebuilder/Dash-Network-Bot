@@ -1,0 +1,529 @@
+{
+ "about": "THE SHARED SEAL LIST (2026-11-29). Byte-identical in both repos: site scripts/fixtures/seal-cases.json, bot tests/fixtures/seal_cases.json. Each repo runs every case through its own lists (site lib/data/sealed.js sealClass, bot bots/sealed_data.py seal_class). Classes: always | while_live | plain | unclassified (the bot seals an unclassified file by default). A case changes in BOTH repos in the same sitting; both pin this file sha256. Names starting TEST_ are test data.",
+ "cases": [
+  {
+   "name": "TEST_brand_new_board.json",
+   "class": "unclassified"
+  },
+  {
+   "name": "TEST_nfl_secret_calls_latest.json",
+   "class": "unclassified"
+  },
+  {
+   "name": "TEST_notes.txt",
+   "class": "unclassified"
+  },
+  {
+   "name": "archive_health.txt",
+   "class": "plain"
+  },
+  {
+   "name": "autopsy_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "backtest_summary.json",
+   "class": "plain"
+  },
+  {
+   "name": "bat_tracking_probe.txt",
+   "class": "plain"
+  },
+  {
+   "name": "comeback_board.json",
+   "class": "plain"
+  },
+  {
+   "name": "context_pack_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "context_validation.json",
+   "class": "plain"
+  },
+  {
+   "name": "eval_report.json",
+   "class": "plain"
+  },
+  {
+   "name": "fence_board.json",
+   "class": "plain"
+  },
+  {
+   "name": "graded_results_2026-04-16.json",
+   "class": "plain"
+  },
+  {
+   "name": "graded_results_2026-04-16.txt",
+   "class": "plain"
+  },
+  {
+   "name": "hr_companion_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "leak_scan.json",
+   "class": "plain"
+  },
+  {
+   "name": "mlb_board_latest.json",
+   "class": "always"
+  },
+  {
+   "name": "moneyball_backtest.json",
+   "class": "plain"
+  },
+  {
+   "name": "moneyline_board.json",
+   "class": "plain"
+  },
+  {
+   "name": "moneyline_prices_2026-09-05.json",
+   "class": "plain"
+  },
+  {
+   "name": "moneyline_prices_index.json",
+   "class": "plain"
+  },
+  {
+   "name": "moonshot_v4_latest.json",
+   "class": "always"
+  },
+  {
+   "name": "nba_board_latest.json",
+   "class": "always"
+  },
+  {
+   "name": "nba_first_board_latest.json",
+   "class": "always"
+  },
+  {
+   "name": "nba_odds_2026-10-16.json",
+   "class": "plain"
+  },
+  {
+   "name": "nba_odds_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "nba_odds_status.json",
+   "class": "plain"
+  },
+  {
+   "name": "nba_sim_latest.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_fantasy_stats.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_fantasy_stats_2026_w09.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_field_ARI.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_game_calls.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_game_calls_graded_2026_w04.json",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_game_calls_graded_2026_w12.json",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_game_calls_graded_2027_p02.json",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_game_calls_log_2026_w04.jsonl",
+   "class": "always"
+  },
+  {
+   "name": "nfl_game_calls_log_2026_w12.jsonl",
+   "class": "always"
+  },
+  {
+   "name": "nfl_game_calls_totals_2026.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_lanes_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_logs.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_matchup.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_matchup_extra.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_matchup_prev.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_matchup_week_2026_w05.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_meta.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_next_game_calls.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_next_logs.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_next_matchup.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_next_picks.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_next_picks_2026_w04.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_next_picks_2026_w13.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_next_prediction_log_2026-wk12.040559Z.gha-44455841930.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_next_prediction_log_2026-wk13.20261129T150000Z.gha-1.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_next_week.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_odds_2026-10-16.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_odds_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_odds_probe.txt",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_odds_status.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_outcome_log_2026-09-01.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_outcome_log_2026-11-29.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_pick_lock.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_picks.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_picks_2026_w01.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_picks_2026_w12.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_por_log_2026_w02.jsonl",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_prediction_log_2026-08-24.074948Z.gha-32703267264.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_prediction_log_2026-wk01.003816Z.gha-34070417378.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_prediction_log_2026-wk12.20261129T150000Z.gha-1.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_preplay_pools_2026.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_report_card.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_results.json",
+   "class": "always"
+  },
+  {
+   "name": "nfl_results_2026_w01.json",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_results_2026_w12.json",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_results_2027_p01.json",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_roster.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_signal_audit.json",
+   "class": "plain"
+  },
+  {
+   "name": "nfl_signal_log_2026-wk03.005911Z.gha-35940865647.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_signal_log_2026-wk12.20261129T150000Z.gha-1.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "nfl_td_log_2026.jsonl",
+   "class": "always"
+  },
+  {
+   "name": "nfl_week.json",
+   "class": "always"
+  },
+  {
+   "name": "nhl_board_latest.json",
+   "class": "always"
+  },
+  {
+   "name": "nhl_odds_2026-10-16.json",
+   "class": "plain"
+  },
+  {
+   "name": "nhl_odds_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "nhl_odds_status.json",
+   "class": "plain"
+  },
+  {
+   "name": "nhl_sim_latest.json",
+   "class": "always"
+  },
+  {
+   "name": "not_scored_today.json",
+   "class": "plain"
+  },
+  {
+   "name": "not_scored_tomorrow.json",
+   "class": "plain"
+  },
+  {
+   "name": "odds_2026-08-15.json",
+   "class": "plain"
+  },
+  {
+   "name": "odds_history.json",
+   "class": "plain"
+  },
+  {
+   "name": "odds_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "odds_probe.txt",
+   "class": "plain"
+  },
+  {
+   "name": "odds_status.json",
+   "class": "plain"
+  },
+  {
+   "name": "outcome_log_2026-08-20.jsonl",
+   "class": "plain"
+  },
+  {
+   "name": "pair_builder_latest.json",
+   "class": "always"
+  },
+  {
+   "name": "pair_history_summary.json",
+   "class": "plain"
+  },
+  {
+   "name": "pairhist_v2_mlb.json",
+   "class": "plain"
+  },
+  {
+   "name": "pairhist_v2_nba.json",
+   "class": "plain"
+  },
+  {
+   "name": "pairhist_v2_nfl.json",
+   "class": "plain"
+  },
+  {
+   "name": "pairhist_v2_nhl.json",
+   "class": "plain"
+  },
+  {
+   "name": "pick_changes.json",
+   "class": "always"
+  },
+  {
+   "name": "pick_lock.json",
+   "class": "always"
+  },
+  {
+   "name": "pick_matrix.json",
+   "class": "plain"
+  },
+  {
+   "name": "playoff_odds.json",
+   "class": "plain"
+  },
+  {
+   "name": "por_log_2026-08-21.jsonl",
+   "class": "plain"
+  },
+  {
+   "name": "por_rows_2026-08-21.jsonl",
+   "class": "always"
+  },
+  {
+   "name": "por_rows_2026-11-29.jsonl",
+   "class": "always"
+  },
+  {
+   "name": "precision_study.json",
+   "class": "plain"
+  },
+  {
+   "name": "precision_study.txt",
+   "class": "plain"
+  },
+  {
+   "name": "prediction_log_2026-09-27.012806Z.gha-36365977322.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "prediction_log_2026-10-28.20261028T120000Z.gha-1.jsonl",
+   "class": "while_live"
+  },
+  {
+   "name": "repairs_2026-09-05.jsonl",
+   "class": "plain"
+  },
+  {
+   "name": "results_final.json",
+   "class": "plain"
+  },
+  {
+   "name": "results_final.txt",
+   "class": "plain"
+  },
+  {
+   "name": "results_live.json",
+   "class": "always"
+  },
+  {
+   "name": "results_live.txt",
+   "class": "always"
+  },
+  {
+   "name": "rosters_mlb.json",
+   "class": "plain"
+  },
+  {
+   "name": "runs_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "season_memory.json",
+   "class": "plain"
+  },
+  {
+   "name": "slate_2026-10-12_slim.json",
+   "class": "while_live"
+  },
+  {
+   "name": "slate_2026-11-29_slim.json",
+   "class": "while_live"
+  },
+  {
+   "name": "stats_probe.json",
+   "class": "plain"
+  },
+  {
+   "name": "stats_probe.txt",
+   "class": "plain"
+  },
+  {
+   "name": "team_board_nba_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "team_board_nfl_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "team_board_nhl_latest.json",
+   "class": "plain"
+  },
+  {
+   "name": "today.txt",
+   "class": "always"
+  },
+  {
+   "name": "today_run_meta.json",
+   "class": "plain"
+  },
+  {
+   "name": "today_slim.json",
+   "class": "always"
+  },
+  {
+   "name": "tomorrow.txt",
+   "class": "always"
+  },
+  {
+   "name": "tomorrow_run_meta.json",
+   "class": "plain"
+  },
+  {
+   "name": "tomorrow_slim.json",
+   "class": "always"
+  }
+ ]
+}
