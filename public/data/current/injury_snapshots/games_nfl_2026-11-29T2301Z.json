@@ -1,0 +1,192 @@
+[
+ {
+  "sport": "nfl",
+  "game_id": "401873093",
+  "start_utc": "2026-11-29T21:05Z",
+  "status": "In Progress",
+  "sides": {
+   "home": {
+    "team": "LAC",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "NE",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873092",
+  "start_utc": "2026-11-29T21:25Z",
+  "status": "In Progress",
+  "sides": {
+   "home": {
+    "team": "ARI",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "WSH",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873091",
+  "start_utc": "2026-11-29T21:25Z",
+  "status": "Halftime",
+  "sides": {
+   "home": {
+    "team": "SF",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "SEA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873087",
+  "start_utc": "2026-11-29T18:00Z",
+  "status": "Final",
+  "sides": {
+   "home": {
+    "team": "CIN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "NO",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873088",
+  "start_utc": "2026-11-29T18:00Z",
+  "status": "Final",
+  "sides": {
+   "home": {
+    "team": "IND",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "NYG",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873089",
+  "start_utc": "2026-11-29T18:00Z",
+  "status": "Final",
+  "sides": {
+   "home": {
+    "team": "MIA",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "NYJ",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873084",
+  "start_utc": "2026-11-29T18:00Z",
+  "status": "Final",
+  "sides": {
+   "home": {
+    "team": "MIN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "ATL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873090",
+  "start_utc": "2026-11-29T18:00Z",
+  "status": "Final",
+  "sides": {
+   "home": {
+    "team": "JAX",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "TEN",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873085",
+  "start_utc": "2026-11-29T18:00Z",
+  "status": "Final",
+  "sides": {
+   "home": {
+    "team": "HOU",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BAL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873086",
+  "start_utc": "2026-11-30T01:20Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CLE",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "LV",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CLE -6",
+  "total": 37.5
+ }
+]
