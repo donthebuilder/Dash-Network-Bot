@@ -148,8 +148,11 @@ def test_week_and_dated_records_sealed_only_while_live(tmp_path):
     key = secrets.token_hex(64)
     marker = "nfl_prediction_log_2026-wk12.202108Z.gha-1.jsonl"          # what makes week 12 the live week
     live = ["nfl_results.json", "nfl_results_2026_w12.json", "nfl_game_calls_graded_2026_w12.json",
-            "slate_2026-11-10_slim.json", "slate_2026-11-11_slim.json"]
-    past = ["nfl_results_2026_w11.json", "nfl_game_calls_graded_2026_w11.json", "nfl_results_2026_w01.json", "slate_2026-11-09_slim.json"]
+            "slate_2026-11-10_slim.json", "slate_2026-11-11_slim.json",
+            # the NFL outcome log carries the whole week's card: sealed while within 8 days of the cutoff (2026-11-29)
+            "nfl_outcome_log_2026-11-03.jsonl", "nfl_outcome_log_2026-11-10.jsonl"]
+    past = ["nfl_results_2026_w11.json", "nfl_game_calls_graded_2026_w11.json", "nfl_results_2026_w01.json", "slate_2026-11-09_slim.json",
+            "nfl_outcome_log_2026-11-02.jsonl"]
     plain = ["nfl_results_2026_p01.json", "nfl_game_calls_totals_2026.json", "graded_results_2026-11-10.json", "nfl_logs.json"]
     for n in [marker] + live + past + plain:
         (tmp_path / n).write_text('{"TEST": "' + n + '"}\n')
@@ -225,3 +228,11 @@ def test_the_mlb_sheets_and_boards_that_name_picks_are_sealed(tmp_path):
         (tmp_path / name).write_text("THE FOUR\n")
     r = _run(f'source "{SCRIPT}"; seal_tree "{tmp_path}"', "", tmp_path)
     assert r.returncode != 0, "a job with no key published a listed MLB file"
+
+
+def test_the_archive_waits_for_a_sealed_file_to_go_plain():
+    """2026-11-29: bbe-history is public and writes a file once; it copied the live week's outcome log in plain. A name with a .sealed twin on the
+    data branch is still live and is skipped until the seal rule puts it back to plain."""
+    yml = (SCRIPT.parent.parent / "workflows" / "archive-accumulating.yml").read_text()
+    assert 'grep -qxF "$path.sealed" /tmp/names && continue' in yml
+    assert yml.index('grep -qxF "$path.sealed"') < yml.index('git show "origin/data:$path"')
