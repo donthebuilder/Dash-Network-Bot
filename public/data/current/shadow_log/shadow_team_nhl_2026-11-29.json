@@ -1,0 +1,1 @@
+{"date": "2026-11-29", "sport": "nhl", "games": {"VAN@BOS": {"espn_id": "401892824", "home": "BOS", "away": "VAN", "start": "2026-11-29T22:00Z", "status": "Scheduled", "model_spread_home": -1.4, "model_p_home": 0.7087, "book_spread_home": null, "book_total": 6.5, "gap_pts": null, "history_games": 267, "model_version": "nhl_team_v1"}}}
