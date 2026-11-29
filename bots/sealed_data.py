@@ -38,7 +38,8 @@ SEALED_RE = re.compile(
 LOG_RE = re.compile(r"^(nfl_(next_)?(prediction|signal)_log|prediction_log)_.*\.jsonl$")
 # The week's graded card and graded game calls, and the dated copy of the daily slate (2026-11-29): sealed only while the week or the day is
 # still live (seal_data.sh rec_is_live), plain once it is finished. Same rule for a reader: the sealed copy first, the plain one on a 404.
-REC_RE = re.compile(r"^((nfl_results|nfl_game_calls_graded)_[0-9]{4}_w[0-9]{2}\.json|slate_[0-9]{4}-[0-9]{2}-[0-9]{2}_slim\.json)$")
+# 2026-11-29: nfl_outcome_log_<date>.jsonl carries the whole week's card; sealed while within 8 days of the cutoff (seal_data.sh rec_is_live).
+REC_RE = re.compile(r"^((nfl_results|nfl_game_calls_graded)_[0-9]{4}_w[0-9]{2}\.json|slate_[0-9]{4}-[0-9]{2}-[0-9]{2}_slim\.json|nfl_outcome_log_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl)$")
 MAGIC = b"DSEAL1."
 
 

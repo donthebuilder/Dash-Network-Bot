@@ -55,9 +55,17 @@ log_is_live() {   # name live_week cutoff
 #   slate_<YYYY-MM-DD>_slim.json                                             while the date is yesterday (Phoenix) or later
 # A finished week or day goes back to plain (it is the graded record) and its sealed copy is dropped. With no run log on the branch there is
 # no live week, so a week file is a finished one.
-REC_RE='^((nfl_results|nfl_game_calls_graded)_[0-9]{4}_w[0-9]{2}\.json|slate_[0-9]{4}-[0-9]{2}-[0-9]{2}_slim\.json)$'
-rec_is_live() {   # name live_week cutoff
+# THE NFL OUTCOME LOG (2026-11-29, found by the site's branch scan): nfl_outcome_log_<date>.jsonl carries the WHOLE week's card (every rung, score and rank,
+# Thursday through Monday) on every grading pass, so a Sunday file named Monday night's men in plain text. Sealed while the date is within 8 days of
+# the cutoff (a Thursday file still carries the next Monday's men); older, it is the graded record and goes back to plain.
+REC_RE='^((nfl_results|nfl_game_calls_graded)_[0-9]{4}_w[0-9]{2}\.json|slate_[0-9]{4}-[0-9]{2}-[0-9]{2}_slim\.json|nfl_outcome_log_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl)$'
+seal_cutoff_week() {   # the cutoff minus 7 days (the outcome log's window), GNU or BSD date
+  local c; c="$(seal_cutoff)"
+  date -u -d "$c -7 days" +%F 2>/dev/null || date -u -j -v-7d -f %F "$c" +%F
+}
+rec_is_live() {   # name live_week cutoff week_cutoff
   local n="$1"
+  if [[ "$n" =~ ^nfl_outcome_log_([0-9]{4}-[0-9]{2}-[0-9]{2})\.jsonl$ ]]; then [[ ! "${BASH_REMATCH[1]}" < "${4:-$3}" ]]; return; fi
   if [[ "$n" =~ _([0-9]{4})_w([0-9]{2})\.json$ ]]; then
     [ -n "$2" ] || return 1
     [[ ! "${BASH_REMATCH[1]}-wk${BASH_REMATCH[2]}" < "$2" ]]; return
@@ -90,8 +98,8 @@ unseal_file() {   # in.sealed out
 # seal_tree <dir>: seal every listed file, every live run log and every live week / dated record in <dir>, then remove its plain copy. Returns 1
 # (publish nothing) when one of those is staged and this job has no key.
 seal_tree() {
-  local dir="$1" f base n=0 aged=0 wk cut want="$(mktemp)"
-  wk="$(live_week "$dir")"; cut="$(seal_cutoff)"
+  local dir="$1" f base n=0 aged=0 wk cut cutw want="$(mktemp)"
+  wk="$(live_week "$dir")"; cut="$(seal_cutoff)"; cutw="$(seal_cutoff_week)"
   for f in "$dir"/*; do
     [ -f "$f" ] || continue
     base="$(basename "$f")"
@@ -100,7 +108,7 @@ seal_tree() {
     elif [[ "$base" =~ $LOG_RE ]]; then
       if log_is_live "$base" "$wk" "$cut"; then echo "$f" >> "$want"; else echo "$f" >> "$want.aged"; fi
     elif [[ "$base" =~ $REC_RE ]]; then
-      if rec_is_live "$base" "$wk" "$cut"; then echo "$f" >> "$want"; else echo "$f" >> "$want.aged"; fi
+      if rec_is_live "$base" "$wk" "$cut" "$cutw"; then echo "$f" >> "$want"; else echo "$f" >> "$want.aged"; fi
     fi
   done
   if ! _keys_ok; then
