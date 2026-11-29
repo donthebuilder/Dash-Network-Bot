@@ -171,7 +171,8 @@ def read_jsonl(name: str) -> list[dict]:
 
 def read_json(name: str):
     try:
-        return json.loads(_get(f"{RAW}/{name}"))
+        # the live week's graded card and graded calls are on the branch sealed only (2026-11-29, seal_data.sh REC_RE)
+        return json.loads(_sealed_body(name) if name in SEALED else _get(f"{RAW}/{name}"))
     except Exception:
         return None
 

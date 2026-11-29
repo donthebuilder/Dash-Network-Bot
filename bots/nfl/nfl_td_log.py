@@ -77,10 +77,24 @@ def runs(season: int) -> list[dict]:
     return out
 
 
-def calls(season: int) -> dict[tuple[int, str], dict]:
+def calls(season: int, fresh_dir: str | None = None) -> dict[tuple[int, str], dict]:
+    """The bot's graded game calls, week by week. THE NEWEST GRADE WINS (2026-11-29): a week file THIS RUN just wrote in `fresh_dir`
+    is read instead of the branch's copy, which is one run old. Comparing against the old copy is what stopped every grade of week 12:
+    the run that graded Thursday's games held the fresh file, this step read the branch's, two called men were still pending there,
+    and "pending" was counted as a disagreement."""
     out = {}
-    for n in data_files(f"nfl_game_calls_graded_{season}_w"):
-        d = json.loads(show(n))
+    names = {n for n in data_files(f"nfl_game_calls_graded_{season}_w") if n.endswith(".json")}   # not the .sealed copy of a live week
+    fresh = {}
+    if fresh_dir and os.path.isdir(fresh_dir):
+        for n in os.listdir(fresh_dir):
+            if re.fullmatch(rf"nfl_game_calls_graded_{season}_w\d\d\.json", n):
+                fresh[n] = os.path.join(fresh_dir, n)
+    for n in sorted(names | set(fresh)):
+        if n in fresh:
+            with open(fresh[n], encoding="utf-8") as fh:
+                d = json.loads(fh.read())
+        else:
+            d = json.loads(show(n))
         for g in d.get("games", []):
             for c in g.get("calls", []):
                 out[(int(d["week"]), c["player_id"])] = {"role": c.get("role"), "espn_game_id": str(g.get("game_id")),
@@ -117,15 +131,27 @@ def nflverse(season: int):
     return games, final, tds, played
 
 
-def build(season: int) -> tuple[list[dict], dict]:
-    R = runs(season)
-    C = calls(season)
-    games, final, tds, played = nflverse(season)
+def grade_check(bot_result, hit) -> str:
+    """One CALLED row against the bot's own graded call: 'agree' | 'pending' | 'disagree'. Pure.
+    PENDING IS NOT A DISAGREEMENT (2026-11-29): a call the bot has not graded yet (result None) says nothing either way. Its GAME is held
+    back this run and written by the next one. Only a graded call that says the opposite ('hit' against a miss, 'miss' against a hit) refuses."""
+    if bot_result == "void":
+        return "agree"
+    if bot_result is None:
+        return "pending"
+    return "agree" if (bot_result == "hit") == bool(hit) else "disagree"
+
+
+def build(season: int, fresh_dir: str | None = None, sources=None) -> tuple[list[dict], dict]:
+    R = runs(season) if sources is None else sources["runs"]
+    C = calls(season, fresh_dir) if sources is None else sources["calls"]
+    games, final, tds, played = nflverse(season) if sources is None else sources["nflverse"]
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    rows, check = [], {"called": 0, "agree": 0, "disagree": []}
+    rows, check = [], {"called": 0, "agree": 0, "disagree": [], "pending": [], "held_games": []}
     for g in games:
         if g["game_id"] not in final:
             continue
+        game_rows, game_pending = [], False
         lock = [r for r in R if r["week"] == g["week"] and r["generated_at"] < g["kick"]]
         if not lock:
             continue
@@ -145,11 +171,15 @@ def build(season: int) -> tuple[list[dict], dict]:
             hit = (t > 0) if dressed else None
             if c:
                 check["called"] += 1
-                if c["bot_result"] == "void" or (c["bot_result"] == "hit") == bool(hit):
+                verdict = grade_check(c["bot_result"], hit)
+                if verdict == "agree":
                     check["agree"] += 1
+                elif verdict == "pending":
+                    check["pending"].append((g["week"], p.get("player")))
+                    game_pending = True
                 else:
                     check["disagree"].append((g["week"], p.get("player"), c["bot_result"], hit))
-            rows.append({
+            game_rows.append({
                 "game_id": g["game_id"], "player_id": pid, "model_version": p.get("model_version") or "nfl_td_v2",
                 "season": season, "week": g["week"], "game_date": g["date"], "start_utc": g["kick"].isoformat(),
                 "espn_game_id": c["espn_game_id"] if c else None,
@@ -160,6 +190,11 @@ def build(season: int) -> tuple[list[dict], dict]:
                 "run_id": run["run_id"], "locked_at": run["generated_at"].isoformat(),
                 "dressed": dressed, "tds": t, "hit": hit, "graded_at": now, "source": SOURCE,
             })
+        # a game with a call the bot has not graded yet is held back whole (never half a game); everything else is written
+        if game_pending:
+            check["held_games"].append(g["game_id"])
+        else:
+            rows.extend(game_rows)
     return rows, check
 
 
@@ -181,8 +216,10 @@ def main() -> int:
     ap.add_argument("--season", type=int, required=True)
     ap.add_argument("--apply", action="store_true")
     ap.add_argument("--out", help="also write the rows to this .jsonl file")
+    ap.add_argument("--fresh-dir", default="public/data/current",
+                    help="where THIS run wrote its graded game calls (read before the branch's older copy)")
     a = ap.parse_args()
-    rows, check = build(a.season)
+    rows, check = build(a.season, a.fresh_dir)
     by = {}
     for r in rows:
         if r["hit"] is None:
@@ -194,6 +231,9 @@ def main() -> int:
     for k, (n, h) in sorted(by.items()):
         print(f"  {k:13s} {h}/{n} = {100 * h / n:.1f}%")
     print(f"check vs the bot's own grade: {check['agree']}/{check['called']} CALLED rows agree; disagree: {check['disagree'][:10]}")
+    if check["held_games"]:
+        print(f"HELD BACK: {len(check['held_games'])} game(s) with {len(check['pending'])} call(s) the bot has not graded yet; "
+              f"they are written by the next run ({', '.join(check['held_games'])})")
     if check["disagree"]:
         print("REFUSING to write: the grade disagrees with the bot's graded calls", file=sys.stderr)
         return 1

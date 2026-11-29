@@ -19,7 +19,7 @@
 #   seal_data.sh unseal <in.sealed> <out>        (also used by tests)
 set -euo pipefail
 
-SEALED_RE='^(nfl_(next_)?(week|game_calls|picks)\.json|(today|tomorrow)_slim\.json|results_live\.json|pick_changes\.json|pair_builder_latest\.json|nfl_pick_lock\.json|pick_lock\.json|nhl_board_latest\.json|nba_board_latest\.json|nba_first_board_latest\.json|(nhl|nba)_sim_latest\.json|nfl_(next_)?picks_[0-9]{4}_w[0-9]{2}\.json|nfl_td_log_[0-9]{4}\.jsonl|nfl_game_calls_log_[0-9]{4}_w[0-9]{2}\.jsonl|por_rows_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl|(today|tomorrow)\.txt|results_live\.txt|moonshot_v4_latest\.json|mlb_board_latest\.json)$'
+SEALED_RE='^(nfl_(next_)?(week|game_calls|picks)\.json|(today|tomorrow)_slim\.json|results_live\.json|pick_changes\.json|pair_builder_latest\.json|nfl_pick_lock\.json|pick_lock\.json|nhl_board_latest\.json|nba_board_latest\.json|nba_first_board_latest\.json|(nhl|nba)_sim_latest\.json|nfl_(next_)?picks_[0-9]{4}_w[0-9]{2}\.json|nfl_td_log_[0-9]{4}\.jsonl|nfl_game_calls_log_[0-9]{4}_w[0-9]{2}\.jsonl|por_rows_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl|(today|tomorrow)\.txt|results_live\.txt|moonshot_v4_latest\.json|mlb_board_latest\.json|nfl_results\.json)$'
 
 # RUN LOGS (2026-11-11, Donovan: "Yes, seal them"): every model run's per-player scores. Sealed only while LIVE:
 #   ..._<season>-wkNN.<run>.jsonl  while NN is the newest week on the branch or later (nfl_next_* is next week's, so it is)
@@ -48,6 +48,24 @@ log_is_live() {   # name live_week cutoff
   return 0        # a shape this does not know: seal it
 }
 
+# WEEK AND DATED RECORDS (2026-11-29, the site's integration audit): the week's graded card and graded game calls, and the dated copy of the
+# daily slate, were published PLAIN with every man whose game had not been played (23 called men on a Sunday morning, each with his score).
+# nfl_results.json (always the live week) is on SEALED_RE above. These are sealed only while LIVE, like the run logs:
+#   nfl_results_<season>_wNN.json, nfl_game_calls_graded_<season>_wNN.json   while NN is the newest week on the branch or later
+#   slate_<YYYY-MM-DD>_slim.json                                             while the date is yesterday (Phoenix) or later
+# A finished week or day goes back to plain (it is the graded record) and its sealed copy is dropped. With no run log on the branch there is
+# no live week, so a week file is a finished one.
+REC_RE='^((nfl_results|nfl_game_calls_graded)_[0-9]{4}_w[0-9]{2}\.json|slate_[0-9]{4}-[0-9]{2}-[0-9]{2}_slim\.json)$'
+rec_is_live() {   # name live_week cutoff
+  local n="$1"
+  if [[ "$n" =~ _([0-9]{4})_w([0-9]{2})\.json$ ]]; then
+    [ -n "$2" ] || return 1
+    [[ ! "${BASH_REMATCH[1]}-wk${BASH_REMATCH[2]}" < "$2" ]]; return
+  fi
+  if [[ "$n" =~ ^slate_([0-9]{4}-[0-9]{2}-[0-9]{2})_slim ]]; then [[ ! "${BASH_REMATCH[1]}" < "$3" ]]; return; fi
+  return 0        # a shape this does not know: seal it
+}
+
 _hmac() { openssl dgst -sha256 -mac HMAC -macopt "hexkey:$1" | awk '{print $NF}'; }
 _keys_ok() { [[ "${DATA_SEAL_KEY:-}" =~ ^[0-9a-fA-F]{128}$ ]]; }
 
@@ -69,7 +87,7 @@ unseal_file() {   # in.sealed out
   printf '%s' "$ct" | base64 -d | openssl enc -d -aes-256-cbc -K "$enc" -iv "$iv" > "$2"
 }
 
-# seal_tree <dir>: seal every listed file and every live run log in <dir>, then remove its plain copy. Returns 1
+# seal_tree <dir>: seal every listed file, every live run log and every live week / dated record in <dir>, then remove its plain copy. Returns 1
 # (publish nothing) when one of those is staged and this job has no key.
 seal_tree() {
   local dir="$1" f base n=0 aged=0 wk cut want="$(mktemp)"
@@ -81,6 +99,8 @@ seal_tree() {
     if [[ "$base" =~ $SEALED_RE ]]; then echo "$f" >> "$want"
     elif [[ "$base" =~ $LOG_RE ]]; then
       if log_is_live "$base" "$wk" "$cut"; then echo "$f" >> "$want"; else echo "$f" >> "$want.aged"; fi
+    elif [[ "$base" =~ $REC_RE ]]; then
+      if rec_is_live "$base" "$wk" "$cut"; then echo "$f" >> "$want"; else echo "$f" >> "$want.aged"; fi
     fi
   done
   if ! _keys_ok; then
@@ -110,7 +130,7 @@ seal_tree() {
     [ -f "$f" ] || continue
     rm -f "${f%.sealed}"
   done
-  echo "seal: $n sealed, plain copies left out (run logs: week $wk and later, dates $cut and later; $aged older log(s) back to plain)"
+  echo "seal: $n sealed, plain copies left out (run logs and week / dated records: week ${wk:-none} and later, dates $cut and later; $aged older one(s) back to plain)"
 }
 
 if [ "${BASH_SOURCE[0]}" = "$0" ]; then

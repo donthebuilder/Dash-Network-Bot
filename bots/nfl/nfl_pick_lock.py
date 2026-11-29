@@ -648,11 +648,13 @@ def main() -> int:
     if a.apply and not a.dry_run and restored:
         print(f"  restored {restored} locked rung(s) onto the published card")
     if a.apply and not a.dry_run and isinstance(picks_payload, dict) and dup_dropped:
-        print(f"  dropped {len(dup_dropped)} duplicate rung(s) (player already holds a locked slot): {', '.join(dup_dropped)}")
+        # THE RUN LOG IS PUBLIC (2026-11-29, the site's integration audit): it printed the man beside his rung for games not yet played.
+        # The slot is enough to debug with; the names are in the sealed lock file.
+        print(f"  dropped {len(dup_dropped)} duplicate rung(s) (player already holds a locked slot): {', '.join(' '.join(d.split(' ')[:2]) for d in dup_dropped)}")
     if card_rejects:
         print(f"  !! {len(card_rejects)} POST-LOCK RUNG CHANGES REJECTED:")
         for r in card_rejects:
-            print(f"     {r['slot']}: kept {r['locked']}, refused {r['attempted']}")
+            print(f"     {r['slot']}: kept the locked man, refused a late change (names: the sealed lock file)")
     return 0
 
 
