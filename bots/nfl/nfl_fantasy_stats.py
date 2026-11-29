@@ -60,15 +60,32 @@ LOWEST tier, 3 points -- so a kicker is never over-credited and never loses
 a kick that the box score says he made. The log says when this happens.
 
 TWO-POINT CONVERSIONS are also only in scoringPlays text: "(Bucky Irving
-Run for Two-Point Conversion)" / "(Chris Godwin Pass From Baker Mayfield for
-Two-Point Conversion)". The runner/receiver is credited; the passer is not
-(the site's formula has one 2-pt term, the standard one).
+Run for Two-Point Conversion)" / "(Deshaun Watson Pass to Denzel Boston for
+Two-Point Conversion)". A run credits the runner; a pass credits the passer
+AND the receiver, +1 each (standard scoring: the site's one 2-pt term is 2
+points to every player who threw, ran or caught a successful conversion).
+Until 2026-11-29 the parser read only the first name in the parentheses, so a
+2-pt pass credited the passer and never the receiver.
 
 D/ST: sacks and INTs from the defensive/interceptions categories summed per
 team; fumble recoveries are the OPPONENT's fumbles_lost (a lost fumble is by
 definition recovered by the other side -- ESPN's own `fumblesRecovered`
 column mixes own and opponent recoveries); defensive and special-teams TDs
 and safeties from scoringPlays; points_allowed is the opponent's score.
+
+A FUMBLE TOUCHDOWN IS A D/ST SCORE ONLY WHEN THE DEFENSE RECOVERED. ESPN
+writes "James Mitchell 0 Yd Fumble Recovery" for a tight end falling on his
+own team's fumble in the end zone exactly as it writes "T.J. Watt Fumble
+Recovery in End Zone", and until 2026-11-29 both were a D/ST touchdown for
+the scoring team (DAL, 2026 week 8). The words cannot tell them apart; the
+team ids can: the scoring play's `team.id` is the side that recovered, and
+the same play in `drives` carries `start.team.id`, the side that had the ball
+at the snap. Recovered by the side that had the ball on a 1st-3rd down
+scrimmage play -> the offense kept it -> no D/ST touchdown (the player's TD
+is whatever ESPN's box score gives him; this file adds nothing). Recovered by
+the other side -> D/ST touchdown. A 4th-down or no-down play (punt, kickoff:
+a muff recovered by the kicking team IS a special-teams score) or a play not
+found in `drives` keeps the D/ST credit and says so in the log.
 
 Never invents a number: anything ESPN did not say is absent or 0 with a
 log line, never estimated.
@@ -147,8 +164,44 @@ _DEF_WANT: dict[str, dict[str, str]] = {
 }
 
 _FG_RE = re.compile(r"^(?P<name>.+?)\s+(?P<yds>\d+)\s+Yd\s+Field\s+Goal", re.I)
-_TWO_PT_RE = re.compile(r"\((?P<name>[^()]+?)\s+(?:Run|Rush|Pass)\b[^()]*Two-Point", re.I)
+# "(Passer Pass to Receiver for Two-Point Conversion)" -- what ESPN writes (every 2026 2-pt pass) --
+# and the older "(Receiver Pass From Passer for Two-Point Conversion)". Both men are credited.
+_TWO_PT_PASS_RE = re.compile(r"\((?P<a>[^()]+?)\s+Pass\s+(?:to|from)\s+(?P<b>[^()]+?)\s+for\s+Two-Point\s+Conversion\)", re.I)
+_TWO_PT_RUN_RE = re.compile(r"\((?P<name>[^()]+?)\s+(?:Run|Rush)\s+for\s+Two-Point\s+Conversion\)", re.I)
 _DEF_TD_RE = re.compile(r"(Interception|Fumble|Blocked|Punt|Kickoff|Kick)\s+(Return|Recovery)", re.I)
+_FUMBLE_TD_RE = re.compile(r"\bFumble\s+(Return|Recovery)\b", re.I)
+
+
+def _snaps(summary: dict) -> dict[str, tuple[str, int | None]]:
+    """play id -> (team id with the ball at the snap, down) off `drives`."""
+    drives = summary.get("drives") or {}
+    blocks = list(drives.get("previous") or [])
+    if isinstance(drives.get("current"), dict):
+        blocks.append(drives["current"])
+    out: dict[str, tuple[str, int | None]] = {}
+    for d in blocks:
+        for pl in (d.get("plays") or []):
+            start = pl.get("start") or {}
+            tid = str(((start.get("team") or {}).get("id")) or "")
+            if pl.get("id") is not None and tid:
+                down = start.get("down")
+                out[str(pl["id"])] = (tid, down if isinstance(down, int) else None)
+    return out
+
+
+def _defense_recovered(play: dict, snaps: dict[str, tuple[str, int | None]]) -> tuple[bool, str | None]:
+    """(is a D/ST touchdown, log note) for a fumble TD. See the module doc."""
+    scorer = str(((play.get("team") or {}).get("id")) or "")
+    snap = snaps.get(str(play.get("id")))
+    text = str(play.get("text") or "")
+    if not scorer or not snap:
+        return True, f"fumble TD with no possession data -- kept as D/ST: {text!r}"
+    had_ball, down = snap
+    if had_ball != scorer:
+        return True, None
+    if down in (1, 2, 3):
+        return False, f"offense recovered its own fumble for the TD -- not a D/ST touchdown: {text!r}"
+    return True, f"fumble TD by the side that had the ball on a down-{down} play (kick?) -- kept as D/ST: {text!r}"
 
 
 def _num(v: Any) -> float:
@@ -254,6 +307,7 @@ def parse_game(summary: dict, home: str, away: str, home_score: int, away_score:
 
     # scoringPlays: FG distances, two-point conversions, defensive TDs, safeties.
     fg_seen: dict[str, float] = {}
+    snaps = _snaps(summary)
     for p in (summary.get("scoringPlays") or []):
         text = str(p.get("text") or "")
         team = nfl_espn._abbr(((p.get("team") or {}).get("abbreviation")) or "")
@@ -276,14 +330,20 @@ def parse_game(summary: dict, home: str, away: str, home_score: int, away_score:
                 defense[team]["def_safeties"] += 1
         elif stype == "touchdown":
             if _DEF_TD_RE.search(text) and team in defense:
-                defense[team]["def_touchdowns"] += 1
-            m2 = _TWO_PT_RE.search(text)
-            if m2:
-                eid = by_name.get((team, _norm_name(m2.group("name"))))
+                is_dst, note = (_defense_recovered(p, snaps) if _FUMBLE_TD_RE.search(text) else (True, None))
+                if note:
+                    notes.append(note)
+                if is_dst:
+                    defense[team]["def_touchdowns"] += 1
+            mp = _TWO_PT_PASS_RE.search(text)
+            mr = None if mp else _TWO_PT_RUN_RE.search(text)
+            names = [mp.group("a"), mp.group("b")] if mp else [mr.group("name")] if mr else []
+            for nm in names:
+                eid = by_name.get((team, _norm_name(nm)))
                 if eid:
                     players[eid]["two_point_conversions"] += 1
                 else:
-                    notes.append(f"2-pt player not in box: {text!r}")
+                    notes.append(f"2-pt player {nm!r} not in box: {text!r}")
 
     # Reconcile FG counts: the box score's made total is the source of truth
     # for HOW MANY; scoringPlays only tells us how far. Unplaced kicks land

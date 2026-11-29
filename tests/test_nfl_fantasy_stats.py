@@ -96,6 +96,112 @@ def test_week_file():
     print("ok  week file: only gains, closes when every game is final")
 
 
+# ---------------------------------------------------------------------------
+# TEST data below: made-up players, ids and plays, written in ESPN's real
+# shapes (scoringPlays text as ESPN writes it in 2026; a play's `team.id` is
+# the side that scored, `drives[].plays[].start.team.id` the side that had the
+# ball at the snap). Team "HOM" is id "1", "AWY" is id "2".
+# ---------------------------------------------------------------------------
+_TEAM_IDS = {"HOM": "1", "AWY": "2"}
+
+
+def _cat(name, keys, rows):
+    return {"name": name, "keys": keys,
+            "athletes": [{"athlete": {"id": eid, "displayName": nm}, "stats": st} for eid, nm, st in rows]}
+
+
+def _test_summary(scoring, drive_plays=()):
+    """A minimal TEST summary: HOM has a QB, a RB, a WR and a TE; AWY a QB and a WR."""
+    box = [
+        {"team": {"abbreviation": "HOM"}, "statistics": [
+            _cat("passing", ["passingYards", "passingTouchdowns", "interceptions"], [("t-qb1", "Test Passer", ["200", "1", "0"])]),
+            _cat("rushing", ["rushingYards", "rushingTouchdowns"], [("t-rb1", "Test Runner", ["50", "1"])]),
+            _cat("receiving", ["receptions", "receivingYards", "receivingTouchdowns"],
+                 [("t-wr1", "Test Receiver", ["5", "60", "1"]), ("t-te1", "Test Tightend", ["1", "4", "0"])]),
+        ]},
+        {"team": {"abbreviation": "AWY"}, "statistics": [
+            _cat("passing", ["passingYards", "passingTouchdowns", "interceptions"], [("t-qb2", "Test Awayqb", ["180", "0", "1"])]),
+            _cat("receiving", ["receptions", "receivingYards", "receivingTouchdowns"], [("t-wr2", "Test Awaywr", ["4", "40", "0"])]),
+        ]},
+    ]
+    return {"boxscore": {"players": box}, "scoringPlays": list(scoring),
+            "drives": {"previous": [{"plays": list(drive_plays)}]}}
+
+
+def _sp(pid, team, text):
+    return {"id": pid, "team": {"id": _TEAM_IDS[team], "abbreviation": team},
+            "scoringType": {"displayName": "Touchdown"}, "text": text}
+
+
+def _snap(pid, team_with_ball, down):
+    return {"id": pid, "start": {"down": down, "team": {"id": _TEAM_IDS[team_with_ball]}}}
+
+
+def test_two_point_pass_credits_passer_and_receiver():
+    """TEST data. A successful 2-pt pass is +1 for the passer AND +1 for the receiver."""
+    s = _test_summary([_sp("p1", "HOM", "Test Receiver 12 Yd pass from Test Passer "
+                                        "(Test Passer Pass to Test Tightend for Two-Point Conversion)")])
+    players, _, notes = fs.parse_game(s, "HOM", "AWY", 8, 0)
+    check(players["t-qb1"]["two_point_conversions"] == 1, ("passer", players["t-qb1"]))
+    check(players["t-te1"]["two_point_conversions"] == 1, ("receiver", players["t-te1"]))
+    check(players["t-wr1"]["two_point_conversions"] == 0, "the TD scorer did not convert")
+    check(not [n for n in notes if "2-pt" in n], notes)
+    # the older "Receiver Pass From Passer" wording credits the same two men
+    s = _test_summary([_sp("p1", "HOM", "Test Runner 1 Yd Rush "
+                                        "(Test Tightend Pass From Test Passer for Two-Point Conversion)")])
+    players, _, _ = fs.parse_game(s, "HOM", "AWY", 8, 0)
+    check(players["t-qb1"]["two_point_conversions"] == 1 and players["t-te1"]["two_point_conversions"] == 1, players)
+    print("ok  2-pt pass: passer +1 and receiver +1")
+
+
+def test_two_point_run_credits_runner_only():
+    """TEST data. A successful 2-pt run is +1 for the runner and nobody else; a failed try credits no one."""
+    s = _test_summary([
+        _sp("p1", "HOM", "Test Receiver 9 Yd pass from Test Passer (Test Runner Run for Two-Point Conversion)"),
+        _sp("p2", "HOM", "Test Receiver 3 Yd pass from Test Passer (Two-Point Pass Conversion Failed)"),
+        _sp("p3", "HOM", "Test Runner 2 Yd Rush (Two-Point Run Conversion Failed)"),
+    ])
+    players, _, _ = fs.parse_game(s, "HOM", "AWY", 20, 0)
+    got = {e: r["two_point_conversions"] for e, r in players.items() if r["two_point_conversions"]}
+    check(got == {"t-rb1": 1.0}, got)
+    print("ok  2-pt run: runner +1 only; failed tries credit no one")
+
+
+def test_offense_recovering_own_fumble_is_not_a_dst_td():
+    """TEST data. HOM has the ball (2nd & goal), fumbles, and HOM's tight end falls on it in the end zone:
+    no D/ST touchdown for HOM (or anyone)."""
+    s = _test_summary([_sp("p9", "HOM", "Test Tightend 0 Yd Fumble Recovery (Test Kicker Kick)")],
+                      [_snap("p9", "HOM", 2)])
+    _, defense, notes = fs.parse_game(s, "HOM", "AWY", 7, 0)
+    check(defense["HOM"]["def_touchdowns"] == 0 and defense["AWY"]["def_touchdowns"] == 0, defense)
+    check([n for n in notes if "offense recovered its own fumble" in n], notes)
+    print("ok  offense recovers its own fumble for a TD: no D/ST TD")
+
+
+def test_defense_recovering_fumble_is_a_dst_td():
+    """TEST data. AWY has the ball, fumbles, and HOM's defense recovers for the TD: a HOM D/ST touchdown.
+    Same words as the offensive case -- only the team ids differ."""
+    s = _test_summary([_sp("p9", "HOM", "Test Rusher Fumble Recovery in End Zone (Test Kicker Kick)"),
+                       _sp("p10", "AWY", "Test Lbacker 40 Yd Fumble Return (Test Kicker Kick)")],
+                      [_snap("p9", "AWY", 1), _snap("p10", "HOM", 3)])
+    _, defense, notes = fs.parse_game(s, "HOM", "AWY", 7, 7)
+    check(defense["HOM"]["def_touchdowns"] == 1 and defense["AWY"]["def_touchdowns"] == 1, defense)
+    check(not [n for n in notes if "fumble" in n.lower()], notes)
+    # no possession data (play missing from drives) or a no-down/4th-down play (a kick): kept as D/ST, logged
+    s = _test_summary([_sp("p11", "HOM", "Test Gunner 0 Yd Fumble Recovery (Test Kicker Kick)")],
+                      [_snap("p11", "HOM", 4)])
+    _, defense, notes = fs.parse_game(s, "HOM", "AWY", 7, 0)
+    check(defense["HOM"]["def_touchdowns"] == 1 and [n for n in notes if "kept as D/ST" in n], (defense, notes))
+    s = _test_summary([_sp("p12", "HOM", "Test Rusher 5 Yd Fumble Return (Test Kicker Kick)")])
+    _, defense, notes = fs.parse_game(s, "HOM", "AWY", 7, 0)
+    check(defense["HOM"]["def_touchdowns"] == 1 and [n for n in notes if "no possession data" in n], (defense, notes))
+    print("ok  defense recovers a fumble for a TD: D/ST TD")
+
+
 if __name__ == "__main__":
     main()
     test_week_file()
+    test_two_point_pass_credits_passer_and_receiver()
+    test_two_point_run_credits_runner_only()
+    test_offense_recovering_own_fumble_is_not_a_dst_td()
+    test_defense_recovering_fumble_is_a_dst_td()
