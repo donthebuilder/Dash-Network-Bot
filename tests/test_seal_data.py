@@ -153,7 +153,9 @@ def test_week_and_dated_records_sealed_only_while_live(tmp_path):
             "nfl_outcome_log_2026-11-03.jsonl", "nfl_outcome_log_2026-11-10.jsonl"]
     past = ["nfl_results_2026_w11.json", "nfl_game_calls_graded_2026_w11.json", "nfl_results_2026_w01.json", "slate_2026-11-09_slim.json",
             "nfl_outcome_log_2026-11-02.jsonl"]
-    plain = ["nfl_results_2026_p01.json", "nfl_game_calls_totals_2026.json", "graded_results_2026-11-10.json", "nfl_logs.json"]
+    # a PLAYOFF card names unplayed men exactly like a week card (2026-11-29): it is sealed (its shape has no live week, so it stays sealed)
+    live.append("nfl_results_2026_p01.json")
+    plain = ["nfl_game_calls_totals_2026.json", "graded_results_2026-11-10.json", "nfl_logs.json"]
     for n in [marker] + live + past + plain:
         (tmp_path / n).write_text('{"TEST": "' + n + '"}\n')
     (tmp_path / (past[0] + ".sealed")).write_text("DSEAL1.was-live")       # last week, sealed while it was live: back to plain

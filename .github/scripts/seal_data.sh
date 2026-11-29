@@ -28,6 +28,10 @@ SEALED_RE='^(nfl_(next_)?(week|game_calls|picks)\.json|(today|tomorrow)_slim\.js
 # 260 MB of logs as text that cannot be compressed. por_log / nfl_por_log are left plain: a lock line names a run,
 # it holds no score, and it is written after the game starts.
 LOG_RE='^(nfl_(next_)?(prediction|signal)_log|prediction_log)_.*\.jsonl$'
+# THE SHARED SEAL LIST (2026-11-29): a file on none of the lists above or PLAIN_RE below is UNCLASSIFIED and is SEALED BY DEFAULT (with a warning) until it is
+# classified here, in bots/sealed_data.py and in the site's lib/data/sealed.js (the shared case table: tests/fixtures/seal_cases.json). PLAIN_RE is the reviewed
+# list of files that never name an unplayed man beside a call; keep it in step with bots/sealed_data.py (tests/test_seal_cases.py compares them).
+PLAIN_RE='^(archive_health\.txt|autopsy_latest\.json|backtest_summary\.json|bat_tracking_probe\.txt|comeback_board\.json|context_pack_latest\.json|context_validation\.json|eval_report\.json|fence_board\.json|graded_results_[0-9]{4}-[0-9]{2}-[0-9]{2}\.(json|txt)|leak_scan\.json|moneyball_backtest\.json|moneyline_board\.json|(nba|nhl|nfl)_odds_[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|(nba|nhl|nfl)_odds_(latest|status)\.json|nfl_odds_probe\.txt|nfl_fantasy_stats(_[0-9]{4}_w[0-9]{2})?\.json|nfl_field_[A-Z]{2,4}\.json|nfl_game_calls_totals_[0-9]{4}\.json|nfl_lanes_latest\.json|(nfl|nfl_next)_logs\.json|nfl_matchup(_extra|_prev)?\.json|nfl_next_matchup\.json|nfl_matchup_week_[0-9]{4}_w[0-9]{2}\.json|nfl_meta\.json|nfl_por_log_[0-9]{4}_w[0-9]{2}\.jsonl|nfl_preplay_pools_[0-9]{4}\.json|nfl_report_card\.json|nfl_roster\.json|nfl_signal_audit\.json|not_scored_(today|tomorrow)\.json|odds_[0-9]{4}-[0-9]{2}-[0-9]{2}\.json|odds_(history|latest|status)\.json|odds_probe\.txt|outcome_log_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl|pair_history_summary\.json|pairhist_v2_(mlb|nfl|nhl|nba)\.json|pick_matrix\.json|playoff_odds\.json|por_log_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl|precision_study\.(json|txt)|results_final\.(json|txt)|rosters_mlb\.json|runs_latest\.json|season_memory\.json|stats_probe\.(json|txt)|team_board_(nba|nfl|nhl)_latest\.json|(today|tomorrow)_run_meta\.json|hr_companion_latest\.json|moneyline_prices_(index|[0-9]{4}-[0-9]{2}-[0-9]{2})\.json|repairs_[^/]*\.jsonl)$'
 seal_cutoff() {   # yesterday in Phoenix (UTC-7), GNU date or BSD date; SEAL_CUTOFF overrides (tests)
   [ -n "${SEAL_CUTOFF:-}" ] && { echo "$SEAL_CUTOFF"; return; }
   date -u -d '-31 hours' +%F 2>/dev/null || date -u -v-31H +%F
@@ -58,7 +62,7 @@ log_is_live() {   # name live_week cutoff
 # THE NFL OUTCOME LOG (2026-11-29, found by the site's branch scan): nfl_outcome_log_<date>.jsonl carries the WHOLE week's card (every rung, score and rank,
 # Thursday through Monday) on every grading pass, so a Sunday file named Monday night's men in plain text. Sealed while the date is within 8 days of
 # the cutoff (a Thursday file still carries the next Monday's men); older, it is the graded record and goes back to plain.
-REC_RE='^((nfl_results|nfl_game_calls_graded)_[0-9]{4}_w[0-9]{2}\.json|slate_[0-9]{4}-[0-9]{2}-[0-9]{2}_slim\.json|nfl_outcome_log_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl)$'
+REC_RE='^((nfl_results|nfl_game_calls_graded)_[0-9]{4}_[wp][0-9]{2}\.json|slate_[0-9]{4}-[0-9]{2}-[0-9]{2}_slim\.json|nfl_outcome_log_[0-9]{4}-[0-9]{2}-[0-9]{2}\.jsonl)$'
 seal_cutoff_week() {   # the cutoff minus 7 days (the outcome log's window), GNU or BSD date
   local c; c="$(seal_cutoff)"
   date -u -d "$c -7 days" +%F 2>/dev/null || date -u -j -v-7d -f %F "$c" +%F
@@ -109,6 +113,10 @@ seal_tree() {
       if log_is_live "$base" "$wk" "$cut"; then echo "$f" >> "$want"; else echo "$f" >> "$want.aged"; fi
     elif [[ "$base" =~ $REC_RE ]]; then
       if rec_is_live "$base" "$wk" "$cut" "$cutw"; then echo "$f" >> "$want"; else echo "$f" >> "$want.aged"; fi
+    elif ! [[ "$base" =~ $PLAIN_RE ]]; then
+      # SEALED BY DEFAULT: a file nobody has classified may name tonight's calls
+      echo "::warning::seal: $base is on no seal list and not on PLAIN_RE, so it is SEALED by default. Classify it (seal_data.sh, bots/sealed_data.py, the site's lib/data/sealed.js)." >&2
+      echo "$f" >> "$want"
     fi
   done
   if ! _keys_ok; then
