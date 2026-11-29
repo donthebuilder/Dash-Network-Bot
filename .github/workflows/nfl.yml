@@ -24,9 +24,15 @@ on:
     # it (the site's Double, its total, 18 touchdown rows). The league's stat file lands overnight, so the slot is Saturday morning.
     # November and December only: Black Friday, and a Christmas that falls on a Friday. Nine runs a year.
     - cron: "3 15 * 11,12 6"  # Sat 8am PHX — grade a Friday game
+    # A SATURDAY REFRESH, EVERY WEEK (2026-11-29, Donovan: "I stop seeing this last updated 27 hours ago"): the spine ran Friday 4pm and
+    # then nothing until Sunday 8am, so the site read a day-old slate every Saturday. One build Saturday afternoon.
+    - cron: "3 23 * * 6"    # Sat 4pm PHX — Saturday refresh
     # ── Sunday ──
     - cron: "3 15 * * 0"    # Sun 8am PHX  — main slate build
-    - cron: "33 18 * * 0"   # Sun 11:30am PHX — inactives, 90 min before the 1pm ET wave
+    - cron: "33 18 * * 0"   # Sun 11:30am PHX — inactives, 90 min before the 1pm ET wave (true only while the East is on daylight time)
+    # STANDARD TIME (2026-11-29): from November the 1pm ET wave kicks off at 18:00 UTC, so the run above lands AFTER kickoff. The same
+    # inactives pass, 80 minutes before kickoff, for the standard-time months.
+    - cron: "40 16 * 11,12,1,2 0"  # Sun 11:40am ET in standard time — inactives
     - cron: "33 20,23 * * 0" # Sun 1:30pm / 4:30pm PHX — live waves
     - cron: "33 3 * * 1"    # Sun 8:30pm PHX — night game
     - cron: "3 7 * * 1"     # Sun midnight PHX — final grade

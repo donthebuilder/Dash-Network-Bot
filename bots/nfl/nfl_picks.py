@@ -151,8 +151,17 @@ def build(rows: list[dict], edges: dict | None = None, depth: int = DEPTH, start
     return out
 
 
-def summary(card: dict) -> str:
-    """Terminal view, for the workflow log."""
+def summary(card: dict, public: bool | None = None) -> str:
+    """Terminal view, for the workflow log.
+
+    THE RUN LOG IS PUBLIC (2026-11-29, the site's leak review): on GitHub the log of this public repo is readable by
+    anyone signed in, and it printed every rung of this week's and next week's card -- the man, his score and his
+    grade -- days before the games. The card itself is sealed. So in a public run a rung prints as its slot and
+    position only; a local run (no GITHUB_ACTIONS) prints the full card as before. `public` overrides for tests.
+    """
+    import os
+    if public is None:
+        public = os.environ.get("GITHUB_ACTIONS") == "true"
     lines = []
     for key, blk in card.items():
         e = blk.get("edge") or {}
@@ -163,6 +172,9 @@ def summary(card: dict) -> str:
             flags = "".join([" ?" if r["questionable"] else "",
                              " ~" if r["low_sample"] else "",
                              " CO" if r["carryover"] else ""])
+            if public:
+                lines.append(f"  {r['rank']}. {r['position']:<3} filled{flags}  (the man is in the sealed pick card)")
+                continue
             lines.append(f"  {r['rank']}. {r['score']:>5.1f} {r['grade']:<2} "
                          f"{r['name']:<24} {r['position']:<3} {r['team']} "
                          f"vs {r['opp'] or '?'}{flags}")
