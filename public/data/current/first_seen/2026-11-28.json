@@ -360,6 +360,66 @@
    "value": "Expected:VJ Edgecombe|Kentavious Caldwell-Pope|Tyrese Maxey|Jabari Walker|Adem Bona",
    "first_seen_utc": "2026-11-28T20:05:45Z",
    "mins_before_start": 324
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910048",
+   "start_utc": "2026-11-29T01:00Z",
+   "team": "CHI",
+   "what": "starters",
+   "value": "Confirmed:Buddy Hield|Matas Buzelis|Tre Jones|Isaac Okoro|Jalen Smith",
+   "first_seen_utc": "2026-11-29T01:18:12Z",
+   "mins_before_start": -18
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910048",
+   "start_utc": "2026-11-29T01:00Z",
+   "team": "IND",
+   "what": "starters",
+   "value": "Confirmed:Kelly Oubre Jr.|Aaron Nesmith|Andrew Nembhard|Pascal Siakam|Ivica Zubac",
+   "first_seen_utc": "2026-11-29T01:18:12Z",
+   "mins_before_start": -18
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910049",
+   "start_utc": "2026-11-29T01:00Z",
+   "team": "MIL",
+   "what": "starters",
+   "value": "Confirmed:Gary Trent Jr.|Brayden Burries|Ryan Rollins|Nate Ament|Myles Turner",
+   "first_seen_utc": "2026-11-29T01:18:12Z",
+   "mins_before_start": -18
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910049",
+   "start_utc": "2026-11-29T01:00Z",
+   "team": "OKC",
+   "what": "starters",
+   "value": "Confirmed:Bennett Stirtz|Ajay Mitchell|Shai Gilgeous-Alexander|Micah Peavy|Isaiah Hartenstein",
+   "first_seen_utc": "2026-11-29T01:18:12Z",
+   "mins_before_start": -18
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910050",
+   "start_utc": "2026-11-29T01:30Z",
+   "team": "HOU",
+   "what": "starters",
+   "value": "Confirmed:Amen Thompson|Kevin Durant|Fred VanVleet|Jabari Smith Jr.|Alperen Sengun",
+   "first_seen_utc": "2026-11-29T01:18:12Z",
+   "mins_before_start": 12
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910050",
+   "start_utc": "2026-11-29T01:30Z",
+   "team": "PHI",
+   "what": "starters",
+   "value": "Confirmed:VJ Edgecombe|Kentavious Caldwell-Pope|Tyrese Maxey|Jabari Walker|Adem Bona",
+   "first_seen_utc": "2026-11-29T01:18:12Z",
+   "mins_before_start": 12
   }
  ]
 }
