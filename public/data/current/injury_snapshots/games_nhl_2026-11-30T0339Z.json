@@ -1,0 +1,116 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401892825",
+  "start_utc": "2026-11-30T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NSH",
+    "probable_goalie": "Juuse Saros"
+   },
+   "away": {
+    "team": "OTT",
+    "probable_goalie": "Linus Ullmark"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "OTT -135",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892826",
+  "start_utc": "2026-12-01T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYR",
+    "probable_goalie": "Dylan Garand"
+   },
+   "away": {
+    "team": "CAR",
+    "probable_goalie": "Pyotr Kochetkov"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CAR -205",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892827",
+  "start_utc": "2026-12-01T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "PIT",
+    "probable_goalie": "Arturs Silovs"
+   },
+   "away": {
+    "team": "CBJ",
+    "probable_goalie": "Cam Talbot"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "PIT -118",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892828",
+  "start_utc": "2026-12-01T00:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "TOR",
+    "probable_goalie": "Anthony Stolarz"
+   },
+   "away": {
+    "team": "PHI",
+    "probable_goalie": "Dan Vladar"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TOR -135",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892829",
+  "start_utc": "2026-12-01T00:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "WPG",
+    "probable_goalie": "Stuart Skinner"
+   },
+   "away": {
+    "team": "CHI",
+    "probable_goalie": "Drew Commesso"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WPG -285",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892830",
+  "start_utc": "2026-12-01T02:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "UTA",
+    "probable_goalie": "Karel Vejmelka"
+   },
+   "away": {
+    "team": "MTL",
+    "probable_goalie": "Jacob Fowler"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "UTAH -110",
+  "total": 6.5
+ }
+]
