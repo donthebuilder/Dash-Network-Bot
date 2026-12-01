@@ -120,6 +120,26 @@
    "value": "Jacob Fowler",
    "first_seen_utc": "2026-11-30T08:38:11Z",
    "mins_before_start": 1072
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910067",
+   "start_utc": "2026-12-01T03:00Z",
+   "team": "SAC",
+   "what": "starters",
+   "value": "Expected:Emanuel Sharp|De'Andre Hunter|Darius Acuff Jr.|Keegan Murray|Domantas Sabonis",
+   "first_seen_utc": "2026-12-01T02:08:08Z",
+   "mins_before_start": 52
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910067",
+   "start_utc": "2026-12-01T03:00Z",
+   "team": "NO",
+   "what": "starters",
+   "value": "Expected:Jordan Poole|Saddiq Bey|Jeremiah Fears|Zion Williamson|Karlo Matkovi\u0107",
+   "first_seen_utc": "2026-12-01T02:08:08Z",
+   "mins_before_start": 52
   }
  ]
 }
