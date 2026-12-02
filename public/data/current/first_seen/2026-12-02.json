@@ -1,0 +1,65 @@
+{
+ "day": "2026-12-02",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401892840",
+   "start_utc": "2026-12-03T00:30Z",
+   "team": "MTL",
+   "what": "goalie",
+   "value": "Jakub Dobes",
+   "first_seen_utc": "2026-12-02T10:55:46Z",
+   "mins_before_start": 814
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892840",
+   "start_utc": "2026-12-03T00:30Z",
+   "team": "TB",
+   "what": "goalie",
+   "value": "Andrei Vasilevskiy",
+   "first_seen_utc": "2026-12-02T10:55:46Z",
+   "mins_before_start": 814
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892841",
+   "start_utc": "2026-12-03T01:00Z",
+   "team": "STL",
+   "what": "goalie",
+   "value": "Joel Hofer",
+   "first_seen_utc": "2026-12-02T10:55:46Z",
+   "mins_before_start": 844
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892841",
+   "start_utc": "2026-12-03T01:00Z",
+   "team": "PIT",
+   "what": "goalie",
+   "value": "Arturs Silovs",
+   "first_seen_utc": "2026-12-02T10:55:46Z",
+   "mins_before_start": 844
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892842",
+   "start_utc": "2026-12-03T02:30Z",
+   "team": "UTA",
+   "what": "goalie",
+   "value": "Karel Vejmelka",
+   "first_seen_utc": "2026-12-02T10:55:46Z",
+   "mins_before_start": 934
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892842",
+   "start_utc": "2026-12-03T02:30Z",
+   "team": "WPG",
+   "what": "goalie",
+   "value": "Stuart Skinner",
+   "first_seen_utc": "2026-12-02T10:55:46Z",
+   "mins_before_start": 934
+  }
+ ]
+}
