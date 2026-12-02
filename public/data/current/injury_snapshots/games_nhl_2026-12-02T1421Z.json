@@ -1,0 +1,59 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401892840",
+  "start_utc": "2026-12-03T00:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MTL",
+    "probable_goalie": "Jakub Dobes"
+   },
+   "away": {
+    "team": "TB",
+    "probable_goalie": "Andrei Vasilevskiy"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MTL -135",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892841",
+  "start_utc": "2026-12-03T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "STL",
+    "probable_goalie": "Joel Hofer"
+   },
+   "away": {
+    "team": "PIT",
+    "probable_goalie": "Arturs Silovs"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "STL -135",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892842",
+  "start_utc": "2026-12-03T02:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "UTA",
+    "probable_goalie": "Karel Vejmelka"
+   },
+   "away": {
+    "team": "WPG",
+    "probable_goalie": "Stuart Skinner"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "UTAH -130",
+  "total": 6.5
+ }
+]
