@@ -1,0 +1,2157 @@
+{
+ "sport": "nba",
+ "fetched_utc": "2026-12-02T1740Z",
+ "date_et": "2026-12-02",
+ "props": 201,
+ "matched": 67,
+ "rows": [
+  {
+   "sport": "nba",
+   "player": "Jamal Murray",
+   "game": "DEN@PHI",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Assists",
+   "line": "5.5",
+   "book": "fanduel",
+   "price": 134,
+   "ticker": "KXNBAAST-26DEC02DENPHI-DENJMURRAY27-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+127/-133",
+   "resting_usd": [
+    1927,
+    34
+   ],
+   "top_ev_pct": 1.8,
+   "fair_pct": 43.48,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-133",
+     "ev": 0.0175,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+127/-138",
+     "ev": 0.007,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.0052,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-133",
+     "ev": 0.0291,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-133",
+     "ev": 0.0412,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "John Collins",
+   "game": "MEM@DET",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Rebounds",
+   "line": "5.5",
+   "book": "fanduel",
+   "price": 114,
+   "ticker": "KXNBAREB-26DEC02MEMDET-DETJCOLLINS20-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+113/-117",
+   "resting_usd": [
+    423,
+    64
+   ],
+   "top_ev_pct": -0.5,
+   "fair_pct": 46.52,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+113/-117",
+     "ev": -0.0046,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+113/-122",
+     "ev": -0.0157,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+113/-127",
+     "ev": -0.0264,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-117",
+     "ev": 0.0075,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": 0.0176,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Cade Cunningham",
+   "game": "MEM@DET",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "PRA",
+   "line": "29.5",
+   "book": "draftkings",
+   "price": -106,
+   "ticker": "KXNBAPRA-26DEC02MEMDET-DETCCUNNINGHAM2-30",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/-100",
+   "resting_usd": [
+    675,
+    270
+   ],
+   "top_ev_pct": -1.0,
+   "fair_pct": 50.96,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/-100",
+     "ev": -0.0096,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0191,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-108/-108",
+     "ev": -0.0283,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/-100",
+     "ev": 0.0014,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/-100",
+     "ev": 0.0098,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Wendell Carter Jr",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "betmgm",
+   "price": -139,
+   "ticker": "KXNBAAST-26DEC02ORLDAL-ORLWCARTER34-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-138/+133",
+   "resting_usd": [
+    816,
+    40
+   ],
+   "top_ev_pct": -1.1,
+   "fair_pct": 57.53,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-138/+133",
+     "ev": -0.0108,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +127",
+     "quote": "-138/+127",
+     "ev": -0.0205,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-138/+122",
+     "ev": -0.029,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -144",
+     "quote": "-144/+133",
+     "ev": -0.0018,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -150",
+     "quote": "-150/+133",
+     "ev": 0.0067,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Baylor Scheierman",
+   "game": "CHA@BOS",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "fanduel",
+   "price": 144,
+   "ticker": "KXNBAREB-26DEC02CHABOS-BOSBSCHEIERMAN55-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    1362,
+    52
+   ],
+   "top_ev_pct": -1.2,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.012,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0235,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0363,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": 0.0005,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": 0.0115,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Nikola Jokic",
+   "game": "DEN@PHI",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Assists",
+   "line": "9.5",
+   "book": "bovada",
+   "price": 105,
+   "ticker": "KXNBAAST-26DEC02DENPHI-DENNJOKIC15-10",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-113",
+   "resting_usd": [
+    391,
+    658
+   ],
+   "top_ev_pct": -1.6,
+   "fair_pct": 47.98,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-113",
+     "ev": -0.0163,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0252,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+104/-122",
+     "ev": -0.0359,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-113",
+     "ev": -0.0063,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-113",
+     "ev": 0.0037,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Pj Washington Jr",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "betmgm",
+   "price": 155,
+   "ticker": "KXNBAAST-26DEC02ORLDAL-DALPWASHINGTON25-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+156/-163",
+   "resting_usd": [
+    15,
+    2
+   ],
+   "top_ev_pct": -1.7,
+   "fair_pct": 38.54,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+156/-163",
+     "ev": -0.0172,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+156/-170",
+     "ev": -0.0298,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+156/-178",
+     "ev": -0.0436,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-163",
+     "ev": -0.0053,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-163",
+     "ev": 0.0071,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Tristan Da Silva",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "betmgm",
+   "price": 120,
+   "ticker": "KXNBAAST-26DEC02ORLDAL-ORLTDASILVA23-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+122/-127",
+   "resting_usd": [
+    14,
+    25
+   ],
+   "top_ev_pct": -2.0,
+   "fair_pct": 44.55,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+122/-127",
+     "ev": -0.0199,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+122/-133",
+     "ev": -0.0324,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+122/-138",
+     "ev": -0.0424,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-127",
+     "ev": -0.0085,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": 0.0009,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Hugo Gonzalez",
+   "game": "CHA@BOS",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "bovada",
+   "price": 105,
+   "ticker": "KXNBAREB-26DEC02CHABOS-BOSHGONZALEZ28-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-113",
+   "resting_usd": [
+    24,
+    107
+   ],
+   "top_ev_pct": -2.6,
+   "fair_pct": 47.51,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-113",
+     "ev": -0.026,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+108/-117",
+     "ev": -0.0349,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.0456,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-113",
+     "ev": -0.0163,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-113",
+     "ev": -0.0063,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Kenrich Williams",
+   "game": "BKN@OKC",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "betmgm",
+   "price": 105,
+   "ticker": "KXNBAAST-26DEC02BKNOKC-OKCKWILLIAMSSF-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-113",
+   "resting_usd": [
+    289,
+    55
+   ],
+   "top_ev_pct": -2.6,
+   "fair_pct": 47.51,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-113",
+     "ev": -0.026,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+108/-117",
+     "ev": -0.0349,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.0456,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-113",
+     "ev": -0.0163,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-113",
+     "ev": -0.0063,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Cedric Coward",
+   "game": "MEM@DET",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Rebounds",
+   "line": "7.5",
+   "book": "betmgm",
+   "price": 105,
+   "ticker": "KXNBAREB-26DEC02MEMDET-MEMCCOWARD23-8",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-113",
+   "resting_usd": [
+    758,
+    34
+   ],
+   "top_ev_pct": -2.6,
+   "fair_pct": 47.51,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-113",
+     "ev": -0.026,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+108/-117",
+     "ev": -0.0349,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.0456,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-113",
+     "ev": -0.0163,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-113",
+     "ev": -0.0063,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Anthony Black",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "3.5",
+   "book": "bovada",
+   "price": 100,
+   "ticker": "KXNBAAST-26DEC02ORLDAL-ORLABLACK0-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    81,
+    547
+   ],
+   "top_ev_pct": -2.9,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.029,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.0403,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": -0.0192,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": -0.0094,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Anthony Black",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "betmgm",
+   "price": 100,
+   "ticker": "KXNBAREB-26DEC02ORLDAL-ORLABLACK0-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    21,
+    5
+   ],
+   "top_ev_pct": -2.9,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.029,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.0403,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": -0.0192,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": -0.0094,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Nikola Jokic",
+   "game": "DEN@PHI",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Rebounds",
+   "line": "11.5",
+   "book": "fanduel",
+   "price": -114,
+   "ticker": "KXNBAREB-26DEC02DENPHI-DENNJOKIC15-12",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/+104",
+   "resting_usd": [
+    947,
+    63
+   ],
+   "top_ev_pct": -3.4,
+   "fair_pct": 51.45,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/+104",
+     "ev": -0.0341,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -100",
+     "quote": "-108/-100",
+     "ev": -0.0433,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0525,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/+104",
+     "ev": -0.0235,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/+104",
+     "ev": -0.0154,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Daniel Gafford",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "espnbet",
+   "price": -130,
+   "ticker": "KXNBAAST-26DEC02ORLDAL-DALDGAFFORD21-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-122/+117",
+   "resting_usd": [
+    1112,
+    27
+   ],
+   "top_ev_pct": -3.7,
+   "fair_pct": 54.44,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-122/+117",
+     "ev": -0.0369,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +113",
+     "quote": "-122/+113",
+     "ev": -0.0445,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +108",
+     "quote": "-122/+108",
+     "ev": -0.0545,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -127",
+     "quote": "-127/+117",
+     "ev": -0.0281,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -133",
+     "quote": "-133/+117",
+     "ev": -0.018,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Tristan Da Silva",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "betmgm",
+   "price": -115,
+   "ticker": "KXNBAREB-26DEC02ORLDAL-ORLTDASILVA23-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/+104",
+   "resting_usd": [
+    323,
+    6
+   ],
+   "top_ev_pct": -3.8,
+   "fair_pct": 51.45,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/+104",
+     "ev": -0.0381,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0564,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/+104",
+     "ev": -0.0275,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/+104",
+     "ev": -0.0194,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Dominick Barlow",
+   "game": "DEN@PHI",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Rebounds",
+   "line": "5.5",
+   "book": "draftkings",
+   "price": 111,
+   "ticker": "KXNBAREB-26DEC02DENPHI-PHIDBARLOW25-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-122",
+   "resting_usd": [
+    31,
+    85
+   ],
+   "top_ev_pct": -3.9,
+   "fair_pct": 45.56,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-122",
+     "ev": -0.0386,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+117/-127",
+     "ev": -0.0491,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": -0.0611,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-122",
+     "ev": -0.0176,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Jalen Brunson",
+   "game": "NYK@MIL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "betmgm",
+   "price": 110,
+   "ticker": "KXNBAREB-26DEC02NYKMIL-NYKJBRUNSON11-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-122",
+   "resting_usd": [
+    72,
+    16
+   ],
+   "top_ev_pct": -4.3,
+   "fair_pct": 45.56,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-122",
+     "ev": -0.0432,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+117/-127",
+     "ev": -0.0536,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": -0.0656,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-122",
+     "ev": -0.0341,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-122",
+     "ev": -0.0223,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Derrick White",
+   "game": "CHA@BOS",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "bovada",
+   "price": 130,
+   "ticker": "KXNBAREB-26DEC02CHABOS-BOSDWHITE9-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+138/-144",
+   "resting_usd": [
+    89,
+    14
+   ],
+   "top_ev_pct": -4.6,
+   "fair_pct": 41.5,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+138/-144",
+     "ev": -0.0455,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+138/-150",
+     "ev": -0.0569,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+138/-156",
+     "ev": -0.0677,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-144",
+     "ev": -0.0352,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-144",
+     "ev": -0.0222,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Bennett Stirtz",
+   "game": "BKN@OKC",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "betmgm",
+   "price": -139,
+   "ticker": "KXNBAAST-26DEC02BKNOKC-OKCBSTIRTZ14-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-127/+122",
+   "resting_usd": [
+    166,
+    8
+   ],
+   "top_ev_pct": -4.7,
+   "fair_pct": 55.45,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-127/+122",
+     "ev": -0.0466,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-127/+117",
+     "ev": -0.0555,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +113",
+     "quote": "-127/+113",
+     "ev": -0.0629,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -133",
+     "quote": "-133/+122",
+     "ev": -0.0368,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -138",
+     "quote": "-138/+122",
+     "ev": -0.029,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Duncan Robinson",
+   "game": "MEM@DET",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Rebounds",
+   "line": "1.5",
+   "book": "bovada",
+   "price": -172,
+   "ticker": "KXNBAREB-26DEC02MEMDET-DETDROBINSON55-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-156/+144",
+   "resting_usd": [
+    739,
+    58
+   ],
+   "top_ev_pct": -5.1,
+   "fair_pct": 59.98,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-156/+144",
+     "ev": -0.0515,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +138",
+     "quote": "-156/+138",
+     "ev": -0.0596,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +133",
+     "quote": "-156/+133",
+     "ev": -0.0667,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -163",
+     "quote": "-163/+144",
+     "ev": -0.0432,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -170",
+     "quote": "-170/+144",
+     "ev": -0.0353,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Cameron Johnson",
+   "game": "DEN@PHI",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "draftkings",
+   "price": -124,
+   "ticker": "KXNBAREB-26DEC02DENPHI-DENCJOHNSON23-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-113/+108",
+   "resting_usd": [
+    23,
+    1
+   ],
+   "top_ev_pct": -5.2,
+   "fair_pct": 52.49,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-113/+108",
+     "ev": -0.0518,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-113/+104",
+     "ev": -0.0603,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -100",
+     "quote": "-113/-100",
+     "ev": -0.0692,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/+108",
+     "ev": -0.044,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -122",
+     "quote": "-122/+108",
+     "ev": -0.0346,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Duncan Robinson",
+   "game": "MEM@DET",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "fanduel",
+   "price": -136,
+   "ticker": "KXNBAAST-26DEC02MEMDET-DETDROBINSON55-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-122/+117",
+   "resting_usd": [
+    2,
+    374
+   ],
+   "top_ev_pct": -5.5,
+   "fair_pct": 54.44,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-122/+117",
+     "ev": -0.0554,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +113",
+     "quote": "-122/+113",
+     "ev": -0.0629,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +108",
+     "quote": "-122/+108",
+     "ev": -0.0726,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -127",
+     "quote": "-127/+117",
+     "ev": -0.0467,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -133",
+     "quote": "-133/+117",
+     "ev": -0.0368,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Hugo Gonzalez",
+   "game": "CHA@BOS",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Points",
+   "line": "4.5",
+   "book": "draftkings",
+   "price": -115,
+   "ticker": "KXNBAPTS-26DEC02CHABOS-BOSHGONZALEZ28-5",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-104/-100",
+   "resting_usd": [
+    58,
+    9
+   ],
+   "top_ev_pct": -5.6,
+   "fair_pct": 50.49,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-104/-100",
+     "ev": -0.0561,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-104/-104",
+     "ev": -0.0652,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-104/-108",
+     "ev": -0.074,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-100",
+     "ev": -0.0472,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/-100",
+     "ev": -0.0367,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Tyrese Maxey",
+   "game": "DEN@PHI",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "espnbet",
+   "price": 125,
+   "ticker": "KXNBAREB-26DEC02DENPHI-PHITMAXEY0-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+133/-144",
+   "resting_usd": [
+    28,
+    2
+   ],
+   "top_ev_pct": -5.6,
+   "fair_pct": 41.95,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+133/-144",
+     "ev": -0.0562,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+133/-150",
+     "ev": -0.0673,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+133/-156",
+     "ev": -0.078,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-144",
+     "ev": -0.0435,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-144",
+     "ev": -0.0324,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Og Anunoby",
+   "game": "NYK@MIL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "espnbet",
+   "price": -150,
+   "ticker": "KXNBAAST-26DEC02NYKMIL-NYKOANUNOBY8-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-133/+127",
+   "resting_usd": [
+    50,
+    327
+   ],
+   "top_ev_pct": -5.8,
+   "fair_pct": 56.52,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-133/+127",
+     "ev": -0.0581,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-133/+122",
+     "ev": -0.0663,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-133/+117",
+     "ev": -0.0749,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -138",
+     "quote": "-138/+127",
+     "ev": -0.0505,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -144",
+     "quote": "-144/+127",
+     "ev": -0.0419,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Naz Reid",
+   "game": "CHA@BOS",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Rebounds",
+   "line": "7.5",
+   "book": "betmgm",
+   "price": 100,
+   "ticker": "KXNBAREB-26DEC02CHABOS-CHANREID0-8",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-117",
+   "resting_usd": [
+    62,
+    54
+   ],
+   "top_ev_pct": -5.8,
+   "fair_pct": 47.08,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-117",
+     "ev": -0.0584,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+108/-117",
+     "ev": -0.0584,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.0688,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-117",
+     "ev": -0.0392,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Ryan Rollins",
+   "game": "NYK@MIL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Points",
+   "line": "14.5",
+   "book": "fanduel",
+   "price": 100,
+   "ticker": "KXNBAPTS-26DEC02NYKMIL-MILRROLLINS13-15",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-117",
+   "resting_usd": [
+    1688,
+    103
+   ],
+   "top_ev_pct": -5.8,
+   "fair_pct": 47.08,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-117",
+     "ev": -0.0584,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.0688,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+108/-127",
+     "ev": -0.0788,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-117",
+     "ev": -0.0392,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Daniss Jenkins",
+   "game": "MEM@DET",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Assists",
+   "line": "5.5",
+   "book": "draftkings",
+   "price": 111,
+   "ticker": "KXNBAAST-26DEC02MEMDET-DETDJENKINS24-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+122/-127",
+   "resting_usd": [
+    45,
+    88
+   ],
+   "top_ev_pct": -6.0,
+   "fair_pct": 44.55,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+122/-127",
+     "ev": -0.06,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+122/-133",
+     "ev": -0.072,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+122/-138",
+     "ev": -0.0816,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-127",
+     "ev": -0.0491,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": -0.04,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Noah Clowney",
+   "game": "BKN@OKC",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "draftkings",
+   "price": 137,
+   "ticker": "KXNBAAST-26DEC02BKNOKC-BKNNCLOWNEY21-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+150/-156",
+   "resting_usd": [
+    60,
+    9
+   ],
+   "top_ev_pct": -6.3,
+   "fair_pct": 39.53,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+150/-156",
+     "ev": -0.0631,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+150/-163",
+     "ev": -0.0755,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+150/-170",
+     "ev": -0.0873,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-156",
+     "ev": -0.0515,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-156",
+     "ev": -0.0394,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Og Anunoby",
+   "game": "NYK@MIL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Rebounds",
+   "line": "5.5",
+   "book": "bovada",
+   "price": 110,
+   "ticker": "KXNBAREB-26DEC02NYKMIL-NYKOANUNOBY8-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+122/-127",
+   "resting_usd": [
+    34,
+    44
+   ],
+   "top_ev_pct": -6.4,
+   "fair_pct": 44.55,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+122/-127",
+     "ev": -0.0645,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+122/-133",
+     "ev": -0.0764,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+122/-138",
+     "ev": -0.086,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-127",
+     "ev": -0.0536,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": -0.0445,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Neemias Queta",
+   "game": "CHA@BOS",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Rebounds",
+   "line": "7.5",
+   "book": "espnbet",
+   "price": 115,
+   "ticker": "KXNBAREB-26DEC02CHABOS-BOSNQUETA88-8",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+127/-133",
+   "resting_usd": [
+    656,
+    43
+   ],
+   "top_ev_pct": -6.5,
+   "fair_pct": 43.48,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-133",
+     "ev": -0.0651,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+127/-138",
+     "ev": -0.0748,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.086,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-133",
+     "ev": -0.0544,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-133",
+     "ev": -0.0433,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Pj Washington Jr",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Rebounds",
+   "line": "5.5",
+   "book": "betmgm",
+   "price": 120,
+   "ticker": "KXNBAREB-26DEC02ORLDAL-DALPWASHINGTON25-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+133/-138",
+   "resting_usd": [
+    20,
+    63
+   ],
+   "top_ev_pct": -6.6,
+   "fair_pct": 42.47,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+133/-138",
+     "ev": -0.0657,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+133/-144",
+     "ev": -0.0771,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+133/-150",
+     "ev": -0.088,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-138",
+     "ev": -0.0533,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-138",
+     "ev": -0.0424,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Moussa Diabate",
+   "game": "CHA@BOS",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Rebounds",
+   "line": "9.5",
+   "book": "espnbet",
+   "price": 105,
+   "ticker": "KXNBAREB-26DEC02CHABOS-CHAMDIABATE14-10",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-122",
+   "resting_usd": [
+    31,
+    255
+   ],
+   "top_ev_pct": -6.6,
+   "fair_pct": 45.56,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-122",
+     "ev": -0.0659,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+117/-127",
+     "ev": -0.0761,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": -0.0878,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-122",
+     "ev": -0.0571,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-122",
+     "ev": -0.0456,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Michael Porter Jr",
+   "game": "BKN@OKC",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Points",
+   "line": "19.5",
+   "book": "draftkings",
+   "price": -109,
+   "ticker": "KXNBAPTS-26DEC02BKNOKC-BKNMPORTER17-20",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    508,
+    300
+   ],
+   "top_ev_pct": -6.9,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.0691,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.08,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0883,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": -0.0597,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": -0.0503,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Cade Cunningham",
+   "game": "MEM@DET",
+   "starts_at": "2026-12-03T00:00:00.000Z",
+   "market": "Assists",
+   "line": "7.5",
+   "book": "caesars",
+   "price": 114,
+   "ticker": "KXNBAAST-26DEC02MEMDET-DETCCUNNINGHAM2-8",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+127/-133",
+   "resting_usd": [
+    29,
+    401
+   ],
+   "top_ev_pct": -6.9,
+   "fair_pct": 43.48,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-133",
+     "ev": -0.0694,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+127/-138",
+     "ev": -0.0791,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.0902,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-133",
+     "ev": -0.0588,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-133",
+     "ev": -0.0478,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Julius Randle",
+   "game": "BKN@OKC",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Points",
+   "line": "19.5",
+   "book": "caesars",
+   "price": 100,
+   "ticker": "KXNBAPTS-26DEC02BKNOKC-BKNJRANDLE30-20",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+113/-117",
+   "resting_usd": [
+    5,
+    120
+   ],
+   "top_ev_pct": -7.0,
+   "fair_pct": 46.52,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+113/-117",
+     "ev": -0.0697,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+113/-122",
+     "ev": -0.0801,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+113/-127",
+     "ev": -0.09,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-117",
+     "ev": -0.0584,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Jared Mccain",
+   "game": "BKN@OKC",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "fanduel",
+   "price": 100,
+   "ticker": "KXNBAAST-26DEC02BKNOKC-OKCJMCCAIN3-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+113/-117",
+   "resting_usd": [
+    60,
+    2
+   ],
+   "top_ev_pct": -7.0,
+   "fair_pct": 46.52,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+113/-117",
+     "ev": -0.0697,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+113/-122",
+     "ev": -0.0801,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+113/-127",
+     "ev": -0.09,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-117",
+     "ev": -0.0584,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Desmond Bane",
+   "game": "ORL@DAL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Assists",
+   "line": "3.5",
+   "book": "fanduel",
+   "price": 116,
+   "ticker": "KXNBAAST-26DEC02ORLDAL-ORLDBANE3-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+127/-138",
+   "resting_usd": [
+    1759,
+    266
+   ],
+   "top_ev_pct": -7.0,
+   "fair_pct": 43.03,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-138",
+     "ev": -0.0705,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.0817,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+127/-150",
+     "ev": -0.0925,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-138",
+     "ev": -0.0598,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-138",
+     "ev": -0.0487,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Noah Clowney",
+   "game": "BKN@OKC",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "fanduel",
+   "price": -114,
+   "ticker": "KXNBAREB-26DEC02BKNOKC-BKNNCLOWNEY21-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-100/-104",
+   "resting_usd": [
+    50,
+    264
+   ],
+   "top_ev_pct": -7.1,
+   "fair_pct": 49.51,
+   "fetched_utc": "2026-12-02T17:40:44.940570+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-100/-104",
+     "ev": -0.0706,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-100/-108",
+     "ev": -0.0795,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-100/-113",
+     "ev": -0.0901,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-104",
+     "ev": -0.0614,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": -0.0525,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  }
+ ]
+}

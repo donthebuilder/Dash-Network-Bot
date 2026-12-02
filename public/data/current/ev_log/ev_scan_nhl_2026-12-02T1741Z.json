@@ -1,0 +1,2163 @@
+{
+ "sport": "nhl",
+ "fetched_utc": "2026-12-02T1741Z",
+ "date_et": "2026-12-02",
+ "props": 203,
+ "matched": 126,
+ "rows": [
+  {
+   "sport": "nhl",
+   "player": "Jake Neighbours",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 180,
+   "ticker": "KXNHLAST-26DEC02PITSTL-STLJNEIGHBOURS63-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+156/-186",
+   "resting_usd": [
+    216,
+    358
+   ],
+   "top_ev_pct": 3.6,
+   "fair_pct": 37.0,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+156/-186",
+     "ev": 0.0359,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -194",
+     "quote": "+156/-194",
+     "ev": 0.0222,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -203",
+     "quote": "+156/-203",
+     "ev": 0.0077,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-186",
+     "ev": 0.0488,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-186",
+     "ev": 0.0623,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Ben Kindel",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 375,
+   "ticker": "KXNHLGOAL-26DEC02PITSTL-PITBKINDEL81-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+355/-376",
+   "resting_usd": [
+    76,
+    203
+   ],
+   "top_ev_pct": 2.1,
+   "fair_pct": 21.49,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+355/-376",
+     "ev": 0.0208,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -400",
+     "quote": "+355/-400",
+     "ev": -0.0037,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -426",
+     "quote": "+355/-426",
+     "ev": -0.028,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +335",
+     "quote": "+335/-376",
+     "ev": 0.0443,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +317",
+     "quote": "+317/-376",
+     "ev": 0.0672,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Bryan Rust",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 190,
+   "ticker": "KXNHLAST-26DEC02PITSTL-PITBRUST17-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+178/-194",
+   "resting_usd": [
+    337,
+    8
+   ],
+   "top_ev_pct": 1.5,
+   "fair_pct": 34.99,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+178/-194",
+     "ev": 0.0146,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -203",
+     "quote": "+178/-203",
+     "ev": -0.0002,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -212",
+     "quote": "+178/-212",
+     "ev": -0.0143,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +170",
+     "quote": "+170/-194",
+     "ev": 0.0299,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +163",
+     "quote": "+163/-194",
+     "ev": 0.044,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Sidney Crosby",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 125,
+   "ticker": "KXNHLAST-26DEC02PITSTL-PITSCROSBY87-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-127",
+   "resting_usd": [
+    32,
+    12
+   ],
+   "top_ev_pct": 1.4,
+   "fair_pct": 45.07,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-127",
+     "ev": 0.014,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": 0.0012,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+117/-138",
+     "ev": -0.0091,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": 0.0237,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-127",
+     "ev": 0.0363,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Hendrix Lapierre",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 650,
+   "ticker": "KXNHLGOAL-26DEC02PITSTL-PITHLAPIERRE22-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+614/-669",
+   "resting_usd": [
+    1962,
+    28
+   ],
+   "top_ev_pct": 1.2,
+   "fair_pct": 13.5,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+614/-669",
+     "ev": 0.0124,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -733",
+     "quote": "+614/-733",
+     "ev": -0.0266,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -809",
+     "quote": "+614/-809",
+     "ev": -0.067,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +567",
+     "quote": "+567/-669",
+     "ev": 0.0481,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +525",
+     "quote": "+525/-669",
+     "ev": 0.0837,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Sidney Crosby",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -140,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-PITSCROSBY87-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-150/+138",
+   "resting_usd": [
+    6,
+    13
+   ],
+   "top_ev_pct": 1.1,
+   "fair_pct": 58.99,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-150/+138",
+     "ev": 0.0113,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +133",
+     "quote": "-150/+133",
+     "ev": 0.0037,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +127",
+     "quote": "-150/+127",
+     "ev": -0.006,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -156",
+     "quote": "-156/+138",
+     "ev": 0.0194,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -163",
+     "quote": "-163/+138",
+     "ev": 0.0285,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Rickard Rakell",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 210,
+   "ticker": "KXNHLAST-26DEC02PITSTL-PITRRAKELL67-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+203/-212",
+   "resting_usd": [
+    10,
+    5
+   ],
+   "top_ev_pct": 0.8,
+   "fair_pct": 32.53,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+203/-212",
+     "ev": 0.0083,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -223",
+     "quote": "+203/-223",
+     "ev": -0.0088,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+203/-233",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-212",
+     "ev": 0.0238,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +186",
+     "quote": "+186/-212",
+     "ev": 0.0384,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Ivan Demidov",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 180,
+   "ticker": "KXNHLAST-26DEC02TBMTL-MTLIDEMIDOV93-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+170/-186",
+   "resting_usd": [
+    358,
+    6
+   ],
+   "top_ev_pct": 0.8,
+   "fair_pct": 36.0,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+170/-186",
+     "ev": 0.0079,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -194",
+     "quote": "+170/-194",
+     "ev": -0.0056,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -203",
+     "quote": "+170/-203",
+     "ev": -0.02,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +163",
+     "quote": "+163/-186",
+     "ev": 0.0215,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-186",
+     "ev": 0.0359,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Ivan Demidov",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -105,
+   "ticker": "KXNHLPTS-26DEC02TBMTL-MTLIDEMIDOV93-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/-100",
+   "resting_usd": [
+    15,
+    14
+   ],
+   "top_ev_pct": -0.5,
+   "fair_pct": 50.96,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/-100",
+     "ev": -0.005,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0146,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-108/-108",
+     "ev": -0.0238,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/-100",
+     "ev": 0.006,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/-100",
+     "ev": 0.0145,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Lane Hutson",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "fanduel",
+   "price": -132,
+   "ticker": "KXNHLPTS-26DEC02TBMTL-MTLLHUTSON48-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-133/+127",
+   "resting_usd": [
+    18,
+    2
+   ],
+   "top_ev_pct": -0.7,
+   "fair_pct": 56.52,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-133/+127",
+     "ev": -0.0067,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-133/+122",
+     "ev": -0.0154,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-133/+117",
+     "ev": -0.0245,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -138",
+     "quote": "-138/+127",
+     "ev": 0.0012,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -144",
+     "quote": "-144/+127",
+     "ev": 0.0104,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Erik Karlsson",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 100,
+   "ticker": "KXNHLAST-26DEC02PITSTL-PITEKARLSSON65-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-100/-104",
+   "resting_usd": [
+    92,
+    16
+   ],
+   "top_ev_pct": -1.0,
+   "fair_pct": 49.51,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-100/-104",
+     "ev": -0.0098,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-100/-108",
+     "ev": -0.0192,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-100/-113",
+     "ev": -0.0305,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-104",
+     "ev": 0.0,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": 0.0094,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Rickard Rakell",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -120,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-PITRRAKELL67-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-122/+113",
+   "resting_usd": [
+    16,
+    12
+   ],
+   "top_ev_pct": -1.0,
+   "fair_pct": 54.0,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-122/+113",
+     "ev": -0.0099,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +108",
+     "quote": "-122/+108",
+     "ev": -0.0202,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-122/+104",
+     "ev": -0.0289,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -127",
+     "quote": "-127/+113",
+     "ev": -0.0008,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -133",
+     "quote": "-133/+113",
+     "ev": 0.0097,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Anthony Cirelli",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": 110,
+   "ticker": "KXNHLPTS-26DEC02TBMTL-TBACIRELLI71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-117",
+   "resting_usd": [
+    25,
+    34
+   ],
+   "top_ev_pct": -1.1,
+   "fair_pct": 47.08,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-117",
+     "ev": -0.0113,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.0223,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+108/-127",
+     "ev": -0.0327,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.0015,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-117",
+     "ev": 0.0088,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Evgeni Malkin",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -140,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-PITEMALKIN71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-138/+133",
+   "resting_usd": [
+    9,
+    28
+   ],
+   "top_ev_pct": -1.4,
+   "fair_pct": 57.53,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-138/+133",
+     "ev": -0.0137,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +127",
+     "quote": "-138/+127",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-138/+122",
+     "ev": -0.0319,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -144",
+     "quote": "-144/+133",
+     "ev": -0.0048,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -150",
+     "quote": "-150/+133",
+     "ev": 0.0037,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Robert Thomas",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -200,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-STLRTHOMAS18-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-203/+178",
+   "resting_usd": [
+    41,
+    640
+   ],
+   "top_ev_pct": -1.7,
+   "fair_pct": 65.52,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-203/+178",
+     "ev": -0.0171,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +170",
+     "quote": "-203/+170",
+     "ev": -0.025,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +163",
+     "quote": "-203/+163",
+     "ev": -0.0322,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -212",
+     "quote": "-212/+178",
+     "ev": -0.0098,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -223",
+     "quote": "-223/+178",
+     "ev": -0.0014,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Lane Hutson",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 102,
+   "ticker": "KXNHLAST-26DEC02TBMTL-MTLLHUTSON48-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    1,
+    161
+   ],
+   "top_ev_pct": -1.9,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.0193,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.0307,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0395,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": -0.0094,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": 0.0005,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Bryan Rust",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -120,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-PITBRUST17-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-117/+113",
+   "resting_usd": [
+    10,
+    12
+   ],
+   "top_ev_pct": -1.9,
+   "fair_pct": 53.48,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-117/+113",
+     "ev": -0.0194,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +108",
+     "quote": "-117/+108",
+     "ev": -0.0298,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-117/+104",
+     "ev": -0.0384,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -122",
+     "quote": "-122/+113",
+     "ev": -0.0099,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -127",
+     "quote": "-127/+113",
+     "ev": -0.0008,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Evgeni Malkin",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 270,
+   "ticker": "KXNHLGOAL-26DEC02PITSTL-PITEMALKIN71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+270/-285",
+   "resting_usd": [
+    1466,
+    14
+   ],
+   "top_ev_pct": -2.0,
+   "fair_pct": 26.5,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+270/-285",
+     "ev": -0.0196,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -300",
+     "quote": "+270/-300",
+     "ev": -0.0379,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -317",
+     "quote": "+270/-317",
+     "ev": -0.0572,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +257",
+     "quote": "+257/-285",
+     "ev": -0.0016,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +245",
+     "quote": "+245/-285",
+     "ev": 0.016,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Aleksanteri Kaskimaki",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 625,
+   "ticker": "KXNHLGOAL-26DEC02PITSTL-STLAKASKIMAKI-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+614/-669",
+   "resting_usd": [
+    1096,
+    73
+   ],
+   "top_ev_pct": -2.1,
+   "fair_pct": 13.5,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+614/-669",
+     "ev": -0.0214,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -900",
+     "quote": "+614/-900",
+     "ev": -0.1384,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +567",
+     "quote": "+567/-669",
+     "ev": 0.0131,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +525",
+     "quote": "+525/-669",
+     "ev": 0.0476,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Nick Suzuki",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -190,
+   "ticker": "KXNHLPTS-26DEC02TBMTL-MTLNSUZUKI14-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-186/+170",
+   "resting_usd": [
+    424,
+    38
+   ],
+   "top_ev_pct": -2.3,
+   "fair_pct": 64.0,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-186/+170",
+     "ev": -0.0231,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +163",
+     "quote": "-186/+163",
+     "ev": -0.0305,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +156",
+     "quote": "-186/+156",
+     "ev": -0.0383,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -194",
+     "quote": "-194/+170",
+     "ev": -0.0157,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -203",
+     "quote": "-203/+170",
+     "ev": -0.0079,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Dylan Larkin",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 210,
+   "ticker": "KXNHLGOAL-26DEC02TBMTL-MTLDLARKIN71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+212/-223",
+   "resting_usd": [
+    176,
+    66
+   ],
+   "top_ev_pct": -2.3,
+   "fair_pct": 31.5,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+212/-223",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+212/-233",
+     "ev": -0.038,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+212/-245",
+     "ev": -0.0545,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-223",
+     "ev": -0.0088,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": 0.0066,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Kris Letang",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 1050,
+   "ticker": "KXNHLGOAL-26DEC02PITSTL-PITKLETANG58-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1011/-1150",
+   "resting_usd": [
+    304,
+    5
+   ],
+   "top_ev_pct": -2.4,
+   "fair_pct": 8.49,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1011/-1150",
+     "ev": -0.0237,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1329",
+     "quote": "+1011/-1329",
+     "ev": -0.0855,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1567",
+     "quote": "+1011/-1567",
+     "ev": -0.1509,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +900",
+     "quote": "+900/-1150",
+     "ev": 0.0302,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +809",
+     "quote": "+809/-1150",
+     "ev": 0.0824,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Ilya Mikheyev",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 475,
+   "ticker": "KXNHLGOAL-26DEC02TBMTL-TBIMIKHEYEV95-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+456/-525",
+   "resting_usd": [
+    576,
+    150
+   ],
+   "top_ev_pct": -2.4,
+   "fair_pct": 16.97,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+456/-525",
+     "ev": -0.024,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -567",
+     "quote": "+456/-567",
+     "ev": -0.0544,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -614",
+     "quote": "+456/-614",
+     "ev": -0.0849,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +426",
+     "quote": "+426/-525",
+     "ev": 0.0042,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +400",
+     "quote": "+400/-525",
+     "ev": 0.031,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Robert Thomas",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": -125,
+   "ticker": "KXNHLAST-26DEC02PITSTL-STLRTHOMAS18-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-127/+108",
+   "resting_usd": [
+    677,
+    263
+   ],
+   "top_ev_pct": -2.9,
+   "fair_pct": 53.94,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-127/+108",
+     "ev": -0.0291,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-127/+104",
+     "ev": -0.0375,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -100",
+     "quote": "-127/-100",
+     "ev": -0.0463,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -133",
+     "quote": "-133/+108",
+     "ev": -0.0188,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -138",
+     "quote": "-138/+108",
+     "ev": -0.0106,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Alexandre Texier",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 525,
+   "ticker": "KXNHLGOAL-26DEC02TBMTL-MTLATEXIER85-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+525/-567",
+   "resting_usd": [
+    3369,
+    94
+   ],
+   "top_ev_pct": -3.2,
+   "fair_pct": 15.49,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+525/-567",
+     "ev": -0.0318,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -614",
+     "quote": "+525/-614",
+     "ev": -0.0637,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -669",
+     "quote": "+525/-669",
+     "ev": -0.0969,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +488",
+     "quote": "+488/-567",
+     "ev": -0.0013,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +456",
+     "quote": "+456/-567",
+     "ev": 0.0278,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Dylan Holloway",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -155,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-STLDHOLLOWAY81-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-150/+133",
+   "resting_usd": [
+    25,
+    285
+   ],
+   "top_ev_pct": -3.7,
+   "fair_pct": 58.55,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-150/+133",
+     "ev": -0.0368,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +127",
+     "quote": "-150/+127",
+     "ev": -0.0461,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-150/+122",
+     "ev": -0.0542,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -156",
+     "quote": "-156/+133",
+     "ev": -0.029,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -163",
+     "quote": "-163/+133",
+     "ev": -0.0203,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Dylan Holloway",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 200,
+   "ticker": "KXNHLGOAL-26DEC02PITSTL-STLDHOLLOWAY81-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+203/-223",
+   "resting_usd": [
+    706,
+    178
+   ],
+   "top_ev_pct": -4.1,
+   "fair_pct": 31.97,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+203/-223",
+     "ev": -0.0408,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+203/-233",
+     "ev": -0.0549,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+203/-245",
+     "ev": -0.071,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": -0.0258,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +186",
+     "quote": "+186/-223",
+     "ev": -0.0119,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Brayden Point",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -160,
+   "ticker": "KXNHLPTS-26DEC02TBMTL-TBBPOINT21-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-156/+133",
+   "resting_usd": [
+    257,
+    11
+   ],
+   "top_ev_pct": -4.1,
+   "fair_pct": 59.02,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-156/+133",
+     "ev": -0.0409,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-156/+122",
+     "ev": -0.058,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-156/+117",
+     "ev": -0.0663,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -163",
+     "quote": "-163/+133",
+     "ev": -0.0323,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -170",
+     "quote": "-170/+133",
+     "ev": -0.0242,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Cole Caufield",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 186,
+   "ticker": "KXNHLAST-26DEC02TBMTL-MTLCCAUFIELD13-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+194/-203",
+   "resting_usd": [
+    1,
+    315
+   ],
+   "top_ev_pct": -4.2,
+   "fair_pct": 33.51,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+194/-203",
+     "ev": -0.0417,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -212",
+     "quote": "+194/-212",
+     "ev": -0.0554,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -223",
+     "quote": "+194/-223",
+     "ev": -0.0713,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +186",
+     "quote": "+186/-203",
+     "ev": -0.0282,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +178",
+     "quote": "+178/-203",
+     "ev": -0.014,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Cole Caufield",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 155,
+   "ticker": "KXNHLGOAL-26DEC02TBMTL-MTLCCAUFIELD13-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+163/-170",
+   "resting_usd": [
+    4670,
+    58
+   ],
+   "top_ev_pct": -4.3,
+   "fair_pct": 37.53,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+163/-170",
+     "ev": -0.043,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+163/-178",
+     "ev": -0.0567,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+163/-186",
+     "ev": -0.0697,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-170",
+     "ev": -0.0298,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-170",
+     "ev": -0.018,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Evgeni Malkin",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 120,
+   "ticker": "KXNHLAST-26DEC02PITSTL-PITEMALKIN71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+127/-133",
+   "resting_usd": [
+    10,
+    228
+   ],
+   "top_ev_pct": -4.3,
+   "fair_pct": 43.48,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-133",
+     "ev": -0.0433,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+127/-138",
+     "ev": -0.0533,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.0647,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-133",
+     "ev": -0.0324,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-133",
+     "ev": -0.0211,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Brayden Point",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "draftkings",
+   "price": 145,
+   "ticker": "KXNHLAST-26DEC02TBMTL-TBBPOINT21-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+150/-163",
+   "resting_usd": [
+    0,
+    150
+   ],
+   "top_ev_pct": -4.4,
+   "fair_pct": 39.01,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+150/-163",
+     "ev": -0.0443,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+150/-170",
+     "ev": -0.0565,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+150/-178",
+     "ev": -0.0698,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-163",
+     "ev": -0.0324,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-163",
+     "ev": -0.0198,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jake Guentzel",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -220,
+   "ticker": "KXNHLPTS-26DEC02TBMTL-TBJGUENTZEL59-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-203/+178",
+   "resting_usd": [
+    200,
+    12
+   ],
+   "top_ev_pct": -4.7,
+   "fair_pct": 65.52,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-203/+178",
+     "ev": -0.0469,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +170",
+     "quote": "-203/+170",
+     "ev": -0.0545,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +163",
+     "quote": "-203/+163",
+     "ev": -0.0615,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -212",
+     "quote": "-212/+178",
+     "ev": -0.0398,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -223",
+     "quote": "-223/+178",
+     "ev": -0.0317,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jake Neighbours",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -125,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-STLJNEIGHBOURS63-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-117/+108",
+   "resting_usd": [
+    230,
+    260
+   ],
+   "top_ev_pct": -4.7,
+   "fair_pct": 52.92,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-117/+108",
+     "ev": -0.0474,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-117/+104",
+     "ev": -0.0559,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -100",
+     "quote": "-117/-100",
+     "ev": -0.0647,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -122",
+     "quote": "-122/+108",
+     "ev": -0.0381,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -127",
+     "quote": "-127/+108",
+     "ev": -0.0291,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Ben Kindel",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": 135,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-PITBKINDEL81-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    12,
+    9
+   ],
+   "top_ev_pct": -4.8,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.0485,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0595,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0719,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0364,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0258,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Dylan Larkin",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 150,
+   "ticker": "KXNHLAST-26DEC02TBMTL-MTLDLARKIN71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+156/-170",
+   "resting_usd": [
+    10,
+    8
+   ],
+   "top_ev_pct": -4.9,
+   "fair_pct": 38.05,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+156/-170",
+     "ev": -0.0489,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+156/-178",
+     "ev": -0.0623,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+156/-186",
+     "ev": -0.0751,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-170",
+     "ev": -0.0372,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-170",
+     "ev": -0.0251,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Dylan Holloway",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 150,
+   "ticker": "KXNHLAST-26DEC02PITSTL-STLDHOLLOWAY81-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+156/-170",
+   "resting_usd": [
+    0,
+    186
+   ],
+   "top_ev_pct": -4.9,
+   "fair_pct": 38.05,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+156/-170",
+     "ev": -0.0489,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+156/-178",
+     "ev": -0.0623,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+156/-186",
+     "ev": -0.0751,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-170",
+     "ev": -0.0372,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-170",
+     "ev": -0.0251,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Philip Broberg",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": 100,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-STLPBROBERG6-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-117",
+   "resting_usd": [
+    10,
+    349
+   ],
+   "top_ev_pct": -4.9,
+   "fair_pct": 47.55,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+104/-122",
+     "ev": -0.0594,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+104/-127",
+     "ev": -0.0694,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-117",
+     "ev": -0.0392,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-117",
+     "ev": -0.0294,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Erik Karlsson",
+   "game": "PIT@STL",
+   "starts_at": "2026-12-03T01:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -140,
+   "ticker": "KXNHLPTS-26DEC02PITSTL-PITEKARLSSON65-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-127/+122",
+   "resting_usd": [
+    8,
+    13
+   ],
+   "top_ev_pct": -4.9,
+   "fair_pct": 55.45,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-127/+122",
+     "ev": -0.0494,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-127/+117",
+     "ev": -0.0583,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +113",
+     "quote": "-127/+113",
+     "ev": -0.0657,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -133",
+     "quote": "-133/+122",
+     "ev": -0.0396,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -138",
+     "quote": "-138/+122",
+     "ev": -0.0319,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Dylan Larkin",
+   "game": "TB@MTL",
+   "starts_at": "2026-12-03T00:30:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -150,
+   "ticker": "KXNHLPTS-26DEC02TBMTL-MTLDLARKIN71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-138/+127",
+   "resting_usd": [
+    9,
+    21
+   ],
+   "top_ev_pct": -5.1,
+   "fair_pct": 56.97,
+   "fetched_utc": "2026-12-02T17:40:59.596726+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-138/+127",
+     "ev": -0.0505,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-138/+122",
+     "ev": -0.0588,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-138/+117",
+     "ev": -0.0674,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -144",
+     "quote": "-144/+127",
+     "ev": -0.0419,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -150",
+     "quote": "-150/+127",
+     "ev": -0.0336,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  }
+ ]
+}
