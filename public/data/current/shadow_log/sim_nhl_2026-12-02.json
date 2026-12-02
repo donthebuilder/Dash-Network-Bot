@@ -1,0 +1,1 @@
+{"date": "2026-12-02", "sport": "nhl", "sims": 20000, "players": [{"name": "Jake Guentzel", "team": "TBL", "opp": "MTL", "game": "TBL@MTL", "p_team_win": 0.538, "p_goal_sim": 0.9422, "p_goal_board": 0.1879, "p_point_sim": 0.9422, "p_points_board": 0.5026, "p_goal_and_win": 0.537, "p_goal_given_win": 0.9974, "p_goal_given_loss": 0.8777, "p_2plus_goals": 0.7841}]}

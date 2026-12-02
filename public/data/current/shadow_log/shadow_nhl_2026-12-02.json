@@ -1,0 +1,1 @@
+{"date": "2026-12-02", "sport": "nhl", "model_versions": "nhl_goal_v2", "rows": [{"name": "Jake Guentzel", "team": "TBL", "opp": "MTL", "p_play": 1.0, "p": {"goal": 0.1879, "points": 0.5026, "assists": 0.2903, "shots3": 0.3041}, "b": {"goal": 1.0, "points": 1.8, "assists": 0.8, "shots3": 3.0}}]}
