@@ -1,0 +1,2169 @@
+{
+ "sport": "nhl",
+ "fetched_utc": "2026-12-03T2140Z",
+ "date_et": "2026-12-03",
+ "props": 621,
+ "matched": 437,
+ "rows": [
+  {
+   "sport": "nhl",
+   "player": "Michael Kesselring",
+   "game": "SJ@NYR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 2000,
+   "ticker": "KXNHLGOAL-26DEC03SJNYR-SJMKESSELRING7-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1567/-1900",
+   "resting_usd": [
+    4635,
+    1
+   ],
+   "top_ev_pct": 15.1,
+   "fair_pct": 5.48,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1567/-1900",
+     "ev": 0.1511,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -2400",
+     "quote": "+1567/-2400",
+     "ev": 0.0329,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -3233",
+     "quote": "+1567/-3233",
+     "ev": -0.0988,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1329",
+     "quote": "+1329/-1900",
+     "ev": 0.246,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1150",
+     "quote": "+1150/-1900",
+     "ev": 0.3363,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Noel Acciari",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 900,
+   "ticker": "KXNHLGOAL-26DEC03NYIPHI-PHINACCIARI52-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+809/-900",
+   "resting_usd": [
+    6321,
+    8
+   ],
+   "top_ev_pct": 4.9,
+   "fair_pct": 10.49,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+809/-900",
+     "ev": 0.0492,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1011",
+     "quote": "+809/-1011",
+     "ev": -0.0036,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1150",
+     "quote": "+809/-1150",
+     "ev": -0.0587,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +733",
+     "quote": "+733/-900",
+     "ev": 0.097,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +669",
+     "quote": "+669/-900",
+     "ev": 0.1432,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Tye Kartye",
+   "game": "SJ@NYR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 280,
+   "ticker": "KXNHLAST-26DEC03SJNYR-NYRTKARTYE24-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+257/-270",
+   "resting_usd": [
+    10,
+    46
+   ],
+   "top_ev_pct": 4.6,
+   "fair_pct": 27.52,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+257/-270",
+     "ev": 0.0456,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -285",
+     "quote": "+257/-285",
+     "ev": 0.0254,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -300",
+     "quote": "+257/-300",
+     "ev": 0.0064,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +245",
+     "quote": "+245/-270",
+     "ev": 0.0639,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +233",
+     "quote": "+233/-270",
+     "ev": 0.0834,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Oliver Bonk",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 1400,
+   "ticker": "KXNHLGOAL-26DEC03NYIPHI-PHIOBONK59-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1150/-1567",
+   "resting_usd": [
+    9048,
+    2
+   ],
+   "top_ev_pct": 4.2,
+   "fair_pct": 6.94,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1150/-1567",
+     "ev": 0.0416,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1900",
+     "quote": "+1150/-1900",
+     "ev": -0.0455,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -2400",
+     "quote": "+1150/-2400",
+     "ev": -0.1405,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1011",
+     "quote": "+1011/-1567",
+     "ev": 0.1076,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +900",
+     "quote": "+900/-1567",
+     "ev": 0.171,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Adam Pelech",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 1800,
+   "ticker": "KXNHLGOAL-26DEC03NYIPHI-NYIAPELECH3-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1567/-1900",
+   "resting_usd": [
+    9936,
+    1
+   ],
+   "top_ev_pct": 4.1,
+   "fair_pct": 5.48,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1567/-1900",
+     "ev": 0.0415,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -2400",
+     "quote": "+1567/-2400",
+     "ev": -0.0654,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -3233",
+     "quote": "+1567/-3233",
+     "ev": -0.1846,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1329",
+     "quote": "+1329/-1900",
+     "ev": 0.1273,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1150",
+     "quote": "+1150/-1900",
+     "ev": 0.2091,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Gustav Forsling",
+   "game": "FLA@TOR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 1500,
+   "ticker": "KXNHLGOAL-26DEC03FLATOR-FLAGFORSLING42-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1329/-1567",
+   "resting_usd": [
+    3051,
+    2
+   ],
+   "top_ev_pct": 3.7,
+   "fair_pct": 6.48,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1329/-1567",
+     "ev": 0.0373,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1900",
+     "quote": "+1329/-1900",
+     "ev": -0.0507,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -2400",
+     "quote": "+1329/-2400",
+     "ev": -0.1466,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1150",
+     "quote": "+1150/-1567",
+     "ev": 0.111,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1011",
+     "quote": "+1011/-1567",
+     "ev": 0.1814,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Christian Dvorak",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 230,
+   "ticker": "KXNHLAST-26DEC03NYIPHI-PHICDVORAK22-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+212/-233",
+   "resting_usd": [
+    396,
+    8
+   ],
+   "top_ev_pct": 2.4,
+   "fair_pct": 31.03,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+212/-233",
+     "ev": 0.0241,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+212/-245",
+     "ev": 0.0065,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -257",
+     "quote": "+212/-257",
+     "ev": -0.01,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-233",
+     "ev": 0.0396,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-233",
+     "ev": 0.0559,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Brayden Schenn",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 220,
+   "ticker": "KXNHLAST-26DEC03NYIPHI-NYIBSCHENN10-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+203/-223",
+   "resting_usd": [
+    26,
+    8
+   ],
+   "top_ev_pct": 2.3,
+   "fair_pct": 31.97,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+203/-223",
+     "ev": 0.0232,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+203/-233",
+     "ev": 0.0081,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+203/-245",
+     "ev": -0.0091,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": 0.0391,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +186",
+     "quote": "+186/-223",
+     "ev": 0.054,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Tye Kartye",
+   "game": "SJ@NYR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": 140,
+   "ticker": "KXNHLPTS-26DEC03SJNYR-NYRTKARTYE24-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+133/-138",
+   "resting_usd": [
+    1,
+    6
+   ],
+   "top_ev_pct": 1.9,
+   "fair_pct": 42.47,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+133/-138",
+     "ev": 0.0192,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+133/-144",
+     "ev": 0.0068,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+133/-150",
+     "ev": -0.0051,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-138",
+     "ev": 0.0328,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-138",
+     "ev": 0.0446,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Tony Deangelo",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 1100,
+   "ticker": "KXNHLGOAL-26DEC03NYIPHI-NYITDEANGELO77-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1011/-1150",
+   "resting_usd": [
+    543,
+    2
+   ],
+   "top_ev_pct": 1.9,
+   "fair_pct": 8.49,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1011/-1150",
+     "ev": 0.0187,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1329",
+     "quote": "+1011/-1329",
+     "ev": -0.0458,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1567",
+     "quote": "+1011/-1567",
+     "ev": -0.1139,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +900",
+     "quote": "+900/-1150",
+     "ev": 0.075,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +809",
+     "quote": "+809/-1150",
+     "ev": 0.1295,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Artturi Lehkonen",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 195,
+   "ticker": "KXNHLGOAL-26DEC03COLDET-COLALEHKONEN62-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+186/-194",
+   "resting_usd": [
+    302,
+    20
+   ],
+   "top_ev_pct": 1.7,
+   "fair_pct": 34.49,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+186/-194",
+     "ev": 0.0174,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -203",
+     "quote": "+186/-203",
+     "ev": 0.0024,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -212",
+     "quote": "+186/-212",
+     "ev": -0.0119,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +178",
+     "quote": "+178/-194",
+     "ev": 0.0321,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +170",
+     "quote": "+170/-194",
+     "ev": 0.0477,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Kirill Marchenko",
+   "game": "FLA@TOR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 175,
+   "ticker": "KXNHLAST-26DEC03FLATOR-TORKMARCHENKO86-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+163/-178",
+   "resting_usd": [
+    25,
+    54
+   ],
+   "top_ev_pct": 1.7,
+   "fair_pct": 36.99,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+163/-178",
+     "ev": 0.0173,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+163/-186",
+     "ev": 0.0033,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -194",
+     "quote": "+163/-194",
+     "ev": -0.01,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-178",
+     "ev": 0.0314,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-178",
+     "ev": 0.0442,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Cale Makar",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": -111,
+   "ticker": "KXNHLAST-26DEC03COLDET-COLCMAKAR8-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-117/+113",
+   "resting_usd": [
+    14,
+    20
+   ],
+   "top_ev_pct": 1.7,
+   "fair_pct": 53.48,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-117/+113",
+     "ev": 0.0167,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +108",
+     "quote": "-117/+108",
+     "ev": 0.006,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-117/+104",
+     "ev": -0.003,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -122",
+     "quote": "-122/+113",
+     "ev": 0.0266,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -127",
+     "quote": "-127/+113",
+     "ev": 0.036,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Logan Stanley",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 1750,
+   "ticker": "KXNHLGOAL-26DEC03NYIPHI-NYILSTANLEY8-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1567/-1900",
+   "resting_usd": [
+    6676,
+    28
+   ],
+   "top_ev_pct": 1.4,
+   "fair_pct": 5.48,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1567/-1900",
+     "ev": 0.0141,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -2400",
+     "quote": "+1567/-2400",
+     "ev": -0.09,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -3233",
+     "quote": "+1567/-3233",
+     "ev": -0.2061,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1329",
+     "quote": "+1329/-1900",
+     "ev": 0.0977,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1150",
+     "quote": "+1150/-1900",
+     "ev": 0.1772,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jt Miller",
+   "game": "SJ@NYR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 118,
+   "ticker": "KXNHLAST-26DEC03SJNYR-NYRJMILLER8-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+113/-117",
+   "resting_usd": [
+    133,
+    10
+   ],
+   "top_ev_pct": 1.4,
+   "fair_pct": 46.52,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+113/-117",
+     "ev": 0.014,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+113/-122",
+     "ev": 0.0027,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+113/-127",
+     "ev": -0.0082,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-117",
+     "ev": 0.0263,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": 0.0366,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Tj Hughes",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 170,
+   "ticker": "KXNHLAST-26DEC03COLDET-COLTHUGHES13-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+163/-170",
+   "resting_usd": [
+    339,
+    105
+   ],
+   "top_ev_pct": 1.3,
+   "fair_pct": 37.53,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+163/-170",
+     "ev": 0.0133,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+163/-178",
+     "ev": -0.0012,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+163/-186",
+     "ev": -0.015,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-170",
+     "ev": 0.0272,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-170",
+     "ev": 0.0398,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Bo Horvat",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -140,
+   "ticker": "KXNHLPTS-26DEC03NYIPHI-NYIBHORVAT14-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-150/+138",
+   "resting_usd": [
+    8,
+    14
+   ],
+   "top_ev_pct": 1.1,
+   "fair_pct": 58.99,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-150/+138",
+     "ev": 0.0113,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +133",
+     "quote": "-150/+133",
+     "ev": 0.0037,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +127",
+     "quote": "-150/+127",
+     "ev": -0.006,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -156",
+     "quote": "-156/+138",
+     "ev": 0.0194,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -163",
+     "quote": "-163/+138",
+     "ev": 0.0285,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Gabriel Landeskog",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "draftkings",
+   "price": 225,
+   "ticker": "KXNHLAST-26DEC03COLDET-COLGLANDESKOG92-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+212/-233",
+   "resting_usd": [
+    354,
+    16
+   ],
+   "top_ev_pct": 0.9,
+   "fair_pct": 31.03,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+212/-233",
+     "ev": 0.0086,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+212/-245",
+     "ev": -0.0087,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -257",
+     "quote": "+212/-257",
+     "ev": -0.025,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-233",
+     "ev": 0.0238,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-233",
+     "ev": 0.0399,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Seth Jarvis",
+   "game": "CBJ@CAR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 210,
+   "ticker": "KXNHLGOAL-26DEC03CBJCAR-CARSJARVIS24-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+203/-212",
+   "resting_usd": [
+    554,
+    31
+   ],
+   "top_ev_pct": 0.8,
+   "fair_pct": 32.53,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+203/-212",
+     "ev": 0.0083,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -223",
+     "quote": "+203/-223",
+     "ev": -0.0088,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+203/-233",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-212",
+     "ev": 0.0238,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +186",
+     "quote": "+186/-212",
+     "ev": 0.0384,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Matthew Knies",
+   "game": "CBJ@CAR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 220,
+   "ticker": "KXNHLAST-26DEC03CBJCAR-CBJMKNIES23-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+212/-223",
+   "resting_usd": [
+    17,
+    46
+   ],
+   "top_ev_pct": 0.8,
+   "fair_pct": 31.5,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+212/-223",
+     "ev": 0.0081,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+212/-233",
+     "ev": -0.0069,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+212/-245",
+     "ev": -0.024,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-223",
+     "ev": 0.0232,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": 0.0391,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Sam Malinski",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 220,
+   "ticker": "KXNHLAST-26DEC03COLDET-COLSMALINSKI70-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+212/-223",
+   "resting_usd": [
+    19,
+    4
+   ],
+   "top_ev_pct": 0.8,
+   "fair_pct": 31.5,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+212/-223",
+     "ev": 0.0081,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+212/-233",
+     "ev": -0.0069,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+212/-245",
+     "ev": -0.024,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-223",
+     "ev": 0.0232,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": 0.0391,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Thomas Chabot",
+   "game": "NJ@OTT",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 180,
+   "ticker": "KXNHLAST-26DEC03NJOTT-OTTTCHABOT72-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+170/-186",
+   "resting_usd": [
+    18,
+    5
+   ],
+   "top_ev_pct": 0.8,
+   "fair_pct": 36.0,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+170/-186",
+     "ev": 0.0079,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -194",
+     "quote": "+170/-194",
+     "ev": -0.0056,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -203",
+     "quote": "+170/-203",
+     "ev": -0.02,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +163",
+     "quote": "+163/-186",
+     "ev": 0.0215,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-186",
+     "ev": 0.0359,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Thomas Chabot",
+   "game": "NJ@OTT",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": 145,
+   "ticker": "KXNHLPTS-26DEC03NJOTT-OTTTCHABOT72-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+138/-150",
+   "resting_usd": [
+    14,
+    8
+   ],
+   "top_ev_pct": 0.5,
+   "fair_pct": 41.01,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+138/-150",
+     "ev": 0.0046,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+138/-156",
+     "ev": -0.0069,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+138/-163",
+     "ev": -0.0198,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": 0.0156,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-150",
+     "ev": 0.0294,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Anton Lundell",
+   "game": "FLA@TOR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 390,
+   "ticker": "KXNHLGOAL-26DEC03FLATOR-FLAALUNDELL15-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+376/-400",
+   "resting_usd": [
+    2450,
+    8
+   ],
+   "top_ev_pct": 0.5,
+   "fair_pct": 20.5,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+376/-400",
+     "ev": 0.0045,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -426",
+     "quote": "+376/-426",
+     "ev": -0.0202,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -456",
+     "quote": "+376/-456",
+     "ev": -0.0464,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +355",
+     "quote": "+355/-400",
+     "ev": 0.0278,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +335",
+     "quote": "+335/-400",
+     "ev": 0.0517,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "John Tavares",
+   "game": "FLA@TOR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 175,
+   "ticker": "KXNHLAST-26DEC03FLATOR-TORJTAVARES91-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+170/-178",
+   "resting_usd": [
+    14,
+    63
+   ],
+   "top_ev_pct": 0.4,
+   "fair_pct": 36.5,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+170/-178",
+     "ev": 0.0038,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+170/-186",
+     "ev": -0.0101,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -194",
+     "quote": "+170/-194",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +163",
+     "quote": "+163/-178",
+     "ev": 0.0173,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-178",
+     "ev": 0.0314,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Brady Tkachuk",
+   "game": "FLA@TOR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 175,
+   "ticker": "KXNHLGOAL-26DEC03FLATOR-FLABTKACHUK8-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+170/-178",
+   "resting_usd": [
+    1970,
+    19
+   ],
+   "top_ev_pct": 0.4,
+   "fair_pct": 36.5,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+170/-178",
+     "ev": 0.0038,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+170/-186",
+     "ev": -0.0101,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -194",
+     "quote": "+170/-194",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +163",
+     "quote": "+163/-178",
+     "ev": 0.0173,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-178",
+     "ev": 0.0314,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jamie Drysdale",
+   "game": "NYI@PHI",
+   "starts_at": "2026-12-04T00:30:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 175,
+   "ticker": "KXNHLAST-26DEC03NYIPHI-PHIJDRYSDALE9-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+170/-178",
+   "resting_usd": [
+    414,
+    6
+   ],
+   "top_ev_pct": 0.4,
+   "fair_pct": 36.5,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+170/-178",
+     "ev": 0.0038,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+170/-186",
+     "ev": -0.0101,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -194",
+     "quote": "+170/-194",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +163",
+     "quote": "+163/-178",
+     "ev": 0.0173,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-178",
+     "ev": 0.0314,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Seth Jones",
+   "game": "FLA@TOR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 122,
+   "ticker": "KXNHLAST-26DEC03FLATOR-FLASJONES3-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-127",
+   "resting_usd": [
+    410,
+    17
+   ],
+   "top_ev_pct": 0.0,
+   "fair_pct": 45.07,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-127",
+     "ev": 0.0005,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": -0.0122,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+117/-138",
+     "ev": -0.0223,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": 0.01,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-127",
+     "ev": 0.0225,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Logan Stankoven",
+   "game": "CBJ@CAR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -115,
+   "ticker": "KXNHLPTS-26DEC03CBJCAR-CARLSTANKOVEN22-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-117/+113",
+   "resting_usd": [
+    97,
+    17
+   ],
+   "top_ev_pct": -0.0,
+   "fair_pct": 53.48,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-117/+113",
+     "ev": -0.0001,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +108",
+     "quote": "-117/+108",
+     "ev": -0.0106,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-117/+104",
+     "ev": -0.0194,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -122",
+     "quote": "-122/+113",
+     "ev": 0.0096,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -127",
+     "quote": "-127/+113",
+     "ev": 0.019,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Eric Robinson",
+   "game": "CBJ@CAR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 700,
+   "ticker": "KXNHLGOAL-26DEC03CBJCAR-CAREROBINSON50-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+669/-733",
+   "resting_usd": [
+    2969,
+    4
+   ],
+   "top_ev_pct": -0.0,
+   "fair_pct": 12.5,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+669/-733",
+     "ev": -0.0002,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -809",
+     "quote": "+669/-809",
+     "ev": -0.0422,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -900",
+     "quote": "+669/-900",
+     "ev": -0.0855,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +614",
+     "quote": "+614/-733",
+     "ev": 0.0383,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +567",
+     "quote": "+567/-733",
+     "ev": 0.0753,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Devon Toews",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 525,
+   "ticker": "KXNHLGOAL-26DEC03COLDET-COLDTOEWS7-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+488/-567",
+   "resting_usd": [
+    642,
+    25
+   ],
+   "top_ev_pct": -0.1,
+   "fair_pct": 15.98,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+488/-567",
+     "ev": -0.0013,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -614",
+     "quote": "+488/-614",
+     "ev": -0.0339,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -669",
+     "quote": "+488/-669",
+     "ev": -0.0678,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +456",
+     "quote": "+456/-567",
+     "ev": 0.0278,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +426",
+     "quote": "+426/-567",
+     "ev": 0.0578,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Matthew Tkachuk",
+   "game": "FLA@TOR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -200,
+   "ticker": "KXNHLPTS-26DEC03FLATOR-FLAMTKACHUK19-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-203/+194",
+   "resting_usd": [
+    564,
+    111
+   ],
+   "top_ev_pct": -0.3,
+   "fair_pct": 66.49,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-203/+194",
+     "ev": -0.0026,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +186",
+     "quote": "-203/+186",
+     "ev": -0.0097,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +178",
+     "quote": "-203/+178",
+     "ev": -0.0171,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -212",
+     "quote": "-212/+194",
+     "ev": 0.0046,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -223",
+     "quote": "-223/+194",
+     "ev": 0.0129,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Macklin Celebrini",
+   "game": "SJ@NYR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -220,
+   "ticker": "KXNHLPTS-26DEC03SJNYR-SJMCELEBRINI71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-223/+213",
+   "resting_usd": [
+    27,
+    18
+   ],
+   "top_ev_pct": -0.3,
+   "fair_pct": 68.55,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-223/+213",
+     "ev": -0.0029,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +203",
+     "quote": "-223/+203",
+     "ev": -0.0105,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +194",
+     "quote": "-223/+194",
+     "ev": -0.0178,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -233",
+     "quote": "-233/+213",
+     "ev": 0.0039,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -245",
+     "quote": "-245/+213",
+     "ev": 0.0116,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jesper Boqvist",
+   "game": "NJ@OTT",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 850,
+   "ticker": "KXNHLGOAL-26DEC03NJOTT-NJJBOQVIST70-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+809/-900",
+   "resting_usd": [
+    1701,
+    14
+   ],
+   "top_ev_pct": -0.3,
+   "fair_pct": 10.49,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+809/-900",
+     "ev": -0.0033,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1011",
+     "quote": "+809/-1011",
+     "ev": -0.0534,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1150",
+     "quote": "+809/-1150",
+     "ev": -0.1058,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +733",
+     "quote": "+733/-900",
+     "ev": 0.0421,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +669",
+     "quote": "+669/-900",
+     "ev": 0.086,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Logan Oconnor",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 900,
+   "ticker": "KXNHLGOAL-26DEC03COLDET-COLLOCONNOR25-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+809/-1011",
+   "resting_usd": [
+    4463,
+    56
+   ],
+   "top_ev_pct": -0.4,
+   "fair_pct": 9.96,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+809/-1011",
+     "ev": -0.0036,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1150",
+     "quote": "+809/-1150",
+     "ev": -0.0587,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1329",
+     "quote": "+809/-1329",
+     "ev": -0.1169,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +733",
+     "quote": "+733/-1011",
+     "ev": 0.0425,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +669",
+     "quote": "+669/-1011",
+     "ev": 0.087,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Kent Johnson",
+   "game": "CBJ@CAR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": 105,
+   "ticker": "KXNHLPTS-26DEC03CBJCAR-CBJKJOHNSON91-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    10,
+    6
+   ],
+   "top_ev_pct": -0.5,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.0048,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.0163,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0252,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": 0.0053,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": 0.0153,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Macklin Celebrini",
+   "game": "SJ@NYR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": -105,
+   "ticker": "KXNHLAST-26DEC03SJNYR-SJMCELEBRINI71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/-100",
+   "resting_usd": [
+    45,
+    36
+   ],
+   "top_ev_pct": -0.5,
+   "fair_pct": 50.96,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/-100",
+     "ev": -0.005,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0146,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-108/-108",
+     "ev": -0.0238,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/-100",
+     "ev": 0.006,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/-100",
+     "ev": 0.0145,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Alex Debrincat",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 165,
+   "ticker": "KXNHLAST-26DEC03COLDET-DETADEBRINCAT93-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+163/-170",
+   "resting_usd": [
+    11,
+    62
+   ],
+   "top_ev_pct": -0.5,
+   "fair_pct": 37.53,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+163/-170",
+     "ev": -0.0055,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+163/-178",
+     "ev": -0.0197,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+163/-186",
+     "ev": -0.0332,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-170",
+     "ev": 0.0082,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-170",
+     "ev": 0.0205,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Sam Bennett",
+   "game": "FLA@TOR",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": 100,
+   "ticker": "KXNHLPTS-26DEC03FLATOR-FLASBENNETT9-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-100/-104",
+   "resting_usd": [
+    19,
+    37
+   ],
+   "top_ev_pct": -1.0,
+   "fair_pct": 49.51,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-100/-104",
+     "ev": -0.0098,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-100/-108",
+     "ev": -0.0192,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-100/-113",
+     "ev": -0.0305,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-104",
+     "ev": 0.0,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": 0.0094,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Gabriel Landeskog",
+   "game": "COL@DET",
+   "starts_at": "2026-12-04T00:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": 100,
+   "ticker": "KXNHLPTS-26DEC03COLDET-COLGLANDESKOG92-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-100/-104",
+   "resting_usd": [
+    100,
+    7
+   ],
+   "top_ev_pct": -1.0,
+   "fair_pct": 49.51,
+   "fetched_utc": "2026-12-03T21:40:11.093293+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-100/-104",
+     "ev": -0.0098,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-100/-108",
+     "ev": -0.0192,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-100/-113",
+     "ev": -0.0305,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-104",
+     "ev": 0.0,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": 0.0094,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  }
+ ]
+}
