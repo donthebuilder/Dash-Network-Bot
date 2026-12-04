@@ -1,0 +1,78 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401892855",
+  "start_utc": "2026-12-05T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYI",
+    "probable_goalie": "Semyon Varlamov"
+   },
+   "away": {
+    "team": "SJ",
+    "probable_goalie": "Yaroslav Askarov"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NYI -162",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892856",
+  "start_utc": "2026-12-05T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "STL",
+    "probable_goalie": "Joel Hofer"
+   },
+   "away": {
+    "team": "CHI",
+    "probable_goalie": "Drew Commesso"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "STL -290",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892857",
+  "start_utc": "2026-12-05T02:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "VAN",
+    "probable_goalie": "Leevi Merilainen"
+   },
+   "away": {
+    "team": "BUF",
+    "probable_goalie": "Colten Ellis"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BUF -198",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892858",
+  "start_utc": "2026-12-05T03:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "ANA",
+    "probable_goalie": "Lukas Dostal"
+   },
+   "away": {
+    "team": "SEA",
+    "probable_goalie": "Joey Daccord"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "ANA -198",
+  "total": 6.5
+ }
+]
