@@ -1,0 +1,85 @@
+{
+ "day": "2026-12-04",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401892855",
+   "start_utc": "2026-12-05T00:00Z",
+   "team": "NYI",
+   "what": "goalie",
+   "value": "Semyon Varlamov",
+   "first_seen_utc": "2026-12-04T08:44:09Z",
+   "mins_before_start": 916
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892855",
+   "start_utc": "2026-12-05T00:00Z",
+   "team": "SJ",
+   "what": "goalie",
+   "value": "Yaroslav Askarov",
+   "first_seen_utc": "2026-12-04T08:44:09Z",
+   "mins_before_start": 916
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892856",
+   "start_utc": "2026-12-05T01:00Z",
+   "team": "STL",
+   "what": "goalie",
+   "value": "Joel Hofer",
+   "first_seen_utc": "2026-12-04T08:44:09Z",
+   "mins_before_start": 976
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892856",
+   "start_utc": "2026-12-05T01:00Z",
+   "team": "CHI",
+   "what": "goalie",
+   "value": "Drew Commesso",
+   "first_seen_utc": "2026-12-04T08:44:09Z",
+   "mins_before_start": 976
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892857",
+   "start_utc": "2026-12-05T02:00Z",
+   "team": "VAN",
+   "what": "goalie",
+   "value": "Leevi Merilainen",
+   "first_seen_utc": "2026-12-04T08:44:09Z",
+   "mins_before_start": 1036
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892857",
+   "start_utc": "2026-12-05T02:00Z",
+   "team": "BUF",
+   "what": "goalie",
+   "value": "Alex Lyon",
+   "first_seen_utc": "2026-12-04T08:44:09Z",
+   "mins_before_start": 1036
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892858",
+   "start_utc": "2026-12-05T03:00Z",
+   "team": "ANA",
+   "what": "goalie",
+   "value": "Lukas Dostal",
+   "first_seen_utc": "2026-12-04T08:44:09Z",
+   "mins_before_start": 1096
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892858",
+   "start_utc": "2026-12-05T03:00Z",
+   "team": "SEA",
+   "what": "goalie",
+   "value": "Joey Daccord",
+   "first_seen_utc": "2026-12-04T08:44:09Z",
+   "mins_before_start": 1096
+  }
+ ]
+}
