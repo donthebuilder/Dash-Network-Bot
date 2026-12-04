@@ -80,6 +80,46 @@
    "value": "Joey Daccord",
    "first_seen_utc": "2026-12-04T08:44:09Z",
    "mins_before_start": 1096
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909450",
+   "start_utc": "2026-12-05T00:00Z",
+   "team": "ATL",
+   "what": "starters",
+   "value": "Expected:Nickeil Alexander-Walker|Dyson Daniels|Kingston Flemings|Jalen Johnson|Onyeka Okongwu",
+   "first_seen_utc": "2026-12-04T13:33:35Z",
+   "mins_before_start": 626
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909450",
+   "start_utc": "2026-12-05T00:00Z",
+   "team": "PHI",
+   "what": "starters",
+   "value": "Expected:VJ Edgecombe|Kentavious Caldwell-Pope|Tyrese Maxey|LeBron James|Joel Embiid",
+   "first_seen_utc": "2026-12-04T13:33:35Z",
+   "mins_before_start": 626
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909451",
+   "start_utc": "2026-12-05T02:30Z",
+   "team": "DAL",
+   "what": "starters",
+   "value": "Expected:Cooper Flagg|Zaccharie Risacher|Kyrie Irving|P.J. Washington|Daniel Gafford",
+   "first_seen_utc": "2026-12-04T13:33:35Z",
+   "mins_before_start": 776
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909451",
+   "start_utc": "2026-12-05T02:30Z",
+   "team": "SA",
+   "what": "starters",
+   "value": "Expected:Stephon Castle|Devin Vassell|De'Aaron Fox|Julian Champagnie|Victor Wembanyama",
+   "first_seen_utc": "2026-12-04T13:33:35Z",
+   "mins_before_start": 776
   }
  ]
 }
