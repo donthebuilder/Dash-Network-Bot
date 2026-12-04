@@ -300,6 +300,56 @@
    "value": "Expected:Darryn Peterson|Brice Sensabaugh|Keyonte George|Ace Bailey|Jusuf Nurki\u0107",
    "first_seen_utc": "2026-12-03T15:04:59Z",
    "mins_before_start": 715
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892852",
+   "start_utc": "2026-12-04T03:00Z",
+   "team": "SEA",
+   "what": "goalie",
+   "value": "Nikke Kokko",
+   "first_seen_utc": "2026-12-04T01:11:32Z",
+   "mins_before_start": 108
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892852",
+   "start_utc": "2026-12-04T03:00Z",
+   "team": "DAL",
+   "what": "goalie",
+   "value": "Casey DeSmith",
+   "first_seen_utc": "2026-12-04T01:11:32Z",
+   "mins_before_start": 108
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892853",
+   "start_utc": "2026-12-04T03:00Z",
+   "team": "VGK",
+   "what": "goalie",
+   "value": "Adin Hill",
+   "first_seen_utc": "2026-12-04T01:11:32Z",
+   "mins_before_start": 108
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910087",
+   "start_utc": "2026-12-04T01:00Z",
+   "team": "CHI",
+   "what": "starters",
+   "value": "Confirmed:Buddy Hield|Matas Buzelis|Josh Giddey|Isaac Okoro|Jalen Smith",
+   "first_seen_utc": "2026-12-04T01:11:32Z",
+   "mins_before_start": -12
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910087",
+   "start_utc": "2026-12-04T01:00Z",
+   "team": "CLE",
+   "what": "starters",
+   "value": "Confirmed:Donovan Mitchell|Jaylon Tyson|James Harden|Peyton Watson|Jarrett Allen",
+   "first_seen_utc": "2026-12-04T01:11:32Z",
+   "mins_before_start": -12
   }
  ]
 }
