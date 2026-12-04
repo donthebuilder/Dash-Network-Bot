@@ -120,6 +120,16 @@
    "value": "Expected:Stephon Castle|Devin Vassell|De'Aaron Fox|Julian Champagnie|Victor Wembanyama",
    "first_seen_utc": "2026-12-04T13:33:35Z",
    "mins_before_start": 776
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892857",
+   "start_utc": "2026-12-05T02:00Z",
+   "team": "BUF",
+   "what": "goalie",
+   "value": "Colten Ellis",
+   "first_seen_utc": "2026-12-04T20:52:18Z",
+   "mins_before_start": 308
   }
  ]
 }
