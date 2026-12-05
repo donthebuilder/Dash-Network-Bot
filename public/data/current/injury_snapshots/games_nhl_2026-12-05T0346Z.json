@@ -1,0 +1,230 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401892859",
+  "start_utc": "2026-12-05T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BOS",
+    "probable_goalie": "Jeremy Swayman"
+   },
+   "away": {
+    "team": "DET",
+    "probable_goalie": "John Gibson"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BOS -175",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892860",
+  "start_utc": "2026-12-05T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MTL",
+    "probable_goalie": "Jacob Fowler"
+   },
+   "away": {
+    "team": "FLA",
+    "probable_goalie": "Jacob Markstrom"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MTL -112",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892861",
+  "start_utc": "2026-12-05T19:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NSH",
+    "probable_goalie": "Juuse Saros"
+   },
+   "away": {
+    "team": "CBJ",
+    "probable_goalie": "Cam Talbot"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NSH -130",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892862",
+  "start_utc": "2026-12-05T20:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "PIT",
+    "probable_goalie": "Arturs Silovs"
+   },
+   "away": {
+    "team": "NJ",
+    "probable_goalie": "Connor Hellebuyck"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NJ -148",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892863",
+  "start_utc": "2026-12-05T20:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CGY",
+    "probable_goalie": "Devin Cooley"
+   },
+   "away": {
+    "team": "WSH",
+    "probable_goalie": "Logan Thompson"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WSH -155",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892864",
+  "start_utc": "2026-12-06T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "OTT",
+    "probable_goalie": "Linus Ullmark"
+   },
+   "away": {
+    "team": "TB",
+    "probable_goalie": "Andrei Vasilevskiy"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "OTT -125",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892865",
+  "start_utc": "2026-12-06T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYR",
+    "probable_goalie": "Joonas Korpisalo"
+   },
+   "away": {
+    "team": "COL",
+    "probable_goalie": "Mackenzie Blackwood"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "COL -148",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892866",
+  "start_utc": "2026-12-06T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CAR",
+    "probable_goalie": "Pyotr Kochetkov"
+   },
+   "away": {
+    "team": "TOR",
+    "probable_goalie": "Anthony Stolarz"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CAR -298",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892867",
+  "start_utc": "2026-12-06T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "VGK",
+    "probable_goalie": "Carter Hart"
+   },
+   "away": {
+    "team": "WPG",
+    "probable_goalie": "Stuart Skinner"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "VGK -162",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892868",
+  "start_utc": "2026-12-06T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MIN",
+    "probable_goalie": "Jesper Wallstedt"
+   },
+   "away": {
+    "team": "PHI",
+    "probable_goalie": "Dan Vladar"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MIN -230",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892869",
+  "start_utc": "2026-12-06T03:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "LA",
+    "probable_goalie": "Anton Forsberg"
+   },
+   "away": {
+    "team": "UTA",
+    "probable_goalie": "Karel Vejmelka"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "LA -115",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892870",
+  "start_utc": "2026-12-06T03:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "VAN",
+    "probable_goalie": "Kevin Lankinen"
+   },
+   "away": {
+    "team": "DAL",
+    "probable_goalie": "Jake Oettinger"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DAL -340",
+  "total": 6.5
+ }
+]
