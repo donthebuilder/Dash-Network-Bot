@@ -240,6 +240,76 @@
    "value": "Jake Oettinger",
    "first_seen_utc": "2026-12-05T07:58:42Z",
    "mins_before_start": 1141
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892866",
+   "start_utc": "2026-12-06T00:00Z",
+   "team": "CAR",
+   "what": "goalie",
+   "value": "Brandon Bussi",
+   "first_seen_utc": "2026-12-05T20:31:21Z",
+   "mins_before_start": 209
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892868",
+   "start_utc": "2026-12-06T01:00Z",
+   "team": "MIN",
+   "what": "goalie",
+   "value": "Filip Gustavsson",
+   "first_seen_utc": "2026-12-05T20:31:21Z",
+   "mins_before_start": 269
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892868",
+   "start_utc": "2026-12-06T01:00Z",
+   "team": "PHI",
+   "what": "goalie",
+   "value": "Joseph Woll",
+   "first_seen_utc": "2026-12-05T20:31:21Z",
+   "mins_before_start": 269
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909452",
+   "start_utc": "2026-12-06T00:30Z",
+   "team": "DET",
+   "what": "starters",
+   "value": "Expected:Isaiah Joe|Duncan Robinson|Daniss Jenkins|Ausar Thompson|John Collins",
+   "first_seen_utc": "2026-12-05T20:31:21Z",
+   "mins_before_start": 239
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909452",
+   "start_utc": "2026-12-06T00:30Z",
+   "team": "BOS",
+   "what": "starters",
+   "value": "Expected:Hugo Gonz\u00e1lez|Jayson Tatum|Derrick White|Paul George|Neemias Queta",
+   "first_seen_utc": "2026-12-05T20:31:21Z",
+   "mins_before_start": 239
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909453",
+   "start_utc": "2026-12-06T03:00Z",
+   "team": "POR",
+   "what": "starters",
+   "value": "Expected:Sidy Cissoko|Toumani Camara|Ja Morant|Deni Avdija|Donovan Clingan",
+   "first_seen_utc": "2026-12-05T20:31:21Z",
+   "mins_before_start": 389
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909453",
+   "start_utc": "2026-12-06T03:00Z",
+   "team": "MEM",
+   "what": "starters",
+   "value": "Expected:Cedric Coward|Jaylen Wells|Ty Jerome|Kris Murray|Zach Edey",
+   "first_seen_utc": "2026-12-05T20:31:21Z",
+   "mins_before_start": 389
   }
  ]
 }
