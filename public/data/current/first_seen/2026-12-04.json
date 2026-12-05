@@ -130,6 +130,26 @@
    "value": "Colten Ellis",
    "first_seen_utc": "2026-12-04T20:52:18Z",
    "mins_before_start": 308
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909451",
+   "start_utc": "2026-12-05T02:30Z",
+   "team": "DAL",
+   "what": "starters",
+   "value": "Confirmed:Cooper Flagg|Zaccharie Risacher|Kyrie Irving|P.J. Washington|Daniel Gafford",
+   "first_seen_utc": "2026-12-05T02:55:35Z",
+   "mins_before_start": -26
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909451",
+   "start_utc": "2026-12-05T02:30Z",
+   "team": "SA",
+   "what": "starters",
+   "value": "Confirmed:Dylan Harper|Stephon Castle|De'Aaron Fox|Devin Vassell|Victor Wembanyama",
+   "first_seen_utc": "2026-12-05T02:55:35Z",
+   "mins_before_start": -26
   }
  ]
 }
