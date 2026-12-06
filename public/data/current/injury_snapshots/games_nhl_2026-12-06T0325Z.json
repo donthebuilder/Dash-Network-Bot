@@ -1,0 +1,116 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401892871",
+  "start_utc": "2026-12-06T20:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "PIT",
+    "probable_goalie": "Sergei Murashov"
+   },
+   "away": {
+    "team": "SJ",
+    "probable_goalie": "Yaroslav Askarov"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "PIT -135",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892872",
+  "start_utc": "2026-12-06T22:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "STL",
+    "probable_goalie": "Joel Hofer"
+   },
+   "away": {
+    "team": "NSH",
+    "probable_goalie": "Justus Annunen"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "STL -155",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892873",
+  "start_utc": "2026-12-07T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MTL",
+    "probable_goalie": "Jakub Dobes"
+   },
+   "away": {
+    "team": "OTT",
+    "probable_goalie": "Samuel Ersson"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MTL -125",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892874",
+  "start_utc": "2026-12-07T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CHI",
+    "probable_goalie": "Spencer Knight"
+   },
+   "away": {
+    "team": "EDM",
+    "probable_goalie": "Devon Levi"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "EDM -205",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892875",
+  "start_utc": "2026-12-07T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "ANA",
+    "probable_goalie": "Lukas Dostal"
+   },
+   "away": {
+    "team": "WPG",
+    "probable_goalie": "Stuart Skinner"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "ANA -142",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892876",
+  "start_utc": "2026-12-07T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SEA",
+    "probable_goalie": "Joey Daccord"
+   },
+   "away": {
+    "team": "BUF",
+    "probable_goalie": "Ukko-Pekka Luukkonen"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BUF -155",
+  "total": 6.5
+ }
+]

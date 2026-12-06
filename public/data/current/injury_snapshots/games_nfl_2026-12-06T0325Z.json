@@ -1,0 +1,230 @@
+[
+ {
+  "sport": "nfl",
+  "game_id": "401873098",
+  "start_utc": "2026-12-06T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "ATL",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "DET",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DET -6.5",
+  "total": 53.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873100",
+  "start_utc": "2026-12-06T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CHI",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "JAX",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CHI -3",
+  "total": 43.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873097",
+  "start_utc": "2026-12-06T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CLE",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "CIN",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CIN -7",
+  "total": 40.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873102",
+  "start_utc": "2026-12-06T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "TEN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "WSH",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WSH -3.5",
+  "total": 42.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873099",
+  "start_utc": "2026-12-06T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NO",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "GB",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "GB -5.5",
+  "total": 43.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873095",
+  "start_utc": "2026-12-06T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYG",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "SF",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SF -7.5",
+  "total": 47.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873101",
+  "start_utc": "2026-12-06T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "TB",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "LAC",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TB -6",
+  "total": 41.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873103",
+  "start_utc": "2026-12-06T21:05Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "DEN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "MIA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DEN -16.5",
+  "total": 36.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873104",
+  "start_utc": "2026-12-06T21:05Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "ARI",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "PHI",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "PHI -3.5",
+  "total": 37.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873106",
+  "start_utc": "2026-12-06T21:25Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MIN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "CAR",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MIN -7",
+  "total": 44.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873105",
+  "start_utc": "2026-12-06T21:25Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NE",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BUF",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BUF -8.5",
+  "total": 44.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873107",
+  "start_utc": "2026-12-07T01:20Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "PIT",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "HOU",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "HOU -1.5",
+  "total": 36.5
+ }
+]
