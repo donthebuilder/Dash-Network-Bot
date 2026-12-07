@@ -17,6 +17,16 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bots", "nfl"))
 import nfl_game_calls as gc  # noqa: E402
 
 NOW = dt.datetime(2099, 10, 4, 15, 0, tzinfo=dt.timezone.utc)
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _score_floor_off(monkeypatch):
+    """The tests below this line were written before the v3 score floor and use made-up scores well under it (their games are dated 2099, so the
+    floor would apply). They test selection, ties, the lock and the grade, so they run with the floor OFF; the floor's own tests turn it on."""
+    monkeypatch.setattr(gc, "SCORE_FLOOR_ON", False)
 WEIGHTS = {"f_rz_opp": 0.22, "implied_total": 0.18, "f_touches": 0.16}
 
 
@@ -75,7 +85,7 @@ def test_v2_wr_outside_top25_passed_over_for_team_next_best():
           player("A_WR", "AAA", "BBB", 50, pos="WR"), player("A_RB", "AAA", "BBB", 49, pos="RB"), *filler(60)]
     doc = gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", ko)]))
     g = by_gid(doc)["g1"]
-    assert gc.RULE == "game-calls-v2"
+    assert gc.RULE in ("game-calls-v2", "game-calls-v3"), "the WR rule is v2's and still stands under v3"
     top = g["calls"][0]
     assert (top["role"], top["player_id"], top["position"]) == ("TOP", "B_WR", "WR"), "a WR inside the top 25 is still called"
     called = {c["player_id"] for c in g["calls"]} | {n.get("best_player_id") for n in g["no_call"]}
@@ -334,3 +344,68 @@ def test_the_pick_card_ladder_skips_them_too():
     rows[0]["injury_status"] = "Q"
     card = nfl_picks.build(rows, depth=3, started_teams={"AAA"})
     assert "A1" in [r["player_id"] for blk in card.values() for r in blk["rungs"]]
+
+
+# ── v3: the score floor (2026-12-07; ONE VOICE with the site's lib/nfl/callFloor.js) ─────────────────────────
+
+def test_v3_the_floor_is_the_sites_number_and_date():
+    # the site pins the same three values in scripts/check-td-call-floor.mjs (TD_CALL_FLOOR.score / .from, BOT_FLOOR_REASON)
+    assert gc.RULE == "game-calls-v3"
+    assert gc.SCORE_FLOOR == 67.5
+    assert gc.SCORE_FLOOR_FROM == "2026-12-10"
+    assert gc.SCORE_FLOOR_REASON == "below_score_floor"
+
+
+def test_v3_a_man_under_the_floor_is_not_a_call_and_nobody_takes_his_place(monkeypatch):
+    monkeypatch.setattr(gc, "SCORE_FLOOR_ON", True)
+    ko = NOW + dt.timedelta(hours=3)
+    ps = [player("A1", "AAA", "BBB", 74.2), player("A2", "AAA", "BBB", 70.0),
+          player("B1", "BBB", "AAA", 61.0), player("B2", "BBB", "AAA", 55.0), *filler(9)]
+    g = by_gid(gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", ko)])))["g1"]
+    assert [(c["role"], c["player_id"]) for c in g["calls"]] == [("TOP", "A1")]
+    nc = g["no_call"]
+    assert len(nc) == 1 and nc[0]["team"] == "BBB" and nc[0]["best_player_id"] == "B1"
+    assert nc[0]["reason"] == "below_score_floor" and nc[0]["role"] == "TD" and nc[0]["score"] == 61.0
+    assert "best is Test B1" in nc[0]["text"]
+
+
+def test_v3_top_is_floored_too_and_a_game_can_have_no_call(monkeypatch):
+    monkeypatch.setattr(gc, "SCORE_FLOOR_ON", True)
+    ko = NOW + dt.timedelta(hours=3)
+    ps = [player("A1", "AAA", "BBB", 66.0), player("B1", "BBB", "AAA", 60.0), *filler(9)]
+    g = by_gid(gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", ko)])))["g1"]
+    assert g["calls"] == []
+    assert sorted((n["team"], n["role"], n["reason"]) for n in g["no_call"]) == [
+        ("AAA", "TOP", "below_score_floor"), ("BBB", "TD", "below_score_floor")]
+
+
+def test_v3_exactly_the_floor_is_a_call(monkeypatch):
+    monkeypatch.setattr(gc, "SCORE_FLOOR_ON", True)
+    ko = NOW + dt.timedelta(hours=3)
+    ps = [player("A1", "AAA", "BBB", 67.5), player("B1", "BBB", "AAA", 67.4), *filler(9)]
+    g = by_gid(gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", ko)])))["g1"]
+    assert [c["player_id"] for c in g["calls"]] == ["A1"]
+    assert [n["best_player_id"] for n in g["no_call"]] == ["B1"]
+
+
+def test_v3_starts_on_the_games_own_eastern_date(monkeypatch):
+    monkeypatch.setattr(gc, "SCORE_FLOOR_ON", True)
+    built = dt.datetime(2026, 12, 9, 12, 0, tzinfo=dt.timezone.utc)
+    # 2026-12-10 04:30Z is still December 9 in the East: not floored. 2026-12-11 01:15Z is Thursday night, December 10: floored.
+    before = dt.datetime(2026, 12, 10, 4, 30, tzinfo=dt.timezone.utc)
+    after = dt.datetime(2026, 12, 11, 1, 15, tzinfo=dt.timezone.utc)
+    ps = [player("A1", "AAA", "BBB", 60.0), player("B1", "BBB", "AAA", 58.0),
+          player("C1", "CCC", "DDD", 60.0), player("D1", "DDD", "CCC", 58.0), *filler(9)]
+    games = by_gid(gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", before), game("g2", "CCC", "DDD", after)], built=built)))
+    assert gc.game_date_et(games["g1"]) == "2026-12-09" and gc.game_date_et(games["g2"]) == "2026-12-10"
+    assert [c["role"] for c in games["g1"]["calls"]] == ["TOP", "TD"]
+    assert games["g2"]["calls"] == [] and len(games["g2"]["no_call"]) == 2
+    assert gc.score_floor_applies({"kickoff": None}) is False and gc.score_floor_applies({"kickoff": "soon"}) is False
+
+
+def test_v3_off_is_exactly_the_old_rule():
+    # the autouse fixture has the floor off: a 60 is TOP and a 55 inside the top third is the second call, as in v2
+    ko = NOW + dt.timedelta(hours=3)
+    ps = [player("A1", "AAA", "BBB", 60.0), player("B1", "BBB", "AAA", 55.0), *filler(9)]
+    g = by_gid(gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", ko)])))["g1"]
+    assert [c["role"] for c in g["calls"]] == ["TOP", "TD"] and g["no_call"] == []
