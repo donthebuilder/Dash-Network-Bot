@@ -14,6 +14,8 @@ THE RULE (.claude-notes/BATCH-GAME-CALLS-PLAN.md on the site side):
          score. A side whose best misses the floor gets a no_call row naming
          him and his rank. TOP is never floored.
   WR     (v2) a WR outside the slate's top WR_RANK_MAX is passed over for his team's next eligible man.
+  SCORE  (v3, from games dated 2026-12-10) a man is a call, TOP or TD, only at a TD score of 67.5 or higher. Under it his
+         side has no call (nobody takes his place) and the no_call row says below_score_floor. TOP IS floored by this one.
   TIES   TD score, then xTD per game (stats.xTD), then each TD component in the
          market's weight order, then player_id -- deterministic, and logged on
          the call (tie_break) whenever a tie was actually broken.
@@ -39,6 +41,7 @@ import math
 import os
 import sys
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 # ONE VOICE WITH THE SITE (2026-11-27): who may be CALLED is bots/availability.py, the same rule as the site's lib/calledAvailability.js
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -46,7 +49,18 @@ import availability  # noqa: E402
 
 MARKET = "TD"
 BOARD_SHARE = 1 / 3                 # lib/callStatus.js TD_BOARD_SHARE
-RULE = "game-calls-v2"              # the selection rule's version (not a model); v2 2026-11-06: WR_RANK_MAX
+RULE = "game-calls-v3"              # the selection rule's version (not a model); v2 2026-11-06: WR_RANK_MAX; v3 2026-12-07: SCORE_FLOOR
+# v3 THE SCORE FLOOR (Donovan 2026-12-07, "better call picks"; ONE VOICE WITH THE SITE, lib/nfl/callFloor.js TD_CALL_FLOOR -- the same number,
+# the same start date, the same shape). A man is a call (TOP or TD) only at a TD score of SCORE_FLOOR or higher, from games whose own Eastern date
+# is SCORE_FLOOR_FROM or later. Under it his side has NO call: it does not pass down to the next man, and the no_call row names him, the role
+# he would have had and his score (reason SCORE_FLOOR_REASON), so the site can keep him in the jackpot's pool and the dropped group can be
+# re-measured. Measured on the calls at the closing price, 09-27 to 12-03: 67.5+ went 42 of 53 (79.2%, +12.3u), under it 77 of 195 (39.5%, -25.8u).
+# Replayed on weeks 4-13: 5 to 7 calls a week instead of 24 to 31, never an empty Sunday, nobody called on 6 of 9 Thursdays.
+# A CHANGE HERE CHANGES THE SITE'S FILE IN THE SAME SITTING (and the site ships first). UNDO = SCORE_FLOOR_ON False.
+SCORE_FLOOR_ON = True
+SCORE_FLOOR = 67.5
+SCORE_FLOOR_FROM = "2026-12-10"
+SCORE_FLOOR_REASON = "below_score_floor"
 # v2 (Donovan 2026-11-06, "make them the best hit rates" + WR coverage): a WR is a team's call only inside the slate's top
 # WR_RANK_MAX of the TD board; outside it the team's next best RB / TE (or a WR inside it) is the call. Weeks 1-8 2026
 # (nfl_td_log, 242 team picks): the 26 picks it changes went 6/26 (v1) -> 8/26 (v2); WRs inside the top 25 still called (17, 47%).
@@ -173,6 +187,26 @@ def _call(p: dict, role: str, rank: int, n: int, tie: "str | None") -> dict:
     return out
 
 
+def game_date_et(game: dict) -> "str | None":
+    """The game's own Eastern date, YYYY-MM-DD (the site's gameDateOf), or None when the kickoff cannot be read."""
+    ko = parse_ts(game.get("kickoff"))
+    return ko.astimezone(ZoneInfo("America/New_York")).date().isoformat() if ko else None
+
+
+def score_floor_applies(game: dict) -> bool:
+    """Is this game under the score floor? Only when it is on and the game is dated SCORE_FLOOR_FROM or later; an unreadable kickoff is left alone."""
+    if not SCORE_FLOOR_ON:
+        return False
+    d = game_date_et(game)
+    return d is not None and d >= SCORE_FLOOR_FROM
+
+
+def under_score_floor(p: dict) -> bool:
+    """Under the floor? A man with no readable score is NOT (the floor never drops a man on a missing number)."""
+    sc = (p.get("scores") or {}).get(MARKET)
+    return _finite(sc) and float(sc) < SCORE_FLOOR
+
+
 def select_game(game: dict, board: list[dict], legs: list[str]) -> dict:
     """The calls for one game, from the ranked board. Pure."""
     n = len(board)
@@ -190,13 +224,21 @@ def select_game(game: dict, board: list[dict], legs: list[str]) -> dict:
     calls, no_call = [], []
     present = [s for s in sides if s[1] is not None]
     present.sort(key=lambda s: sort_key(s[1], legs))
+    floored = score_floor_applies(game)
     for i, (team, best, runner) in enumerate(present):
         rank = rank_of[id(best)]
         tie = _tie_note(best, runner, legs)
-        if i == 0:
-            calls.append(_call(best, "TOP", rank, n, tie))
-        elif cut is not None and rank <= cut:
-            calls.append(_call(best, SECOND_ROLE, rank, n, tie))
+        role = "TOP" if i == 0 else (SECOND_ROLE if cut is not None and rank <= cut else None)
+        if role is not None and floored and under_score_floor(best):
+            # v3: under the score floor he is not a call, and nobody takes his place
+            no_call.append({
+                "team": team, "best_player_id": best.get("player_id"),
+                "best_name": best.get("name"), "best_rank": rank, "of": n,
+                "reason": SCORE_FLOOR_REASON, "role": role, "score": (best.get("scores") or {}).get(MARKET),
+                "text": f"no call this side -- best is {best.get('name')}, #{rank} of {n}",
+            })
+        elif role is not None:
+            calls.append(_call(best, role, rank, n, tie))
         else:
             no_call.append({
                 "team": team, "best_player_id": best.get("player_id"),
