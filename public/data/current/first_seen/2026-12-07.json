@@ -1,0 +1,85 @@
+{
+ "day": "2026-12-07",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401892877",
+   "start_utc": "2026-12-07T18:00Z",
+   "team": "NYI",
+   "what": "goalie",
+   "value": "Ilya Sorokin",
+   "first_seen_utc": "2026-12-07T08:29:06Z",
+   "mins_before_start": 571
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892877",
+   "start_utc": "2026-12-07T18:00Z",
+   "team": "COL",
+   "what": "goalie",
+   "value": "Scott Wedgewood",
+   "first_seen_utc": "2026-12-07T08:29:06Z",
+   "mins_before_start": 571
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892878",
+   "start_utc": "2026-12-08T00:00Z",
+   "team": "TB",
+   "what": "goalie",
+   "value": "Andrei Vasilevskiy",
+   "first_seen_utc": "2026-12-07T08:29:06Z",
+   "mins_before_start": 931
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892878",
+   "start_utc": "2026-12-08T00:00Z",
+   "team": "CBJ",
+   "what": "goalie",
+   "value": "Cam Talbot",
+   "first_seen_utc": "2026-12-07T08:29:06Z",
+   "mins_before_start": 931
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892879",
+   "start_utc": "2026-12-08T00:00Z",
+   "team": "NYR",
+   "what": "goalie",
+   "value": "Dylan Garand",
+   "first_seen_utc": "2026-12-07T08:29:06Z",
+   "mins_before_start": 931
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892879",
+   "start_utc": "2026-12-08T00:00Z",
+   "team": "NJ",
+   "what": "goalie",
+   "value": "Connor Hellebuyck",
+   "first_seen_utc": "2026-12-07T08:29:06Z",
+   "mins_before_start": 931
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892880",
+   "start_utc": "2026-12-08T02:00Z",
+   "team": "VAN",
+   "what": "goalie",
+   "value": "Leevi Merilainen",
+   "first_seen_utc": "2026-12-07T08:29:06Z",
+   "mins_before_start": 1051
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892880",
+   "start_utc": "2026-12-08T02:00Z",
+   "team": "WSH",
+   "what": "goalie",
+   "value": "Logan Thompson",
+   "first_seen_utc": "2026-12-07T08:29:06Z",
+   "mins_before_start": 1051
+  }
+ ]
+}
