@@ -1,0 +1,78 @@
+[
+ {
+  "sport": "nba",
+  "game_id": "401937103",
+  "start_utc": "2026-12-08T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "IND",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "MIA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "IND -1.5",
+  "total": 236.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401937104",
+  "start_utc": "2026-12-08T00:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "TOR",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "CHA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TOR -6.5",
+  "total": 210.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401937105",
+  "start_utc": "2026-12-08T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CHI",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BKN",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CHI -3.5",
+  "total": 231.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401937106",
+  "start_utc": "2026-12-08T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NO",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "GS",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "GS -3.5",
+  "total": 229.5
+ }
+]
