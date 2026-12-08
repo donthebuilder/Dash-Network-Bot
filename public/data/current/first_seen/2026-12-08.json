@@ -1,0 +1,205 @@
+{
+ "day": "2026-12-08",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401892881",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "MTL",
+   "what": "goalie",
+   "value": "Jacob Fowler",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892881",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "VGK",
+   "what": "goalie",
+   "value": "Adin Hill",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892882",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "OTT",
+   "what": "goalie",
+   "value": "Linus Ullmark",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892882",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "ANA",
+   "what": "goalie",
+   "value": "Lukas Dostal",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892883",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "FLA",
+   "what": "goalie",
+   "value": "Jacob Markstrom",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892883",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "BOS",
+   "what": "goalie",
+   "value": "Jeremy Swayman",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892885",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "CAR",
+   "what": "goalie",
+   "value": "Pyotr Kochetkov",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892885",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "NYR",
+   "what": "goalie",
+   "value": "Dylan Garand",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892887",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "WPG",
+   "what": "goalie",
+   "value": "Stuart Skinner",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892887",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "PHI",
+   "what": "goalie",
+   "value": "Joseph Woll",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 780
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892884",
+   "start_utc": "2026-12-09T00:30Z",
+   "team": "PIT",
+   "what": "goalie",
+   "value": "Arturs Silovs",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 810
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892884",
+   "start_utc": "2026-12-09T00:30Z",
+   "team": "CHI",
+   "what": "goalie",
+   "value": "Spencer Knight",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 810
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892886",
+   "start_utc": "2026-12-09T01:00Z",
+   "team": "STL",
+   "what": "goalie",
+   "value": "Joel Hofer",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 840
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892886",
+   "start_utc": "2026-12-09T01:00Z",
+   "team": "COL",
+   "what": "goalie",
+   "value": "Scott Wedgewood",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 840
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892888",
+   "start_utc": "2026-12-09T01:00Z",
+   "team": "CGY",
+   "what": "goalie",
+   "value": "Dustin Wolf",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 840
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892888",
+   "start_utc": "2026-12-09T01:00Z",
+   "team": "NSH",
+   "what": "goalie",
+   "value": "Juuse Saros",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 840
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892889",
+   "start_utc": "2026-12-09T01:00Z",
+   "team": "MIN",
+   "what": "goalie",
+   "value": "Jesper Wallstedt",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 840
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892889",
+   "start_utc": "2026-12-09T01:00Z",
+   "team": "EDM",
+   "what": "goalie",
+   "value": "Devon Levi",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 840
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892890",
+   "start_utc": "2026-12-09T03:00Z",
+   "team": "SJ",
+   "what": "goalie",
+   "value": "Yaroslav Askarov",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 960
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892890",
+   "start_utc": "2026-12-09T03:00Z",
+   "team": "SEA",
+   "what": "goalie",
+   "value": "Nikke Kokko",
+   "first_seen_utc": "2026-12-08T10:59:36Z",
+   "mins_before_start": 960
+  }
+ ]
+}
