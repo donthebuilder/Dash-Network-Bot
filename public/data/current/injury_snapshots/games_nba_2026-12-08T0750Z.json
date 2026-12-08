@@ -1,0 +1,40 @@
+[
+ {
+  "sport": "nba",
+  "game_id": "401937079",
+  "start_utc": "2026-12-09T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "ATL",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BOS",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BOS -5.5",
+  "total": 216.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401937080",
+  "start_utc": "2026-12-09T02:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MEM",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "SA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SA -8.5",
+  "total": 219.5
+ }
+]
