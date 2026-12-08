@@ -200,6 +200,76 @@
    "value": "Nikke Kokko",
    "first_seen_utc": "2026-12-08T10:59:36Z",
    "mins_before_start": 960
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892887",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "WPG",
+   "what": "goalie",
+   "value": "Nico Daws",
+   "first_seen_utc": "2026-12-08T23:35:05Z",
+   "mins_before_start": 25
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892884",
+   "start_utc": "2026-12-09T00:30Z",
+   "team": "PIT",
+   "what": "goalie",
+   "value": "Sergei Murashov",
+   "first_seen_utc": "2026-12-08T23:35:05Z",
+   "mins_before_start": 55
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892888",
+   "start_utc": "2026-12-09T01:00Z",
+   "team": "CGY",
+   "what": "goalie",
+   "value": "Devin Cooley",
+   "first_seen_utc": "2026-12-08T23:35:05Z",
+   "mins_before_start": 85
+  },
+  {
+   "sport": "nba",
+   "game_id": "401937079",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "ATL",
+   "what": "starters",
+   "value": "Expected:Nickeil Alexander-Walker|Dyson Daniels|Kingston Flemings|Jalen Johnson|Onyeka Okongwu",
+   "first_seen_utc": "2026-12-08T23:35:05Z",
+   "mins_before_start": 25
+  },
+  {
+   "sport": "nba",
+   "game_id": "401937079",
+   "start_utc": "2026-12-09T00:00Z",
+   "team": "BOS",
+   "what": "starters",
+   "value": "Expected:Jordan Walsh|Jayson Tatum|Derrick White|Paul George|Neemias Queta",
+   "first_seen_utc": "2026-12-08T23:35:05Z",
+   "mins_before_start": 25
+  },
+  {
+   "sport": "nba",
+   "game_id": "401937080",
+   "start_utc": "2026-12-09T02:30Z",
+   "team": "MEM",
+   "what": "starters",
+   "value": "Expected:Cedric Coward|Jaylen Wells|Cam Spencer|Kris Murray|Zach Edey",
+   "first_seen_utc": "2026-12-08T23:35:05Z",
+   "mins_before_start": 175
+  },
+  {
+   "sport": "nba",
+   "game_id": "401937080",
+   "start_utc": "2026-12-09T02:30Z",
+   "team": "SA",
+   "what": "starters",
+   "value": "Expected:Stephon Castle|Dylan Harper|De'Aaron Fox|Devin Vassell|Victor Wembanyama",
+   "first_seen_utc": "2026-12-08T23:35:05Z",
+   "mins_before_start": 175
   }
  ]
 }
