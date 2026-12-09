@@ -1,0 +1,65 @@
+{
+ "day": "2026-12-09",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401892891",
+   "start_utc": "2026-12-10T00:00Z",
+   "team": "NJ",
+   "what": "goalie",
+   "value": "Connor Hellebuyck",
+   "first_seen_utc": "2026-12-09T11:38:35Z",
+   "mins_before_start": 741
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892891",
+   "start_utc": "2026-12-10T00:00Z",
+   "team": "DET",
+   "what": "goalie",
+   "value": "Daniil Tarasov",
+   "first_seen_utc": "2026-12-09T11:38:35Z",
+   "mins_before_start": 741
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892892",
+   "start_utc": "2026-12-10T00:30Z",
+   "team": "DAL",
+   "what": "goalie",
+   "value": "Jake Oettinger",
+   "first_seen_utc": "2026-12-09T11:38:35Z",
+   "mins_before_start": 771
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892892",
+   "start_utc": "2026-12-10T00:30Z",
+   "team": "TOR",
+   "what": "goalie",
+   "value": "Anthony Stolarz",
+   "first_seen_utc": "2026-12-09T11:38:35Z",
+   "mins_before_start": 771
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892893",
+   "start_utc": "2026-12-10T02:30Z",
+   "team": "LA",
+   "what": "goalie",
+   "value": "Darcy Kuemper",
+   "first_seen_utc": "2026-12-09T11:38:35Z",
+   "mins_before_start": 891
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892893",
+   "start_utc": "2026-12-10T02:30Z",
+   "team": "SJ",
+   "what": "goalie",
+   "value": "Alex Nedeljkovic",
+   "first_seen_utc": "2026-12-09T11:38:35Z",
+   "mins_before_start": 891
+  }
+ ]
+}
