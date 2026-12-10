@@ -1,0 +1,211 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401892894",
+  "start_utc": "2026-12-11T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BUF",
+    "probable_goalie": "Ukko-Pekka Luukkonen"
+   },
+   "away": {
+    "team": "EDM",
+    "probable_goalie": "Devon Levi"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "EDM -118",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892895",
+  "start_utc": "2026-12-11T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MTL",
+    "probable_goalie": "Jacob Fowler"
+   },
+   "away": {
+    "team": "ANA",
+    "probable_goalie": "Lukas Dostal"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MTL -162",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892896",
+  "start_utc": "2026-12-11T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "OTT",
+    "probable_goalie": "Linus Ullmark"
+   },
+   "away": {
+    "team": "VGK",
+    "probable_goalie": "Carter Hart"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "OTT -125",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892897",
+  "start_utc": "2026-12-11T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "TB",
+    "probable_goalie": "Andrei Vasilevskiy"
+   },
+   "away": {
+    "team": "BOS",
+    "probable_goalie": "Jeremy Swayman"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TB -155",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892898",
+  "start_utc": "2026-12-11T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "FLA",
+    "probable_goalie": "Jacob Markstrom"
+   },
+   "away": {
+    "team": "PIT",
+    "probable_goalie": "Arturs Silovs"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "FLA -180",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892899",
+  "start_utc": "2026-12-11T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYI",
+    "probable_goalie": "Ilya Sorokin"
+   },
+   "away": {
+    "team": "CGY",
+    "probable_goalie": "Devin Cooley"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NYI -175",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892900",
+  "start_utc": "2026-12-11T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CBJ",
+    "probable_goalie": "Cam Talbot"
+   },
+   "away": {
+    "team": "MIN",
+    "probable_goalie": "Jesper Wallstedt"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MIN -162",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892901",
+  "start_utc": "2026-12-11T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "WPG",
+    "probable_goalie": "Stuart Skinner"
+   },
+   "away": {
+    "team": "CHI",
+    "probable_goalie": "Spencer Knight"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WPG -230",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892902",
+  "start_utc": "2026-12-11T02:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "UTA",
+    "probable_goalie": "Karel Vejmelka"
+   },
+   "away": {
+    "team": "STL",
+    "probable_goalie": "Joel Hofer"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "UTAH -130",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892903",
+  "start_utc": "2026-12-11T02:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "VAN",
+    "probable_goalie": "Leevi Merilainen"
+   },
+   "away": {
+    "team": "NSH",
+    "probable_goalie": "Juuse Saros"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NSH -225",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892904",
+  "start_utc": "2026-12-11T02:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SEA",
+    "probable_goalie": "Joey Daccord"
+   },
+   "away": {
+    "team": "WSH",
+    "probable_goalie": "Logan Thompson"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WSH -180",
+  "total": 6.5
+ }
+]
