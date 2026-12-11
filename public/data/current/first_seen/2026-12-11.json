@@ -1,0 +1,85 @@
+{
+ "day": "2026-12-11",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401892905",
+   "start_utc": "2026-12-12T00:00Z",
+   "team": "DET",
+   "what": "goalie",
+   "value": "Daniil Tarasov",
+   "first_seen_utc": "2026-12-11T05:53:50Z",
+   "mins_before_start": 1086
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892905",
+   "start_utc": "2026-12-12T00:00Z",
+   "team": "NYR",
+   "what": "goalie",
+   "value": "Joonas Korpisalo",
+   "first_seen_utc": "2026-12-11T05:53:50Z",
+   "mins_before_start": 1086
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892906",
+   "start_utc": "2026-12-12T00:00Z",
+   "team": "PHI",
+   "what": "goalie",
+   "value": "Joseph Woll",
+   "first_seen_utc": "2026-12-11T05:53:50Z",
+   "mins_before_start": 1086
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892906",
+   "start_utc": "2026-12-12T00:00Z",
+   "team": "CGY",
+   "what": "goalie",
+   "value": "Devin Cooley",
+   "first_seen_utc": "2026-12-11T05:53:50Z",
+   "mins_before_start": 1086
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892907",
+   "start_utc": "2026-12-12T00:00Z",
+   "team": "CAR",
+   "what": "goalie",
+   "value": "Pyotr Kochetkov",
+   "first_seen_utc": "2026-12-11T05:53:50Z",
+   "mins_before_start": 1086
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892907",
+   "start_utc": "2026-12-12T00:00Z",
+   "team": "NYI",
+   "what": "goalie",
+   "value": "Semyon Varlamov",
+   "first_seen_utc": "2026-12-11T05:53:50Z",
+   "mins_before_start": 1086
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892908",
+   "start_utc": "2026-12-12T03:00Z",
+   "team": "SJ",
+   "what": "goalie",
+   "value": "Yaroslav Askarov",
+   "first_seen_utc": "2026-12-11T05:53:50Z",
+   "mins_before_start": 1266
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892908",
+   "start_utc": "2026-12-12T03:00Z",
+   "team": "LA",
+   "what": "goalie",
+   "value": "Darcy Kuemper",
+   "first_seen_utc": "2026-12-11T05:53:50Z",
+   "mins_before_start": 1266
+  }
+ ]
+}
