@@ -1,0 +1,21 @@
+[
+ {
+  "sport": "nba",
+  "game_id": "401909456",
+  "start_utc": "2026-12-12T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BOS",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "SA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SA -2.5",
+  "total": 213.5
+ }
+]
