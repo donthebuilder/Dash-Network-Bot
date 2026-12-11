@@ -80,6 +80,26 @@
    "value": "Darcy Kuemper",
    "first_seen_utc": "2026-12-11T05:53:50Z",
    "mins_before_start": 1266
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909456",
+   "start_utc": "2026-12-12T01:00Z",
+   "team": "BOS",
+   "what": "starters",
+   "value": "Expected:Jordan Walsh|Jayson Tatum|Derrick White|Paul George|Neemias Queta",
+   "first_seen_utc": "2026-12-11T15:20:01Z",
+   "mins_before_start": 580
+  },
+  {
+   "sport": "nba",
+   "game_id": "401909456",
+   "start_utc": "2026-12-12T01:00Z",
+   "team": "SA",
+   "what": "starters",
+   "value": "Expected:Stephon Castle|Dylan Harper|De'Aaron Fox|Devin Vassell|Victor Wembanyama",
+   "first_seen_utc": "2026-12-11T15:20:01Z",
+   "mins_before_start": 580
   }
  ]
 }
