@@ -1,0 +1,78 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401892905",
+  "start_utc": "2026-12-12T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "DET",
+    "probable_goalie": "Daniil Tarasov"
+   },
+   "away": {
+    "team": "NYR",
+    "probable_goalie": "Joonas Korpisalo"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DET -118",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892906",
+  "start_utc": "2026-12-12T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "PHI",
+    "probable_goalie": "Joseph Woll"
+   },
+   "away": {
+    "team": "CGY",
+    "probable_goalie": "Devin Cooley"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "PHI -185",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892907",
+  "start_utc": "2026-12-12T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CAR",
+    "probable_goalie": "Pyotr Kochetkov"
+   },
+   "away": {
+    "team": "NYI",
+    "probable_goalie": "Semyon Varlamov"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CAR -395",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892908",
+  "start_utc": "2026-12-12T03:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SJ",
+    "probable_goalie": "Yaroslav Askarov"
+   },
+   "away": {
+    "team": "LA",
+    "probable_goalie": "Darcy Kuemper"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "LA -135",
+  "total": 6.5
+ }
+]
