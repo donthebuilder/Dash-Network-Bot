@@ -1,0 +1,2169 @@
+{
+ "sport": "nhl",
+ "fetched_utc": "2026-12-12T1154Z",
+ "date_et": "2026-12-12",
+ "props": 166,
+ "matched": 118,
+ "rows": [
+  {
+   "sport": "nhl",
+   "player": "Timo Meier",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 230,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-NJTMEIER28-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+212/-223",
+   "resting_usd": [
+    982,
+    20
+   ],
+   "top_ev_pct": 4.0,
+   "fair_pct": 31.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+212/-223",
+     "ev": 0.0396,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+212/-233",
+     "ev": 0.0241,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+212/-245",
+     "ev": 0.0065,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-223",
+     "ev": 0.0552,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": 0.0716,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Isac Lundestrom",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 1200,
+   "ticker": "KXNHLGOAL-26DEC12MTLCBJ-CBJILUNDESTROM21-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1011/-1329",
+   "resting_usd": [
+    2747,
+    0
+   ],
+   "top_ev_pct": 3.4,
+   "fair_pct": 7.95,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1011/-1329",
+     "ev": 0.0337,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1567",
+     "quote": "+1011/-1567",
+     "ev": -0.0401,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1900",
+     "quote": "+1011/-1900",
+     "ev": -0.1193,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +900",
+     "quote": "+900/-1329",
+     "ev": 0.0918,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +809",
+     "quote": "+809/-1329",
+     "ev": 0.1481,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Declan Chisholm",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 2000,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-NJDCHISHOLM47-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1567/-2400",
+   "resting_usd": [
+    4864,
+    0
+   ],
+   "top_ev_pct": 3.3,
+   "fair_pct": 4.92,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1567/-2400",
+     "ev": 0.0329,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -3233",
+     "quote": "+1567/-3233",
+     "ev": -0.0988,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -4900",
+     "quote": "+1567/-4900",
+     "ev": -0.2526,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1329",
+     "quote": "+1329/-2400",
+     "ev": 0.1201,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1150",
+     "quote": "+1150/-2400",
+     "ev": 0.2032,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jack Hughes",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "draftkings",
+   "price": -155,
+   "ticker": "KXNHLAST-26DEC12NJBOS-NJJHUGHES86-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-170/+163",
+   "resting_usd": [
+    7,
+    1
+   ],
+   "top_ev_pct": 2.8,
+   "fair_pct": 62.47,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-170/+163",
+     "ev": 0.0278,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +156",
+     "quote": "-170/+156",
+     "ev": 0.0192,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +150",
+     "quote": "-170/+150",
+     "ev": 0.0116,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -178",
+     "quote": "-178/+163",
+     "ev": 0.0366,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -186",
+     "quote": "-186/+163",
+     "ev": 0.045,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Matthew Poitras",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 600,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-BOSMPOITRAS51-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+567/-614",
+   "resting_usd": [
+    453,
+    2
+   ],
+   "top_ev_pct": 1.5,
+   "fair_pct": 14.49,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+567/-614",
+     "ev": 0.0145,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -669",
+     "quote": "+567/-669",
+     "ev": -0.0218,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -733",
+     "quote": "+567/-733",
+     "ev": -0.0591,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +525",
+     "quote": "+525/-614",
+     "ev": 0.0486,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +488",
+     "quote": "+488/-614",
+     "ev": 0.0821,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Lane Hutson",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 100,
+   "ticker": "KXNHLAST-26DEC12MTLCBJ-MTLLHUTSON48-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/-104",
+   "resting_usd": [
+    10,
+    28
+   ],
+   "top_ev_pct": 0.9,
+   "fair_pct": 50.47,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/-104",
+     "ev": 0.0094,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-108/-108",
+     "ev": 0.0,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-108/-113",
+     "ev": -0.0113,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/-104",
+     "ev": 0.0207,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/-104",
+     "ev": 0.0294,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Luke Hughes",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 550,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-NJLHUGHES43-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+525/-567",
+   "resting_usd": [
+    420,
+    3
+   ],
+   "top_ev_pct": 0.7,
+   "fair_pct": 15.49,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+525/-567",
+     "ev": 0.0069,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -614",
+     "quote": "+525/-614",
+     "ev": -0.0263,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -669",
+     "quote": "+525/-669",
+     "ev": -0.0608,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +488",
+     "quote": "+488/-567",
+     "ev": 0.0386,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +456",
+     "quote": "+456/-567",
+     "ev": 0.0689,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Cole Caufield",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 150,
+   "ticker": "KXNHLGOAL-26DEC12MTLCBJ-MTLCCAUFIELD13-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-156",
+   "resting_usd": [
+    1294,
+    2
+   ],
+   "top_ev_pct": 0.1,
+   "fair_pct": 40.02,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-156",
+     "ev": 0.0005,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0126,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+144/-170",
+     "ev": -0.0251,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-156",
+     "ev": 0.0133,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-156",
+     "ev": 0.0245,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Nick Suzuki",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 105,
+   "ticker": "KXNHLAST-26DEC12MTLCBJ-MTLNSUZUKI14-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    11,
+    4
+   ],
+   "top_ev_pct": -0.5,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.0048,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.0163,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0252,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": 0.0053,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": 0.0153,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jj Peterka",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 260,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-BOSJPETERKA10-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+257/-270",
+   "resting_usd": [
+    742,
+    5
+   ],
+   "top_ev_pct": -0.9,
+   "fair_pct": 27.52,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+257/-270",
+     "ev": -0.0094,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -285",
+     "quote": "+257/-285",
+     "ev": -0.0286,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -300",
+     "quote": "+257/-300",
+     "ev": -0.0466,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +245",
+     "quote": "+245/-270",
+     "ev": 0.0079,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +233",
+     "quote": "+233/-270",
+     "ev": 0.0263,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Nick Suzuki",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 230,
+   "ticker": "KXNHLGOAL-26DEC12MTLCBJ-MTLNSUZUKI14-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+223/-245",
+   "resting_usd": [
+    43,
+    165
+   ],
+   "top_ev_pct": -1.1,
+   "fair_pct": 29.97,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+223/-245",
+     "ev": -0.0111,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -257",
+     "quote": "+223/-257",
+     "ev": -0.0275,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -270",
+     "quote": "+223/-270",
+     "ev": -0.0443,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +213",
+     "quote": "+213/-245",
+     "ev": 0.0049,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-245",
+     "ev": 0.0219,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Lane Hutson",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -140,
+   "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLLHUTSON48-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-138/+133",
+   "resting_usd": [
+    7,
+    71
+   ],
+   "top_ev_pct": -1.4,
+   "fair_pct": 57.53,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-138/+133",
+     "ev": -0.0137,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +127",
+     "quote": "-138/+127",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-138/+122",
+     "ev": -0.0319,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -144",
+     "quote": "-144/+133",
+     "ev": -0.0048,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -150",
+     "quote": "-150/+133",
+     "ev": 0.0037,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Zach Werenski",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": -105,
+   "ticker": "KXNHLAST-26DEC12MTLCBJ-CBJZWERENSKI8-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/-104",
+   "resting_usd": [
+    2,
+    8
+   ],
+   "top_ev_pct": -1.5,
+   "fair_pct": 50.47,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/-104",
+     "ev": -0.0146,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0146,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-108/-108",
+     "ev": -0.0238,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": -0.0146,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/-104",
+     "ev": -0.0036,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Luke Hughes",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 136,
+   "ticker": "KXNHLAST-26DEC12NJBOS-NJLHUGHES43-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+138/-144",
+   "resting_usd": [
+    7,
+    3
+   ],
+   "top_ev_pct": -2.1,
+   "fair_pct": 41.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+138/-144",
+     "ev": -0.0206,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+138/-156",
+     "ev": -0.0434,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+138/-163",
+     "ev": -0.0558,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-144",
+     "ev": -0.01,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-144",
+     "ev": 0.0033,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Mark Kastelic",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 750,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-BOSMKASTELIC47-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+733/-809",
+   "resting_usd": [
+    4525,
+    1
+   ],
+   "top_ev_pct": -2.3,
+   "fair_pct": 11.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+733/-809",
+     "ev": -0.0229,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -900",
+     "quote": "+733/-900",
+     "ev": -0.0676,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1011",
+     "quote": "+733/-1011",
+     "ev": -0.1139,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +669",
+     "quote": "+669/-809",
+     "ev": 0.0177,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +614",
+     "quote": "+614/-809",
+     "ev": 0.0574,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Nico Hischier",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 210,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-NJNHISCHIER13-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+212/-223",
+   "resting_usd": [
+    10,
+    6
+   ],
+   "top_ev_pct": -2.3,
+   "fair_pct": 31.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+212/-223",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+212/-233",
+     "ev": -0.038,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+212/-245",
+     "ev": -0.0545,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-223",
+     "ev": -0.0088,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": 0.0066,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Matthew Poitras",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": 200,
+   "ticker": "KXNHLPTS-26DEC12NJBOS-BOSMPOITRAS51-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+194/-223",
+   "resting_usd": [
+    345,
+    5
+   ],
+   "top_ev_pct": -2.6,
+   "fair_pct": 32.47,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+194/-223",
+     "ev": -0.0258,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+194/-233",
+     "ev": -0.0401,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+194/-245",
+     "ev": -0.0563,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +186",
+     "quote": "+186/-223",
+     "ev": -0.0119,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +178",
+     "quote": "+178/-223",
+     "ev": 0.0029,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Luke Hughes",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "fanduel",
+   "price": -113,
+   "ticker": "KXNHLPTS-26DEC12NJBOS-NJLHUGHES43-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/+104",
+   "resting_usd": [
+    11,
+    9
+   ],
+   "top_ev_pct": -3.0,
+   "fair_pct": 51.45,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/+104",
+     "ev": -0.0302,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -100",
+     "quote": "-108/-100",
+     "ev": -0.0394,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0486,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/+104",
+     "ev": -0.0195,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/+104",
+     "ev": -0.0113,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Timo Meier",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": -140,
+   "ticker": "KXNHLPTS-26DEC12NJBOS-NJTMEIER28-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-133/+127",
+   "resting_usd": [
+    19,
+    1
+   ],
+   "top_ev_pct": -3.1,
+   "fair_pct": 56.52,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-133/+127",
+     "ev": -0.0312,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-133/+122",
+     "ev": -0.0396,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-133/+117",
+     "ev": -0.0485,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -138",
+     "quote": "-138/+127",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -144",
+     "quote": "-144/+127",
+     "ev": -0.0145,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Oliver Kapanen",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 525,
+   "ticker": "KXNHLGOAL-26DEC12MTLCBJ-MTLOKAPANEN91-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+525/-567",
+   "resting_usd": [
+    360,
+    2
+   ],
+   "top_ev_pct": -3.2,
+   "fair_pct": 15.49,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+525/-567",
+     "ev": -0.0318,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -614",
+     "quote": "+525/-614",
+     "ev": -0.0637,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -669",
+     "quote": "+525/-669",
+     "ev": -0.0969,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +488",
+     "quote": "+488/-567",
+     "ev": -0.0013,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +456",
+     "quote": "+456/-567",
+     "ev": 0.0278,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Morgan Geekie",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 150,
+   "ticker": "KXNHLAST-26DEC12NJBOS-BOSMGEEKIE39-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+156/-163",
+   "resting_usd": [
+    0,
+    286
+   ],
+   "top_ev_pct": -3.6,
+   "fair_pct": 38.54,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+156/-163",
+     "ev": -0.0365,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+156/-178",
+     "ev": -0.0623,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+156/-186",
+     "ev": -0.0751,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-163",
+     "ev": -0.0248,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-163",
+     "ev": -0.0126,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Nick Suzuki",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -200,
+   "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLNSUZUKI14-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-186/+170",
+   "resting_usd": [
+    354,
+    14
+   ],
+   "top_ev_pct": -4.0,
+   "fair_pct": 64.0,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-186/+170",
+     "ev": -0.0399,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +163",
+     "quote": "-186/+163",
+     "ev": -0.0472,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +156",
+     "quote": "-186/+156",
+     "ev": -0.0549,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -194",
+     "quote": "-194/+170",
+     "ev": -0.0327,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -203",
+     "quote": "-203/+170",
+     "ev": -0.025,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Nico Hischier",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": -175,
+   "ticker": "KXNHLPTS-26DEC12NJBOS-NJNHISCHIER13-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-163/+150",
+   "resting_usd": [
+    82,
+    29
+   ],
+   "top_ev_pct": -4.2,
+   "fair_pct": 60.99,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-163/+150",
+     "ev": -0.0416,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +144",
+     "quote": "-163/+144",
+     "ev": -0.0492,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +138",
+     "quote": "-163/+138",
+     "ev": -0.0572,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -170",
+     "quote": "-170/+150",
+     "ev": -0.0337,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -178",
+     "quote": "-178/+150",
+     "ev": -0.0252,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Morgan Geekie",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -165,
+   "ticker": "KXNHLPTS-26DEC12NJBOS-BOSMGEEKIE39-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-150/+144",
+   "resting_usd": [
+    92,
+    31
+   ],
+   "top_ev_pct": -4.4,
+   "fair_pct": 59.51,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-150/+144",
+     "ev": -0.0443,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +133",
+     "quote": "-150/+133",
+     "ev": -0.0597,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +127",
+     "quote": "-150/+127",
+     "ev": -0.0687,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -156",
+     "quote": "-156/+144",
+     "ev": -0.0367,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -163",
+     "quote": "-163/+144",
+     "ev": -0.0283,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Charlie Mcavoy",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 130,
+   "ticker": "KXNHLAST-26DEC12NJBOS-BOSCMCAVOY73-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+138/-144",
+   "resting_usd": [
+    6,
+    1
+   ],
+   "top_ev_pct": -4.6,
+   "fair_pct": 41.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+138/-144",
+     "ev": -0.0455,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+138/-150",
+     "ev": -0.0569,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+138/-156",
+     "ev": -0.0677,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-144",
+     "ev": -0.0352,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-144",
+     "ev": -0.0222,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Cole Caufield",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -185,
+   "ticker": "KXNHLPTS-26DEC12MTLCBJ-MTLCCAUFIELD13-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-170/+156",
+   "resting_usd": [
+    0,
+    15
+   ],
+   "top_ev_pct": -4.6,
+   "fair_pct": 61.95,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-170/+156",
+     "ev": -0.0456,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +150",
+     "quote": "-170/+150",
+     "ev": -0.0527,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +144",
+     "quote": "-170/+144",
+     "ev": -0.0602,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -178",
+     "quote": "-178/+156",
+     "ev": -0.0373,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -186",
+     "quote": "-186/+156",
+     "ev": -0.0294,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Mason Lohrei",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 1100,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-BOSMLOHREI6-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1011/-1329",
+   "resting_usd": [
+    4357,
+    0
+   ],
+   "top_ev_pct": -4.6,
+   "fair_pct": 7.95,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1011/-1329",
+     "ev": -0.0458,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1567",
+     "quote": "+1011/-1567",
+     "ev": -0.1139,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1900",
+     "quote": "+1011/-1900",
+     "ev": -0.187,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +900",
+     "quote": "+900/-1329",
+     "ev": 0.0078,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +809",
+     "quote": "+809/-1329",
+     "ev": 0.0598,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Kent Johnson",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 260,
+   "ticker": "KXNHLGOAL-26DEC12MTLCBJ-CBJKJOHNSON91-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+270/-285",
+   "resting_usd": [
+    774,
+    4
+   ],
+   "top_ev_pct": -4.6,
+   "fair_pct": 26.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+270/-285",
+     "ev": -0.0461,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -300",
+     "quote": "+270/-300",
+     "ev": -0.0639,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -317",
+     "quote": "+270/-317",
+     "ev": -0.0827,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +257",
+     "quote": "+257/-285",
+     "ev": -0.0286,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +245",
+     "quote": "+245/-285",
+     "ev": -0.0115,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jj Peterka",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -115,
+   "ticker": "KXNHLPTS-26DEC12NJBOS-BOSJPETERKA10-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/-100",
+   "resting_usd": [
+    12,
+    20
+   ],
+   "top_ev_pct": -4.7,
+   "fair_pct": 50.96,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/-100",
+     "ev": -0.0472,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0564,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-108/-108",
+     "ev": -0.0652,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/-100",
+     "ev": -0.0367,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/-100",
+     "ev": -0.0286,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Pavel Zacha",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 135,
+   "ticker": "KXNHLAST-26DEC12NJBOS-BOSPZACHA18-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    1,
+    300
+   ],
+   "top_ev_pct": -4.8,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.0485,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0595,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0719,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0364,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0258,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Morgan Geekie",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 200,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-BOSMGEEKIE39-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+212/-223",
+   "resting_usd": [
+    15,
+    7
+   ],
+   "top_ev_pct": -5.5,
+   "fair_pct": 31.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+212/-223",
+     "ev": -0.0549,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+212/-233",
+     "ev": -0.069,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+212/-245",
+     "ev": -0.085,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-223",
+     "ev": -0.0408,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": -0.0258,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jesper Boqvist",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 600,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-NJJBOQVIST70-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+614/-669",
+   "resting_usd": [
+    22,
+    2
+   ],
+   "top_ev_pct": -5.5,
+   "fair_pct": 13.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+614/-669",
+     "ev": -0.0551,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -733",
+     "quote": "+614/-733",
+     "ev": -0.0915,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -809",
+     "quote": "+614/-809",
+     "ev": -0.1292,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +567",
+     "quote": "+567/-669",
+     "ev": -0.0218,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +525",
+     "quote": "+525/-669",
+     "ev": 0.0115,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Charlie Coyle",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "fanduel",
+   "price": -115,
+   "ticker": "KXNHLPTS-26DEC12MTLCBJ-CBJCCOYLE3-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-104/-100",
+   "resting_usd": [
+    11,
+    71
+   ],
+   "top_ev_pct": -5.6,
+   "fair_pct": 50.49,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-104/-100",
+     "ev": -0.0561,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-104/-104",
+     "ev": -0.0652,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-104/-108",
+     "ev": -0.074,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-100",
+     "ev": -0.0472,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/-100",
+     "ev": -0.0367,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Connor Brown",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": -120,
+   "ticker": "KXNHLPTS-26DEC12NJBOS-NJCBROWN16-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-108/+104",
+   "resting_usd": [
+    7,
+    45
+   ],
+   "top_ev_pct": -5.7,
+   "fair_pct": 51.45,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-108/+104",
+     "ev": -0.0567,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -100",
+     "quote": "-108/-100",
+     "ev": -0.0657,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -104",
+     "quote": "-108/-104",
+     "ev": -0.0747,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -113",
+     "quote": "-113/+104",
+     "ev": -0.0464,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/+104",
+     "ev": -0.0384,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Casey Mittelstadt",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 310,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-BOSCMITTELSTADT11-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+317/-355",
+   "resting_usd": [
+    458,
+    4
+   ],
+   "top_ev_pct": -5.8,
+   "fair_pct": 22.97,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+317/-355",
+     "ev": -0.0583,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -376",
+     "quote": "+317/-376",
+     "ev": -0.0789,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -400",
+     "quote": "+317/-400",
+     "ev": -0.1005,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +300",
+     "quote": "+300/-355",
+     "ev": -0.0381,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +285",
+     "quote": "+285/-355",
+     "ev": -0.0189,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Juraj Slafkovsky",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 135,
+   "ticker": "KXNHLAST-26DEC12MTLCBJ-MTLJSLAFKOVSK20-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-156",
+   "resting_usd": [
+    8,
+    10
+   ],
+   "top_ev_pct": -6.0,
+   "fair_pct": 40.02,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-156",
+     "ev": -0.0595,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0719,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+144/-170",
+     "ev": -0.0836,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-156",
+     "ev": -0.0475,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-156",
+     "ev": -0.037,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Jack Hughes",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 135,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-NJJHUGHES86-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-156",
+   "resting_usd": [
+    130,
+    35
+   ],
+   "top_ev_pct": -6.0,
+   "fair_pct": 40.02,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-156",
+     "ev": -0.0595,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0719,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+144/-170",
+     "ev": -0.0836,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-156",
+     "ev": -0.0475,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-156",
+     "ev": -0.037,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Erik Gudbranson",
+   "game": "MTL@CBJ",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "espnbet",
+   "price": 2000,
+   "ticker": "KXNHLGOAL-26DEC12MTLCBJ-CBJEGUDBRANSON44-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+1900/-2400",
+   "resting_usd": [
+    443,
+    0
+   ],
+   "top_ev_pct": -6.0,
+   "fair_pct": 4.48,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+1900/-2400",
+     "ev": -0.0597,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -3233",
+     "quote": "+1900/-3233",
+     "ev": -0.1817,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -4900",
+     "quote": "+1900/-4900",
+     "ev": -0.3236,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1567",
+     "quote": "+1567/-2400",
+     "ev": 0.0329,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +1329",
+     "quote": "+1329/-2400",
+     "ev": 0.1201,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Charlie Mcavoy",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 650,
+   "ticker": "KXNHLGOAL-26DEC12NJBOS-BOSCMCAVOY73-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+669/-733",
+   "resting_usd": [
+    377,
+    1
+   ],
+   "top_ev_pct": -6.3,
+   "fair_pct": 12.5,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+669/-733",
+     "ev": -0.0627,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -809",
+     "quote": "+669/-809",
+     "ev": -0.102,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -900",
+     "quote": "+669/-900",
+     "ev": -0.1426,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +614",
+     "quote": "+614/-733",
+     "ev": -0.0266,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +567",
+     "quote": "+567/-733",
+     "ev": 0.0081,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nhl",
+   "player": "Charlie Mcavoy",
+   "game": "NJ@BOS",
+   "starts_at": "2026-12-12T18:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -105,
+   "ticker": "KXNHLPTS-26DEC12NJBOS-BOSCMCAVOY73-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-113",
+   "resting_usd": [
+    13,
+    5
+   ],
+   "top_ev_pct": -6.3,
+   "fair_pct": 47.98,
+   "fetched_utc": "2026-12-12T11:54:54.916961+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-113",
+     "ev": -0.0632,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0717,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+104/-122",
+     "ev": -0.0818,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-113",
+     "ev": -0.0536,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-113",
+     "ev": -0.0441,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  }
+ ]
+}
