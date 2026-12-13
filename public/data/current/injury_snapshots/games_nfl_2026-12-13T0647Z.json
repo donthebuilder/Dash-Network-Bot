@@ -1,0 +1,249 @@
+[
+ {
+  "sport": "nfl",
+  "game_id": "401873119",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CIN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "KC",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "KC -2.5",
+  "total": 48.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873110",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CLE",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "ATL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CLE -3",
+  "total": 36.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873117",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "DET",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "TEN",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DET -9.5",
+  "total": 53.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873111",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MIA",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "CHI",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CHI -16.5",
+  "total": 39.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873112",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYJ",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "DEN",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DEN -3",
+  "total": 43.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873114",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "PHI",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "IND",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "PHI -2.5",
+  "total": 42.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873113",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "WSH",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "HOU",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "HOU -3",
+  "total": 45.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873115",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CAR",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "NO",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CAR -5.5",
+  "total": 45.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873116",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BAL",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "TB",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BAL -2.5",
+  "total": 43.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873118",
+  "start_utc": "2026-12-13T21:05Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "LV",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "LAC",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "LV -3",
+  "total": 43.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873120",
+  "start_utc": "2026-12-13T21:25Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SF",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "LAR",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SF -5.5",
+  "total": 46.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873121",
+  "start_utc": "2026-12-13T21:25Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SEA",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "NYG",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SEA -9.5",
+  "total": 39.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873122",
+  "start_utc": "2026-12-14T01:20Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "GB",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BUF",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BUF -2.5",
+  "total": 50.5
+ }
+]

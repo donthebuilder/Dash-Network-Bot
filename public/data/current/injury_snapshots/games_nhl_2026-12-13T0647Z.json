@@ -1,0 +1,78 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401892922",
+  "start_utc": "2026-12-13T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CAR",
+    "probable_goalie": "Pyotr Kochetkov"
+   },
+   "away": {
+    "team": "BOS",
+    "probable_goalie": "Michael DiPietro"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CAR -395",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892923",
+  "start_utc": "2026-12-13T23:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYR",
+    "probable_goalie": "Joonas Korpisalo"
+   },
+   "away": {
+    "team": "CBJ",
+    "probable_goalie": "Jet Greaves"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NYR -142",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892924",
+  "start_utc": "2026-12-14T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "TOR",
+    "probable_goalie": "Sergei Bobrovsky"
+   },
+   "away": {
+    "team": "ANA",
+    "probable_goalie": "Lukas Dostal"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TOR -130",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892925",
+  "start_utc": "2026-12-14T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "STL",
+    "probable_goalie": "Jordan Binnington"
+   },
+   "away": {
+    "team": "TB",
+    "probable_goalie": "Dennis Hildeby"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TB -130",
+  "total": 6.5
+ }
+]
