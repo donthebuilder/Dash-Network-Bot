@@ -136,7 +136,19 @@ def team_usage(season: int) -> dict:
             "car": int(r["car"]), "car_share": pct(r["car"], "car"),
             "ruyd": int(r["ruyd"]), "rshtd": int(r["rshtd"]),
             "rz_car": int(r["rz_car"]), "rz_car_share": pct(r["rz_car"], "rz_car"),
+            # YARDS PER CATCH (2026-12-13, Donovan's notebook: "yards per rec, player and defense allowed"). None with no catch.
+            "ypr": round(float(r["recyd"]) / int(r["rec"]), 1) if int(r["rec"]) else None,
         }
+    # INSIDE THE 20 / 10 / 5 (2026-12-13, nfl_zones.py): his targets, carries, chances (targets + carries) and share of the
+    # club's chances in each zone this season -- rz_* / i10_* / i5_* _tgt, _car, _opp, _sh. Additive: the keys above are unchanged.
+    try:
+        import nfl_zones
+        for team, players in nfl_zones.season_usage(season).items():
+            for pid, z in players.items():
+                if pid in out.get(team, {}):
+                    out[team][pid].update({k: v for k, v in z.items() if not k.startswith("rz_") or k in ("rz_opp", "rz_sh")})
+    except Exception as exc:
+        print(f"[usage] zone shares skipped: {type(exc).__name__}: {exc}")
     return out
 
 

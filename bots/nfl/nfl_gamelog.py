@@ -41,6 +41,15 @@ WINDOWS = {"l5": 5, "l10": 10, "l20": 20}
 # the last 3: +15% TDs; down 20%: -17%; 2024-25 nflverse, the site's lib/nfl/playerFlags.js).
 LOG_ONLY = {"g_patd": "passing_tds", "g_tgt": "targets"}
 
+# ZONE FIELDS (2026-12-13, Donovan: "RZ target avg a game in splits, game by game, needs more depth" and "touch percentage in
+# those areas"; "we don't need 2025 stats"; nfl_zones.py). THE CURRENT SEASON ONLY (the newest in `seasons`), one compact field per
+# game row: z = [rz_tgt, rz_car, rz_team, i10_tgt, i10_car, i10_team, i5_tgt, i5_car, i5_team] -- his targets and carries inside
+# the 20 / 10 / 5 and his club's chances there that game (targets + carries); his share is (tgt + car) / team. A row of a measured
+# season with no `z` = he had no chance inside the 20 that game (zero, not unknown); the logs file's `zone_seasons` names the
+# measured seasons. Packed because nine named keys on every row grew the file from 7.4 MB to 12.5 MB (measured 12-13).
+ZONE_KEYS = ("rz", "i10", "i5")
+ZONE_SEASONS: list[int] = []   # the seasons the last build() measured zones for (the logs file's `zone_seasons`)
+
 _WD = {"Monday": "Mon", "Tuesday": "Tue", "Wednesday": "Wed", "Thursday": "Thu",
        "Friday": "Fri", "Saturday": "Sat", "Sunday": "Sun"}
 
@@ -103,7 +112,7 @@ def _weekly(season: int) -> pl.DataFrame:
               .filter(pl.col("season_type") == "REG"))
 
 
-def _shape(season: int) -> pl.DataFrame:
+def _shape(season: int, zones: bool = False) -> pl.DataFrame:
     d = _weekly(season)
     cols = ["receiving_tds", "rushing_tds", "receiving_yards", "receptions",
             "rushing_yards", "carries", "passing_yards", "fg_made", "pat_made", "targets",
@@ -113,7 +122,7 @@ def _shape(season: int) -> pl.DataFrame:
             d = d.with_columns(pl.col(c).fill_null(0))
         else:
             d = d.with_columns(pl.lit(0).alias(c))
-    return d.select([
+    d = d.select([
         "player_id", "player_display_name", "position", "team", "opponent_team", "week",
         (pl.col("receiving_tds") + pl.col("rushing_tds")).alias("g_td"),
         pl.col("receiving_yards").alias("g_recyd"),
@@ -125,19 +134,46 @@ def _shape(season: int) -> pl.DataFrame:
         *[pl.col(src).alias(dst) for dst, src in LOG_ONLY.items()],
         pl.lit(season).alias("season"),
     ])
+    return _with_zones(d, season) if zones else d
+
+
+def _with_zones(d: pl.DataFrame, season: int) -> pl.DataFrame:
+    """The zone fields joined on (player, week) for his own work and (team, week) for the club's. A season whose play-by-play
+    will not load keeps its rows without zone columns (absent = not measured)."""
+    try:
+        import nfl_zones
+        mine = nfl_zones.player_games(season).select(["player_id", "week", *[f"{z}_{k}" for z in ZONE_KEYS for k in ("tgt", "car")]])
+        team = nfl_zones.team_games(season)
+    except Exception as exc:
+        print(f"[gamelog] zone fields skipped for {season}: {type(exc).__name__}: {exc}")
+        return d
+    d = d.join(mine, on=["player_id", "week"], how="left").join(team, on=["team", "week"], how="left")
+    parts = [pl.col(f"{z}_{k}").fill_null(0).cast(pl.Int32) for z in ZONE_KEYS for k in ("tgt", "car", "team")]
+    return (d.with_columns(pl.concat_list(parts).alias("z"))
+             .drop([f"{z}_{k}" for z in ZONE_KEYS for k in ("tgt", "car", "team")]))
+
+
+def _zone_fields(r: dict) -> dict:
+    z = r.get("z")
+    if not z or not (z[0] or z[1]):          # unmeasured season, or no chance inside the 20 that game
+        return {}
+    return {"z": [int(v) for v in z]}
 
 
 def build(seasons: list[int], min_games: int = 3) -> dict:
     """{player_id: {"log": [...], "rates": {market: {window: [hits, n]}}}}"""
-    frames = []
+    frames, measured = [], []
     for s in seasons:
         try:
-            frames.append(_shape(s))
+            frames.append(_shape(s, zones=(s == max(seasons))))
+            if "z" in frames[-1].columns:
+                measured.append(s)
         except Exception:
             continue
+    ZONE_SEASONS[:] = measured
     if not frames:
         return {}
-    d = pl.concat(frames).sort(["player_id", "season", "week"])
+    d = pl.concat(frames, how="diagonal_relaxed").sort(["player_id", "season", "week"])   # a season without zone columns stacks as nulls
     ctx = {s_: game_context(s_) for s_ in seasons}
 
     out: dict = {}
@@ -157,6 +193,8 @@ def build(seasons: list[int], min_games: int = 3) -> dict:
                for m in MARKET_VALUE},
             # ADDITIVE (2026-10-20): log-only fields (LOG_ONLY), same rounding
             **{dst: round(float(r[dst] or 0), 1) for dst in LOG_ONLY},
+            # ADDITIVE (2026-12-13): zone fields, only where measured (see ZONE_KEYS)
+            **_zone_fields(r),
         } for r in rows]
 
         rates: dict = {}

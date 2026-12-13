@@ -34,10 +34,11 @@ RUSH_ROLES = [("RB", 2)]                # RB1-2
 WINDOWS = {"season": None, "l3": 3, "l5": 5, "l10": 10}
 
 # The columns the reference view shows, in order.
-DVP_STATS = ["td", "rectd", "rshtd", "rec_g", "recyd_g", "rsha_g", "rshyd_g", "rz_tgts", "rz_car"]
+# ypr (2026-12-13, Donovan's notebook: "yards per rec, player and defense allowed"): receiving yards per catch allowed, None with no catch.
+DVP_STATS = ["td", "rectd", "rshtd", "rec_g", "recyd_g", "rsha_g", "rshyd_g", "rz_tgts", "rz_car", "ypr"]
 
 # Which stats actually mean something for a given role.
-_RECEIVING = {"td", "rectd", "rec_g", "recyd_g", "rz_tgts"}
+_RECEIVING = {"td", "rectd", "rec_g", "recyd_g", "rz_tgts", "ypr"}
 _RUSHING = {"td", "rshtd", "rsha_g", "rshyd_g", "rz_car"}
 
 
@@ -180,7 +181,8 @@ def build(season: int) -> dict:
                      (pl.col("rec") / pl.col("g").clip(1)).round(1).alias("rec_g"),
                      (pl.col("rsha") / pl.col("g").clip(1)).round(1).alias("rsha_g"),
                      (pl.col("recyd") / pl.col("g").clip(1)).round(1).alias("recyd_g"),
-                     (pl.col("rshyd") / pl.col("g").clip(1)).round(1).alias("rshyd_g")))
+                     (pl.col("rshyd") / pl.col("g").clip(1)).round(1).alias("rshyd_g"),
+                     pl.when(pl.col("rec") > 0).then((pl.col("recyd") / pl.col("rec")).round(1)).otherwise(None).alias("ypr")))
 
         # LEAGUE RANK per (role, stat). 1 = allows the most = softest matchup.
         for s in DVP_STATS:
@@ -213,7 +215,7 @@ def build(season: int) -> dict:
 # td / rectd / rshtd / rz_tgts / rz_car (2026-11-19, Donovan: "total touchdowns, total receiving touchdowns, rushing
 # touchdowns, red zone targets ... isn't showing up" on the Slate's Total row). Same units as the role cells in build():
 # COUNTS over the window, not per game; the site's Total row fills a column only when the cell carries it.
-TOTAL_STATS = ["td", "rectd", "rshtd", "rec_g", "recyd_g", "rsha_g", "rshyd_g", "rz_tgts", "rz_car", "yds_g"]
+TOTAL_STATS = ["td", "rectd", "rshtd", "rec_g", "recyd_g", "rsha_g", "rshyd_g", "rz_tgts", "rz_car", "yds_g", "ypr"]
 
 
 def build_total(season: int) -> dict:
@@ -262,13 +264,16 @@ def build_total(season: int) -> dict:
                      (pl.col("recyd") / pl.col("g").clip(1)).round(1).alias("recyd_g"),
                      (pl.col("rsha") / pl.col("g").clip(1)).round(1).alias("rsha_g"),
                      (pl.col("rshyd") / pl.col("g").clip(1)).round(1).alias("rshyd_g"))
-                 .with_columns((pl.col("recyd_g") + pl.col("rshyd_g")).round(1).alias("yds_g")))
+                 .with_columns((pl.col("recyd_g") + pl.col("rshyd_g")).round(1).alias("yds_g"),
+                               pl.when(pl.col("rec") > 0).then((pl.col("recyd") / pl.col("rec")).round(1)).otherwise(None).alias("ypr")))
         for s in TOTAL_STATS:
             agg = agg.with_columns(pl.col(s).rank("min", descending=True).cast(pl.Int32).alias(f"{s}_rank"))
         blob: dict = {}
         for r in agg.iter_rows(named=True):
             cell = {"g": int(r["g"] or 0)}
             for s in TOTAL_STATS:
+                if r[s] is None:              # ypr with no catch allowed in the window
+                    continue
                 cell[s] = round(float(r[s]), 1)
                 cell[f"{s}_rank"] = int(r[f"{s}_rank"])
             blob[r["opponent_team"]] = cell
@@ -379,7 +384,7 @@ def current_roles(season: int) -> dict:
 
 
 TOTAL_LABELS = {"td": "TD", "rectd": "RECTD", "rshtd": "RSHTD", "rec_g": "REC/G", "recyd_g": "RECYD/G", "rsha_g": "ATT/G",
-                "rshyd_g": "RSHYDS/G", "rz_tgts": "RZ TGTS", "rz_car": "RZ CAR", "yds_g": "TOT YDS/G"}
+                "rshyd_g": "RSHYDS/G", "rz_tgts": "RZ TGTS", "rz_car": "RZ CAR", "yds_g": "TOT YDS/G", "ypr": "YDS/REC"}
 
 ROLE_ORDER = ["WR1", "WR2", "WR3", "Other WR", "TE1", "TE2", "Other TE",
               "RB1", "RB2", "Other RB", "QB"]
@@ -387,7 +392,7 @@ ROLE_ORDER = ["WR1", "WR2", "WR3", "Other WR", "TE1", "TE2", "Other TE",
 STAT_LABELS = {
     "td": "TD", "rectd": "RECTD", "rshtd": "RSHTD",
     "rec_g": "REC/G", "recyd_g": "RECYD/G", "rsha_g": "ATT/G", "rshyd_g": "RSHYDS/G",
-    "rz_tgts": "RZ TGTS", "rz_car": "RZ CAR",
+    "rz_tgts": "RZ TGTS", "rz_car": "RZ CAR", "ypr": "YDS/REC",
 }
 
 

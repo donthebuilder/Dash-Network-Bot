@@ -1782,7 +1782,7 @@ def main() -> int:
         print(f"game logs unavailable ({type(exc).__name__}: {exc})")
         logs = {}
     (out / f"{a.prefix}logs.json").write_text(json.dumps({
-        "bars": nfl_gamelog.MARKET_VALUE, "logs": logs}, separators=(",", ":")))
+        "bars": nfl_gamelog.MARKET_VALUE, "zone_seasons": list(nfl_gamelog.ZONE_SEASONS), "logs": logs}, separators=(",", ":")))
 
     # SIGNAL FLAGS (B10(b)/(e), 2026-09-16). NFL has had zero flags like
     # MLB's SignalAudit.js grades (weak_spot_flag, hrw_score, ...) -- these
