@@ -102,3 +102,23 @@ if __name__ == "__main__":
                test_calls_reads_this_runs_fresh_file_and_never_a_sealed_copy):
         fn()
     print("test_nfl_td_log_pending: ok")
+
+
+def test_a_final_game_with_no_snap_counts_is_held_whole():
+    """2026-12-13: the play-by-play had Sunday's games the same night, the snap counts (who played) did not. Every man read void, and insert()
+    never rewrites a row, so a written void would have stuck. A final game with no snap count yet writes nothing and waits. TEST DATA."""
+    src = _sources("hit", "hit")
+    games, final, tds, played = src["nflverse"]
+    src["nflverse"] = (games, final, tds, {x for x in played if x[0] != "G_B"})   # G_B's snap counts not in yet
+    rows, check = T.build(2030, sources=src)
+    assert {r["game_id"] for r in rows} == {"G_A"}
+    assert check["no_snaps"] == ["G_B"] and check["disagree"] == []
+
+
+def test_a_scorer_is_dressed_whatever_his_snap_row_says():
+    src = _sources("hit", "hit")
+    games, final, tds, played = src["nflverse"]
+    src["nflverse"] = (games, final, tds, {x for x in played if x != ("G_B", "B1")})   # the game has snaps, his row is missing
+    rows, check = T.build(2030, sources=src)
+    b1 = next(r for r in rows if r["player_id"] == "B1")
+    assert b1["dressed"] is True and b1["hit"] is True and check["disagree"] == []
