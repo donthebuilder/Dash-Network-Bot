@@ -850,6 +850,28 @@ def build_payload(mode: str, season: int, week: int | None, out_dir: Path) -> di
         for p in players.values():
             p["opp"] = opp.get(p["team"])
 
+    # THE ONE TOUCHDOWN NUMBER (nfl_td_one_v1, td_one.py, 2026-12-14). One calibrated anytime-TD percentage a man: the TD score
+    # and the fitted probability as one number, with the fill-in boost when a regular is listed out. ADDED as td_pct; nothing the
+    # gates read (components.TD, depth, position, dvp, the TD log) changes. Week mode only: preseason has no week to rank inside.
+    # A failure leaves td_pct off the rows and says so; the board is the same board without it.
+    if mode == "week" and "TD" in scored:
+        try:
+            import td_one
+            try:
+                _absent = {k for k, v in nfl_injuries.fetch().items() if v in td_one.ABSENT_CODES}
+            except Exception as _iexc:  # noqa: BLE001
+                print(f"::warning::td_pct: injury report unavailable, no fill-in boost this run ({type(_iexc).__name__}: {_iexc})")
+                _absent = set()
+            _v2 = {r["player_id"]: r["score"] for r in scored["TD"]["df"].select(["player_id", "score"]).iter_rows(named=True)
+                   if r["score"] is not None}
+            _pct = td_one.score_week(tbl, _v2, season, week, _absent)
+            for pid, pv in _pct.items():
+                if pid in players:
+                    players[pid]["td_pct"] = pv
+            print(f"  td_pct ({td_one.VERSION}): {len(_pct)} men, {len(_absent)} listed out")
+        except Exception as _exc:  # noqa: BLE001
+            print(f"::warning::td_pct skipped ({type(_exc).__name__}: {_exc})")
+
     rows = sorted(players.values(),
                   key=lambda p: -(p["scores"].get("TD") or 0))
 
