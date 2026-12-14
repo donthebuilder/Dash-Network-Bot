@@ -147,9 +147,18 @@ def build(season: int, fresh_dir: str | None = None, sources=None) -> tuple[list
     C = calls(season, fresh_dir) if sources is None else sources["calls"]
     games, final, tds, played = nflverse(season) if sources is None else sources["nflverse"]
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    rows, check = [], {"called": 0, "agree": 0, "disagree": [], "pending": [], "held_games": []}
+    rows, check = [], {"called": 0, "agree": 0, "disagree": [], "pending": [], "held_games": [], "no_snaps": []}
+    # A GAME IS GRADED ONLY ONCE ITS SNAP COUNTS ARE IN (2026-12-13). `played` comes from the snap counts (PFR), which land a day after the game, while the
+    # play-by-play (`final`) is in the same night. On Sunday 12-13 at 10 PM ET every Sunday game was in `final` with no snap count, so every man read
+    # dressed = False, hit = None (void); the run refused only because three called scorers "disagreed", and had it not, all of Sunday would have been
+    # written VOID, and insert() keeps the first row it wrote (ignore-duplicates), so the next day's snap counts could never fix it. A final game with no
+    # snap count yet is held back whole and written by the run after they land.
+    snapped = {gid for (gid, _) in played}
     for g in games:
         if g["game_id"] not in final:
+            continue
+        if g["game_id"] not in snapped:
+            check["no_snaps"].append(g["game_id"])
             continue
         game_rows, game_pending = [], False
         lock = [r for r in R if r["week"] == g["week"] and r["generated_at"] < g["kick"]]
@@ -166,8 +175,8 @@ def build(season: int, fresh_dir: str | None = None, sources=None) -> tuple[list
             pid = p["player_id"]
             c = C.get((g["week"], pid))
             status = "called" if c else ("on_board" if i + 1 <= n / 3 else "not_on_board")
-            dressed = (g["game_id"], pid) in played
             t = tds.get((g["game_id"], pid), 0)
+            dressed = (g["game_id"], pid) in played or t > 0   # a man who scored played, whatever his snap row says
             hit = (t > 0) if dressed else None
             if c:
                 check["called"] += 1
@@ -234,6 +243,9 @@ def main() -> int:
     if check["held_games"]:
         print(f"HELD BACK: {len(check['held_games'])} game(s) with {len(check['pending'])} call(s) the bot has not graded yet; "
               f"they are written by the next run ({', '.join(check['held_games'])})")
+    if check["no_snaps"]:
+        print(f"WAITING: {len(check['no_snaps'])} final game(s) have no snap counts yet; they are written once the snap counts land "
+              f"({', '.join(check['no_snaps'][:20])})")
     if check["disagree"]:
         print("REFUSING to write: the grade disagrees with the bot's graded calls", file=sys.stderr)
         return 1
