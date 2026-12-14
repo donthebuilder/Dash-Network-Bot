@@ -103,7 +103,7 @@ def absence_rows(tch: pl.DataFrame, here: pl.DataFrame, gone: pl.DataFrame, w: i
     out_schema = {"player_id": pl.Utf8, **{c: pl.Float64 for c in ABS}}
     prof, use = profiles(tch, w), usage(tch, w)
     if prof.height == 0 or gone.height == 0:
-        return pl.DataFrame(schema=out_schema)
+        return pl.DataFrame(schema={**out_schema, "fill_in_for": pl.Utf8})
     g = (gone.filter(pl.col("position").is_in(POS)).select(["player_id", "team", "position"])
              .join(use.drop("team"), on="player_id", how="inner")
              .filter((pl.col("tgt_g") >= REG_TGT) | (pl.col("car_g") >= REG_CAR))
@@ -126,10 +126,12 @@ def absence_rows(tch: pl.DataFrame, here: pl.DataFrame, gone: pl.DataFrame, w: i
             for pid, s in zip(mates["player_id"].to_list(), sim):
                 n = 1.0 if nxt and pid == nxt[0] else 0.0
                 rows.append({"player_id": pid, "sub_sim": float(s), "sub_next": n, "sub_inherit_rz": float(s) * x["rz_g"],
-                             "next_inherit_rz": n * x["rz_g"]})
+                             "next_inherit_rz": n * x["rz_g"], "fill_in_for": x["player_id"] if n else None})
     if not rows:
-        return pl.DataFrame(schema=out_schema)
-    return pl.DataFrame(rows).group_by("player_id").agg([pl.col(c).max() for c in ABS])
+        return pl.DataFrame(schema={**out_schema, "fill_in_for": pl.Utf8})
+    # fill_in_for: the absent regular he is next man up for (his position's top remaining man by usage); null when none.
+    return pl.DataFrame(rows, schema_overrides={"fill_in_for": pl.Utf8}).group_by("player_id").agg(
+        [pl.col(c).max() for c in ABS] + [pl.col("fill_in_for").drop_nulls().first()])
 
 
 # ── the number ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -192,7 +194,7 @@ def score_week(tbl: pl.DataFrame, v2: dict, season: int, week: int, out_ids: set
         pl.col("player_id").replace_strict(pos, default=None, return_dtype=pl.Utf8).alias("position")).filter(pl.col("position").is_not_null())
     here = d.select(["player_id", "team", "position"])
     ab = absence_rows(tch, here, gone.select(["player_id", "team", "position"]), week)
-    d = d.join(ab, on="player_id", how="left").with_columns([pl.col(c).fill_null(0.0) for c in ABS])
+    d = d.join(ab.drop("fill_in_for", strict=False), on="player_id", how="left").with_columns([pl.col(c).fill_null(0.0) for c in ABS])
     d = one_pct(model, d)
     return dict(zip(d["player_id"].to_list(), d["td_pct"].to_list()))
 
@@ -219,7 +221,7 @@ def train_absence(cache: str, s: int, table: pl.DataFrame) -> pl.DataFrame:
         ab = absence_rows(tch, here, gone, w)
         if ab.height:
             out.append(ab.with_columns(pl.lit(w).cast(pl.Int32).alias("week")))
-    return pl.concat(out) if out else pl.DataFrame(schema={"player_id": pl.Utf8, **{c: pl.Float64 for c in ABS}, "week": pl.Int32})
+    return pl.concat(out) if out else pl.DataFrame(schema={"player_id": pl.Utf8, **{c: pl.Float64 for c in ABS}, "fill_in_for": pl.Utf8, "week": pl.Int32})
 
 
 def main():
@@ -227,6 +229,7 @@ def main():
     from nfl_td_v3_backtest import _prep, _score, _auc, VARIANTS
     from tune_models import fit_logistic
     ap = argparse.ArgumentParser(); ap.add_argument("--cache", default=str(Path.home() / ".cache/dash_nfl")); ap.add_argument("--save", action="store_true")
+    ap.add_argument("--backfill", default=None, help="write an out-of-sample td_pct JSONL for 2026 (weights 2023-25, calibration 2025 only)")
     a = ap.parse_args()
     base = list(T.FEATS[:16]); feats = base + ABS + list(T.POSD)
     D = {}
@@ -283,6 +286,24 @@ def main():
                  "platt_from": f"held out: 2025 (weights 2023-24) + 2026 weeks 4-{h26['week'].max()} (weights 2023-25)"})
     if a.save:
         MODEL.write_text(json.dumps(prod, indent=1)); print(f"  saved {MODEL}")
+    if a.backfill:
+        # OUT OF SAMPLE FOR PRICING (the gates thread measures td_pct against stored closing prices): weights from 2023-25 and a
+        # calibrator fit on 2025 ALONE, so no 2026 result touched either. Rows are the men who PLAYED (the play-by-play table),
+        # and "absent" is a regular with no row -- the live number reads the ESPN OUT list instead.
+        q25 = np.array([inv(min(max(v, 1e-6), 1 - 1e-6)) for v in h25["_r"].to_list()])
+        c25 = fit_logistic(np.column_stack([h25["_r"].to_numpy(), q25]), h25["hit"].to_numpy().astype(float), l2=0.01)
+        hold["platt"] = {"a": float(c25[0]), "b_rank": float(c25[1]), "b_stretch": float(c25[2])}
+        allw = D[2026]
+        bf = pl.concat([one_pct(hold, g) for _, g in allw.group_by("week")]).sort(["week", "td_pct"], descending=[False, True])
+        with open(a.backfill, "w") as fh:
+            for r in bf.select(["week", "player_id", "td_pct", "fill_in_for", "hit"]).iter_rows(named=True):
+                row = {"season": 2026, "week": int(r["week"]), "gsis_id": r["player_id"], "td_pct": r["td_pct"]}
+                if r["fill_in_for"]:
+                    row["fill_in_for"] = r["fill_in_for"]
+                fh.write(json.dumps(row) + "\n")
+        y = bf["hit"].to_numpy().astype(float); p = bf["td_pct"].to_numpy()
+        print(f"  backfill {a.backfill}: {bf.height} rows, weeks {bf['week'].min()}-{bf['week'].max()}, "
+              f"{bf['fill_in_for'].is_not_null().sum()} fill-ins; said {100 * p.mean():.1f}% / scored {100 * y.mean():.1f}%")
 
 
 if __name__ == "__main__":
