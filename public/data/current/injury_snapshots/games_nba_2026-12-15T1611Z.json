@@ -1,0 +1,40 @@
+[
+ {
+  "sport": "nba",
+  "game_id": "401910115",
+  "start_utc": "2026-12-16T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CLE",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "SA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SA -4.5",
+  "total": 224.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910116",
+  "start_utc": "2026-12-16T04:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "POR",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "DEN",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DEN -2.5",
+  "total": 234.5
+ }
+]
