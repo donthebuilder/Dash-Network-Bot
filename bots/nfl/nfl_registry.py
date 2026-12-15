@@ -89,14 +89,18 @@ MODEL_FAMILY = "moonshot-nfl"
 # One version string per market, keyed exactly like nfl_scoring.MODELS.
 # Bump the integer per the rule above; never reuse a retired version
 # string, never rewrite a version string in place.
+# 2026-12-15, EVERY MARKET (THE RETURNING STARTER, nfl_features.GAMES_WINDOW / FILL_IN_DROP): the player form is a
+# man's last FORM_W GAMES PLAYED, not the last FORM_W calendar weeks, and a fill-in's weeks drop out once the regular he
+# filled in for is back. Every market's player features go through that roll, so every market is a new version. TD skips
+# v3 and v4: both strings are taken by shadows (nfl_scoring.SHADOW_MODELS, bots/tuddy_v2_scorer.py) and are never reused.
 MODEL_VERSIONS: Dict[str, str] = {
-    "TD":       "nfl_td_v2",   # v2 2026-09-14: candidate C weights (see nfl_scoring.py)
-    "REC_YDS":  "nfl_recyds_v2",   # v2 2026-10-17: bar 40 -> 100
-    "REC":      "nfl_rec_v1",
-    "RUSH_YDS": "nfl_rushyds_v3",  # v3 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input); v2 2026-10-17: bar 50 -> 100, + oppr_rush_soft .15
-    "RUSH_ATT": "nfl_rushatt_v2",  # v2 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input)
-    "PASS_YDS": "nfl_passyds_v2",  # v2 2026-10-17: bar 225 -> 300
-    "KICK_PTS": "nfl_kickpts_v1",
+    "TD":       "nfl_td_v5",   # v5 2026-12-15: games-played form + fill-in drop; v2 2026-09-14: candidate C weights (see nfl_scoring.py)
+    "REC_YDS":  "nfl_recyds_v3",   # v3 2026-12-15: games-played form; v2 2026-10-17: bar 40 -> 100
+    "REC":      "nfl_rec_v2",      # v2 2026-12-15: games-played form
+    "RUSH_YDS": "nfl_rushyds_v4",  # v4 2026-12-15: games-played form; v3 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input); v2 2026-10-17: bar 50 -> 100, + oppr_rush_soft .15
+    "RUSH_ATT": "nfl_rushatt_v3",  # v3 2026-12-15: games-played form; v2 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input)
+    "PASS_YDS": "nfl_passyds_v3",  # v3 2026-12-15: games-played form; v2 2026-10-17: bar 225 -> 300
+    "KICK_PTS": "nfl_kickpts_v2",  # v2 2026-12-15: games-played form
 }
 # NOT HERE ON PURPOSE (2026-11-19): shadow models. This registry is the version OF RECORD per market that
 # nfl_scoring.MODELS scores (nfl_scoring.py SHADOW_MODELS says the same). The usage-trend x lane model,

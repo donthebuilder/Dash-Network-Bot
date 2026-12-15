@@ -57,14 +57,17 @@ def test_versions_are_pinned_deliberately():
     # labelled). TD moved to v2 on 2026-09-14 (the reweight). A bump must be
     # deliberate, so this pins the current set: change it here on purpose
     # when a market's version changes, never silently.
+    # 2026-12-15: every market bumped -- the player form is the last FORM_W games
+    # PLAYED (nfl_features.GAMES_WINDOW) and a fill-in's weeks drop out once the
+    # regular is back (FILL_IN_DROP). TD skips v3 / v4 (shadow strings).
     assert R.MODEL_VERSIONS == {
-        "TD": "nfl_td_v2",
-        "REC_YDS": "nfl_recyds_v2",
-        "REC": "nfl_rec_v1",
-        "RUSH_YDS": "nfl_rushyds_v3",   # 2026-11-19: depth-role ties in a fixed order
-        "RUSH_ATT": "nfl_rushatt_v2",   # 2026-11-19: same
-        "PASS_YDS": "nfl_passyds_v2",
-        "KICK_PTS": "nfl_kickpts_v1",
+        "TD": "nfl_td_v5",
+        "REC_YDS": "nfl_recyds_v3",
+        "REC": "nfl_rec_v2",
+        "RUSH_YDS": "nfl_rushyds_v4",
+        "RUSH_ATT": "nfl_rushatt_v3",
+        "PASS_YDS": "nfl_passyds_v3",
+        "KICK_PTS": "nfl_kickpts_v2",
     }
     for market, version in R.MODEL_VERSIONS.items():
         assert re.search(r"_v\d+$", version), f"{market}={version!r} should end in _vN"

@@ -45,7 +45,7 @@ REGISTRY: List[Dict[str, str]] = [
     {"sport": "MLB", "name": "MOONSHOT batter x matchup", "version": "mlb_hr_v5", "status": "shadow",    "where": "bots/moonshot_v4_scorer.py via dash_models.run_moonshot", "out": "public/data/current/moonshot_v4_latest.json"},
     {"sport": "MLB", "name": "Moneyline",           "version": "(unversioned)", "status": "live",    "where": "bots/moneyline_bot.py (playoff_odds.win_probability vs market)", "out": "moneyline bot output"},
     {"sport": "MLB", "name": "Spread / run line",   "version": "-",             "status": "planned", "where": "no model exists; odds_fetch.py only carries the lines",  "out": "-"},
-    {"sport": "NFL", "name": "TUDDY TD",            "version": "nfl_td_v2",     "status": "live",    "where": "bots/nfl/nfl_scoring.py MODELS['TD']",                    "out": "nfl_bot.py output"},
+    {"sport": "NFL", "name": "TUDDY TD",            "version": "nfl_td_v5",     "status": "live",    "where": "bots/nfl/nfl_scoring.py MODELS['TD']",                    "out": "nfl_bot.py output"},
     {"sport": "NFL", "name": "TUDDY TD shadow",     "version": "nfl_td_v3",     "status": "shadow",  "where": "bots/nfl/nfl_scoring.py SHADOW_MODELS['TD']",             "out": "nfl_bot.py output"},
     {"sport": "NFL", "name": "TUDDY usage x lane",  "version": "nfl_td_v4",     "status": "shadow",    "where": "bots/tuddy_v2_scorer.py",                                  "out": "public/data/current/tuddy_v2_latest.json"},
     {"sport": "ALL", "name": "Availability (p_play)", "version": "-",             "status": "live",    "where": "bots/injury_status.py (ESPN injury feeds)",                "out": "p_play / expected_score on rows"},
