@@ -220,6 +220,66 @@
    "value": "Logan Thompson",
    "first_seen_utc": "2026-12-15T10:05:48Z",
    "mins_before_start": 984
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892936",
+   "start_utc": "2026-12-16T00:00Z",
+   "team": "CBJ",
+   "what": "goalie",
+   "value": "Jet Greaves",
+   "first_seen_utc": "2026-12-15T19:38:03Z",
+   "mins_before_start": 262
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892933",
+   "start_utc": "2026-12-16T00:30Z",
+   "team": "DET",
+   "what": "goalie",
+   "value": "Michal Postava",
+   "first_seen_utc": "2026-12-15T19:38:03Z",
+   "mins_before_start": 292
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910115",
+   "start_utc": "2026-12-16T01:00Z",
+   "team": "CLE",
+   "what": "starters",
+   "value": "Expected:Donovan Mitchell|Meleek Thomas|James Harden|Evan Mobley|Jarrett Allen",
+   "first_seen_utc": "2026-12-15T19:38:03Z",
+   "mins_before_start": 322
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910115",
+   "start_utc": "2026-12-16T01:00Z",
+   "team": "SA",
+   "what": "starters",
+   "value": "Expected:Stephon Castle|Julian Champagnie|Dylan Harper|Devin Vassell|Victor Wembanyama",
+   "first_seen_utc": "2026-12-15T19:38:03Z",
+   "mins_before_start": 322
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910116",
+   "start_utc": "2026-12-16T04:00Z",
+   "team": "POR",
+   "what": "starters",
+   "value": "Expected:Sidy Cissoko|Toumani Camara|Ja Morant|Deni Avdija|Donovan Clingan",
+   "first_seen_utc": "2026-12-15T19:38:03Z",
+   "mins_before_start": 502
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910116",
+   "start_utc": "2026-12-16T04:00Z",
+   "team": "DEN",
+   "what": "starters",
+   "value": "Expected:Christian Braun|Cameron Johnson|Jamal Murray|Aaron Gordon|Nikola Joki\u0107",
+   "first_seen_utc": "2026-12-15T19:38:03Z",
+   "mins_before_start": 502
   }
  ]
 }
