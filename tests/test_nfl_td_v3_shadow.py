@@ -58,7 +58,7 @@ def test_v3_keeps_every_other_v2_ratio():
 
 def test_v3_is_not_the_version_of_record():
     assert SHADOW_MODELS["TD"]["model_version"] == "nfl_td_v3"
-    assert nfl_registry.MODEL_VERSIONS["TD"] == "nfl_td_v2"
+    assert nfl_registry.MODEL_VERSIONS["TD"] == "nfl_td_v5"   # 2026-12-15: v3 / v4 are shadow strings, never reused
     assert "nfl_td_v3" not in nfl_registry.MODEL_VERSIONS.values()
     assert nfl_registry._VERSION_PATTERN.match("nfl_td_v3")
 
