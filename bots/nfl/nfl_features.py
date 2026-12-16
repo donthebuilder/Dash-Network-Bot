@@ -220,7 +220,7 @@ def injuries(season: int) -> pl.DataFrame:
 
 def _roll(df: pl.DataFrame, cols: list[str], by: str = "player_id",
           prefix: str = "f_", gp: str = "f_gp",
-          weeks: list[int] | None = None, games: bool = False,
+          weeks: list[int] | None = None, games: bool | dict = False,
           drop: dict | None = None) -> pl.DataFrame:
     """Trailing mean over the previous FORM_W weeks. Never includes week w.
 
@@ -237,14 +237,21 @@ def _roll(df: pl.DataFrame, cols: list[str], by: str = "player_id",
     9 and 13 (four games of his own), not weeks 10-13 (one game, under MIN_GP,
     which sent him to last season's carryover).
 
+    `games={w: ids}` (the live rule, RETURN CASES ONLY): the games window for
+    those ids in week w, the calendar window for everyone else.
+
     `drop` = {w: {id: weeks}}: rows of `id` in those weeks never enter his window
     FOR week w (fill_in_drops: a fill-in's starts while the regular sat, once
-    the regular is back). Only read when games=True.
+    the regular is back). Only read inside the games window.
     """
     out = []
     for w in (weeks if weeks is not None else sorted(df["week"].unique().to_list())):
-        if games:
+        cal = df.filter(pl.col("week").is_between(w - FORM_W, w - 1))
+        ids = None if games is True else (games or {}).get(w) if isinstance(games, dict) else set()
+        if games is True or ids:
             hist = df.filter(pl.col("week") < w)
+            if ids is not None:
+                hist = hist.filter(pl.col(by).is_in(list(ids)))
             gone = (drop or {}).get(w)
             if gone and hist.height:
                 ex = pl.DataFrame([(k, int(x)) for k, ws in gone.items() for x in ws],
@@ -252,8 +259,10 @@ def _roll(df: pl.DataFrame, cols: list[str], by: str = "player_id",
                                   orient="row")
                 hist = hist.join(ex, on=[by, "week"], how="anti")
             hist = hist.sort([by, "week"]).group_by(by, maintain_order=True).tail(FORM_W)
+            if ids is not None:
+                hist = pl.concat([cal.filter(~pl.col(by).is_in(list(ids))), hist.select(cal.columns)])
         else:
-            hist = df.filter(pl.col("week").is_between(w - FORM_W, w - 1))
+            hist = cal
         if hist.height == 0:
             continue
         out.append(hist.group_by(by).agg(
@@ -267,11 +276,15 @@ def _roll(df: pl.DataFrame, cols: list[str], by: str = "player_id",
 # is a starter") ──────────────────────────────────────────────────────────────
 # Two fixes to the trailing form, both switches so either can be undone alone:
 #
-#   GAMES_WINDOW   a man's form is his last FORM_W GAMES PLAYED this season, not
-#                  the last FORM_W calendar weeks (see _roll). A starter back
-#                  from three missed weeks keeps his own numbers instead of
-#                  falling to last season's carryover; a bye inside the window
-#                  no longer leaves him three games.
+#   GAMES_WINDOW   ONLY IN A RETURN CASE (the regular who is back, and his
+#                  teammates at that position): their form is the last FORM_W
+#                  GAMES PLAYED this season, not the last FORM_W calendar weeks
+#                  (see _roll). A starter back from three missed weeks keeps his
+#                  own numbers instead of falling to last season's carryover.
+#                  Everyone else keeps the calendar window exactly as before:
+#                  the replay of the games window for EVERYONE (byes, every
+#                  missed game) moved 35 team calls with no gain (old men 11 of
+#                  35 scored, new 10 of 34), so it is GAMES_WINDOW_ALL, off.
 #   FILL_IN_DROP   when a club's regular at a position sat out and PLAYS week w,
 #                  his teammates at that position lose the weeks he was absent
 #                  from their window (fill_in_drops). Emmett Johnson's three
@@ -285,15 +298,24 @@ def _roll(df: pl.DataFrame, cols: list[str], by: str = "player_id",
 # the role defence keep their calendar windows.
 GAMES_WINDOW = True
 FILL_IN_DROP = True
+GAMES_WINDOW_ALL = False
 FILL_POS = ("QB", "RB", "WR", "TE")
 # A regular: the top man at his club's position by usage a game over his games
 # before he first sat, with at least MIN_GP of them and one of these a game
 # (td_one.REG_TGT / REG_CAR for the skill spots; a QB by his attempts).
 REG_TGT, REG_CAR, REG_ATT = 4.0, 8.0, 15.0
+# A fill-in's usage (targets + carries + attempts) a game while the regular sat,
+# against his own with the regular playing: at least this many times, and this many more.
+FILL_RATIO, FILL_JUMP = 1.5, 5.0
 
 
 def fill_in_drops(wk: pl.DataFrame, playing: dict) -> dict:
-    """{w: {player_id: frozenset(weeks)}} -- the weeks to drop from a teammate's
+    """The drops half of return_cases."""
+    return return_cases(wk, playing)[0]
+
+
+def return_cases(wk: pl.DataFrame, playing: dict) -> tuple[dict, dict]:
+    """(drops, ids). drops = {w: {player_id: frozenset(weeks)}} -- the weeks to drop from a teammate's
     window for week w because his club's regular at that position sat them out
     and plays week w.
 
@@ -307,10 +329,18 @@ def fill_in_drops(wk: pl.DataFrame, playing: dict) -> dict:
     with MIN_GP or more games in his pre-absence weeks, the highest usage a game
     (targets + carries + attempts), and over REG_TGT targets, REG_CAR carries or
     REG_ATT attempts a game. A WR2 coming back is not the regular; nothing moves.
+
+    A case is RECENT (a missed week inside week w's calendar window), and a
+    fill-in is a teammate whose usage jumped while he sat (FILL_RATIO /
+    FILL_JUMP); a teammate who plays every week anyway keeps his weeks.
+
+    ids = {w: set(player_id)}: the men of a return case in week w -- the regular
+    who is back and his fill-ins.
+    They take the games window (see _roll); nobody else does.
     """
     need = {"player_id", "team", "position", "week"}
     if wk.is_empty() or not need <= set(wk.columns):
-        return {}
+        return {}, {}
     num = [c for c in ("targets", "carries", "attempts") if c in wk.columns]
     base = (wk.filter(pl.col("position").is_in(list(FILL_POS)), pl.col("team").is_not_null())
               .select(["player_id", "team", "position", "week", *num])
@@ -321,6 +351,7 @@ def fill_in_drops(wk: pl.DataFrame, playing: dict) -> dict:
     base = base.with_columns((pl.col("targets") + pl.col("carries") + pl.col("attempts")).alias("_use"))
     team_weeks_all = wk.filter(pl.col("team").is_not_null()).select("team", "week").unique()
     out: dict = {}
+    who: dict = {}
     for w, here in playing.items():
         h = base.filter(pl.col("week") < w)
         if h.is_empty() or not here:
@@ -338,7 +369,9 @@ def fill_in_drops(wk: pl.DataFrame, playing: dict) -> dict:
             if not played:
                 continue
             absent = sorted(x for x in tw.get(team, ()) if x > min(played) and x not in played)
-            if not absent:
+            # only a RECENT absence is a case: once his missed weeks have left the
+            # calendar window, everyone's window is his own games again
+            if not absent or not any(w - FORM_W <= x <= w - 1 for x in absent):
                 continue
             pre = [x for x in played if x < absent[0]]
             if len(pre) < MIN_GP:
@@ -357,13 +390,36 @@ def fill_in_drops(wk: pl.DataFrame, playing: dict) -> dict:
             if per.filter(pl.col("player_id") != pid, pl.col("u") > u).height:
                 continue
             gone = set(absent)
-            for fid in (h.filter(pl.col("team") == team, pl.col("position") == pos,
-                                 pl.col("player_id") != pid, pl.col("week").is_in(absent))
-                          ["player_id"].unique().to_list()):
+            # A FILL-IN is a teammate whose work JUMPED while the regular sat (his
+            # usage a game in the absent weeks >= FILL_RATIO x and FILL_JUMP more
+            # than in the weeks they both played): Emmett Johnson 4 carries -> 20.
+            # A WR2 who plays every week anyway is not one; his weeks stand.
+            mate = h.filter(pl.col("team") == team, pl.col("position") == pos, pl.col("player_id") != pid)
+            ua = mate.filter(pl.col("week").is_in(absent)).group_by("player_id").agg(pl.col("_use").mean().alias("ua"))
+            up = mate.filter(pl.col("week").is_in(sorted(played))).group_by("player_id").agg(pl.col("_use").mean().alias("up"))
+            fills = [f for f, a, b in ua.join(up, on="player_id", how="left").fill_null(0.0).iter_rows()
+                     if a >= b * FILL_RATIO and a >= b + FILL_JUMP]
+            for fid in fills:
                 dw[fid] = frozenset(dw.get(fid, frozenset()) | gone)
+            if fills:
+                who.setdefault(w, set()).update([pid, *fills])
         if dw:
             out[w] = dw
-    return out
+    return out, who
+
+
+def _return_window(wk: pl.DataFrame, playing: dict) -> tuple[dict | None, bool | dict]:
+    """(drops, games) for _roll under the switches. Off: (None, False), the old
+    calendar window for everyone. Live: the games window for the return cases
+    only. GAMES_WINDOW_ALL: the games window for everyone (replayed, no gain)."""
+    if not GAMES_WINDOW:
+        return None, False
+    if GAMES_WINDOW_ALL:
+        return (fill_in_drops(wk, playing) if FILL_IN_DROP else None), True
+    if not FILL_IN_DROP:
+        return None, False
+    drops, who = return_cases(wk, playing)
+    return (drops or None), who
 
 
 PLAYER_FORM = ["target_share", "air_yards_share", "wopr", "receptions", "targets",
@@ -429,15 +485,14 @@ def build(season: int, carryover: bool = True) -> pl.DataFrame:
 
     form_cols = [c for c in PLAYER_FORM + USAGE_FORM if c in wk.columns] + ngs_cols
     # A played week's "plays week w" is "has a row in week w" (see fill_in_drops).
-    drops = (fill_in_drops(wk, {int(x): set(g["player_id"].to_list())
-                                for (x,), g in wk.group_by(["week"])})
-             if GAMES_WINDOW and FILL_IN_DROP else None)
+    drops, gwin = _return_window(wk, {int(x): set(g["player_id"].to_list())
+                                      for (x,), g in wk.group_by(["week"])})
     form = _roll(wk.select(["player_id", "week", *form_cols]), form_cols,
-                 games=GAMES_WINDOW, drop=drops)
+                 games=gwin, drop=drops)
 
     sn = _try(lambda: snap_share(season), f"{season} snaps")
     snform = (_roll(sn.select(["player_id", "week", "snap_pct"]), ["snap_pct"],
-                    prefix="f_", gp="f_snap_gp", games=GAMES_WINDOW, drop=drops)
+                    prefix="f_", gp="f_snap_gp", games=gwin, drop=drops)
               if not sn.is_empty() else sn)
 
     stall = team_stall(season)
@@ -949,18 +1004,18 @@ def upcoming_rows(season: int, week: int) -> tuple[pl.DataFrame, pl.DataFrame]:
         if ngs_cols:
             wk = wk.join(ng, on=["player_id", "week"], how="left")
         form_cols = [c for c in PLAYER_FORM + USAGE_FORM if c in wk.columns] + ngs_cols
-        drops = None
-        if GAMES_WINDOW and FILL_IN_DROP:
-            here = _playing_week(season, week, roster, avail)
-            drops = fill_in_drops(wk, {week: here}) if here else None
+        # who plays this week decides the return cases (no report read = nobody is back)
+        here = _playing_week(season, week, roster, avail) if GAMES_WINDOW and FILL_IN_DROP else set()
+        drops, gwin = (_return_window(wk, {week: here}) if here
+                       else (None, bool(GAMES_WINDOW and GAMES_WINDOW_ALL)))
         form = _roll(wk.select(["player_id", "week", *form_cols]), form_cols, weeks=[week],
-                     games=GAMES_WINDOW, drop=drops)
+                     games=gwin, drop=drops)
 
         sn = _try(lambda: snap_share(season), f"{season} snaps")
         if not sn.is_empty():
             snform = _roll(sn.select(["player_id", "week", "snap_pct"]), ["snap_pct"],
                            prefix="f_", gp="f_snap_gp", weeks=[week],
-                           games=GAMES_WINDOW, drop=drops)
+                           games=gwin, drop=drops)
 
         stall = _try(lambda: team_stall(season), f"{season} drives")
         if not stall.is_empty():

@@ -119,3 +119,56 @@ def test_switches_off_is_the_old_calendar_roll():
     a = nf._roll(df.select(["player_id", "week", "stat"]), ["stat"], weeks=[14], games=False)
     b = nf._roll(df.select(["player_id", "week", "stat"]), ["stat"], weeks=[14])
     assert a.sort("player_id").equals(b.sort("player_id"))
+
+
+# ── THE LIVE RULE IS RETURN CASES ONLY (Donovan, 2026-12-15: "once he comes back,
+# there's no reason for Emmett Johnson to be ... the called pick over Kenneth
+# Walker ... fix whatever makes it like that"). The games window for everyone
+# moved 35 team calls with no gain, so only the regular who is back and his
+# fill-ins take it; a bye or a bench man's missed game reads as before.
+
+def test_return_cases_name_the_regular_and_his_fillins_only():
+    df = _kc(starter_weeks=[*range(1, 10), 13, 14])
+    drops, who = nf.return_cases(df, {14: {"STARTER", "FILLIN", "OTHER"}})
+    assert drops[14]["FILLIN"] == frozenset({10, 11, 12})
+    assert who[14] == {"STARTER", "FILLIN"}          # OTHER (a WR) is not in the case
+
+
+def test_live_window_games_for_the_case_calendar_for_everyone_else():
+    # KC: STARTER back in 13, FILLIN started 10-12. P1 (another club) had a bye in week 11.
+    df = pl.concat([_kc(starter_weeks=[*range(1, 10), 13]),
+                    _rows([("P1", "BUF", "WR", w, 0, 8, float(w)) for w in (*range(1, 11), 12, 13)])])
+    drops, who = nf.return_cases(df, {14: {"STARTER", "FILLIN", "OTHER", "P1"}})
+    r = nf._roll(df.select(["player_id", "week", "stat"]), ["stat"], weeks=[14], games=who, drop=drops)
+    f = {p: (s, g) for p, s, g in r.select("player_id", "f_stat", "f_gp").iter_rows()}
+    assert f["STARTER"] == ((7 + 8 + 9 + 13) / 4, 4)            # his own last four games
+    assert f["FILLIN"] == (1.0, 4)                              # his backup games, starts dropped
+    assert f["P1"] == ((10 + 12 + 13) / 3, 3)                   # calendar window, bye and all, as before
+    assert f["OTHER"] == (5.0, 4)
+
+
+def test_switch_all_off_means_no_case_no_change():
+    # nobody back this week: every man's window is exactly the old calendar roll
+    df = _kc(starter_weeks=range(1, 10))
+    drops, who = nf.return_cases(df, {13: {"FILLIN", "OTHER"}})
+    a = nf._roll(df.select(["player_id", "week", "stat"]), ["stat"], weeks=[13], games=who, drop=drops or None)
+    b = nf._roll(df.select(["player_id", "week", "stat"]), ["stat"], weeks=[13])
+    assert a.sort("player_id").equals(b.sort("player_id"))
+    assert nf.GAMES_WINDOW and nf.FILL_IN_DROP and not nf.GAMES_WINDOW_ALL
+
+
+def test_a_wr2_who_plays_every_week_is_not_a_fillin():
+    # WR1 misses 5-6; WR2 goes 6 targets -> 7: not a jump, so his weeks stand and he is not in the case.
+    rows = [("WR1", "KC", "WR", w, 0, 10, 9.0) for w in (1, 2, 3, 4, 7)]
+    rows += [("WR2", "KC", "WR", w, 0, 7 if w in (5, 6) else 6, 6.0) for w in range(1, 8)]
+    rows += [("WR3", "KC", "WR", w, 0, 9 if w in (5, 6) else 1, 3.0) for w in range(1, 8)]
+    drops, who = nf.return_cases(_rows(rows), {8: {"WR1", "WR2", "WR3"}})
+    assert set(drops[8]) == {"WR3"}                  # 1 target -> 9 is the fill-in
+    assert who[8] == {"WR1", "WR3"}
+
+
+def test_a_case_ends_once_the_missed_weeks_leave_the_window():
+    df = _kc(starter_weeks=[*range(1, 10), *range(13, 20)], fillin_weeks=range(1, 20), team_weeks=range(1, 20))
+    drops, who = nf.return_cases(df, {w: {"STARTER", "FILLIN", "OTHER"} for w in (16, 17)})
+    assert 16 in who                                 # window 12-15 still holds week 12
+    assert 17 not in who and 17 not in drops         # window 13-16: all his own games, nothing to fix
