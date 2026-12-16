@@ -30,21 +30,25 @@ m._HR_LABEL_SHADOW_PENDING.clear()
 # (b) full scoring of a fixed synthetic slate: every live field matches the pre-change run.
 rows = S.a_slate(120)
 for r in rows: m.apply_model_v2_layers(r)
-# fingerprint of the whole scored slate (all fields except the new one), captured on f5009a5c
+# fingerprint of the whole scored slate (all fields except the new one), captured on f5009a5c;
+# re-captured 2026-12-15 for mlb_hr_v6 (the prior-season / innings shrink and its new row fields
+# move the live numbers on purpose -- tests/test_mlb_prior_shrink.py holds what moved and why)
 import hashlib, json
 dump = []
 for r in rows:
     d = dataclasses.asdict(r); d.pop("hr_label_shadow", None); dump.append(d)
 digest = hashlib.sha256(json.dumps(dump, sort_keys=True, default=str).encode()).hexdigest()
 check("120-row scored slate is byte-identical to the base commit", digest,
-      "58060d5151c56b55cdc68b082854da1020e8a3cd8f3a91c3b33c2958f9b49fd7")
+      "8688fdae873b3ae2561b66739831191f4335ce36869905e1eba18cb0fd7c090a")
 check("an unstamped row carries no shadow", rows[0].hr_label_shadow, {})
 # The live model's published hash (Actions, Python 3.11; on the data branch in
 # eval_report.json / graded_results_*). The c795e06c... this file used to expect
 # was the same code hashed by Python 3.13's ast.dump, which prints differently;
 # config_fingerprint now prints 3.11's form on every version.
+# 2026-12-15: moved on purpose for mlb_hr_v6 (four new hashed policy functions, the
+# shrunk inputs in apply_model_v2_layers); was sha256:b0639430...4a7d0 for mlb_hr_v4.
 check("config_hash is unmoved", m.hr_config_hash(),
-      "sha256:b0639430bd37655d6e383e6f896d84e9f13bfa1324c6543478a8ff5344b4a7d0")
+      "sha256:475c4d0bf15b55fc7323d0ed7573496cb6b66556ca1490eea6875aed3e58a3f9")
 if sys.version_info < (3, 12):
     import ast, inspect, textwrap
     for fn in m._HR_CONFIG_FORMULA_FUNCS:

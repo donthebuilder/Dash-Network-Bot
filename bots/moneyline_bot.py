@@ -161,6 +161,46 @@ STARTER_WEIGHT = 0.75
 # Used only when a slate is too thin to compute its own baseline.
 FALLBACK_LEAGUE_FIP = 4.20
 
+# THE STARTER'S FIP IS SHRUNK BY INNINGS (2026-12-15, the MLB model audit).
+# The slate's pitcher_fip is his raw season number, so a first start back
+# with 4 innings and a 9.00 FIP moved the price as if that were who he is.
+# The slate now carries pitcher_fip_shrunk -- the scoring bot's own
+# (mlb_dashboard.pitcher_rates_shrunk): shrunk by IP/(IP+60) toward HIS prior
+# season, else the league -- and this reads it first, so the HR model and the
+# moneyline see one number. A slate from before that field falls back to the
+# same innings shrink toward the league here (no prior on the row), and a row
+# with no innings either is read raw, as before. A new starter input is a new
+# model, so the payload names it.
+MODEL_VERSION = "mlb_moneyline_v2"
+SHRINK_K_IP = 60.0          # = mlb_dashboard.SHRINK_K_IP
+LEAGUE_FIP_SHRINK = 4.10    # = mlb_dashboard.LEAGUE_FIP
+
+
+def starter_fip(row: dict):
+    """The starter number one slate row carries, and what it was. Pure.
+
+    Order: the scoring bot's innings-shrunk FIP; else the raw FIP shrunk here
+    by innings toward the league when his innings are on the row; else the
+    raw FIP; else ERA (worse -- it carries the defence -- but better than no
+    starter). Returns (value or None, source word)."""
+    sh = row.get("pitcher_fip_shrunk")
+    if sh is not None:
+        try:
+            return float(sh), "fip_shrunk"
+        except (TypeError, ValueError):
+            pass
+    fip, ip = row.get("pitcher_fip"), row.get("pitcher_ip")
+    if fip is not None and ip is not None:
+        try:
+            f, n = float(fip), max(0.0, float(ip))
+            return (n * f + SHRINK_K_IP * LEAGUE_FIP_SHRINK) / (n + SHRINK_K_IP), "fip_ip_shrunk"
+        except (TypeError, ValueError):
+            pass
+    if fip is not None:
+        return fip, "fip"
+    era = row.get("pitcher_era")
+    return (era, "era") if era is not None else (None, "")
+
 
 def league_baseline(fips) -> float:
     """The average starter on tonight's slate, computed from tonight's slate.
@@ -460,6 +500,7 @@ def payload(today: list[Pick], history: list[Pick],
     }
     return {
         "built_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "model_version": MODEL_VERSION,
         "edge_floor": EDGE_FLOOR,
         "worst_price": WORST_PRICE,
         "method": (
@@ -596,16 +637,12 @@ def fetch_starters(slate_url: str = "") -> dict:
         pk, team, opp = r.get("game_pk"), r.get("team"), r.get("opponent")
         if not pk or not team or not opp:
             continue
-        fip = r.get("pitcher_fip")
-        if fip is None:
-            # ERA is worse (it carries the defence behind him) but a starter
-            # with an ERA and no FIP is better than no starter at all, and the
-            # payload records which was used.
-            fip = r.get("pitcher_era")
+        # mlb_moneyline_v2: the innings-shrunk FIP first (starter_fip).
+        fip, src = starter_fip(r)
         # The pitcher on a hitter's row throws for the OPPONENT.
         key = (pk, opp)
         if key not in out and fip is not None:
-            out[key] = {"fip": fip, "name": r.get("pitcher_name") or "",
+            out[key] = {"fip": fip, "fip_source": src, "name": r.get("pitcher_name") or "",
                         "time": str(r.get("game_time") or "")}
     return out
 
