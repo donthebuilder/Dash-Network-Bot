@@ -92,7 +92,13 @@ MODEL_VERSIONS: Dict[str, str] = {
     # if the change could alter the numeric output for at least one historical
     # input"), and this changes numbers. A rule that only fires on weight edits
     # would have let this exact change through unlabeled.
-    "hr":        "mlb_hr_v4",
+    # v4 -> v6 (2026-12-15, the MLB model audit; v5 is taken by "hr_matchup",
+    # so the next free number). season_power's ISO / HR-per-PA / SLG shrink
+    # toward HIS OWN prior season when he has 200+ PA in it (else league, as
+    # before); pitcher_damage reads HR/9, FIP and wOBA against shrunk by
+    # INNINGS toward his prior season (else league); the BvP window is the
+    # 730 days it always said instead of this season only. See docs/MODELS.md.
+    "hr":        "mlb_hr_v6",
     # Batter score x matchup multiplier (bots/moonshot_v4_scorer.py). A second,
     # separate model beside "hr" -- it takes the next free number, not "hr"'s.
     "hr_matchup": "mlb_hr_v5",
@@ -104,7 +110,11 @@ MODEL_VERSIONS: Dict[str, str] = {
     "top_board": "mlb_top_v2",
     "hrw":       "mlb_hrw_v1",
     "multi_hit": "mlb_multihit_v1",
-    "picks":     "mlb_pickmap_v3",
+    # v3 -> v4 (2026-12-15): the board's HR leg is his HR per PA shrunk toward
+    # his own prior season (was the raw season HR count), TOP/HR's tier-1 pool
+    # admits a man with a real prior season under 15 PA, and the legacy TOP
+    # ISO floor shrinks toward his prior.
+    "picks":     "mlb_pickmap_v4",
 }
 
 # The shape of a published/archived record. Bump only when the record

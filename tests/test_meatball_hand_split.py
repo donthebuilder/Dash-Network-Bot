@@ -163,7 +163,11 @@ def test_the_model_version_was_bumped():
     could alter the numeric output for any historical input. Feeding a
     different rate into an unchanged weight does exactly that."""
     from bots.model_registry import MODEL_VERSIONS  # noqa: PLC0415
-    assert MODEL_VERSIONS["hr"] == "mlb_hr_v4", MODEL_VERSIONS["hr"]
+    # v4 was this change's bump; a later model (mlb_hr_v6, 2026-12-15, the
+    # prior-season / innings shrink) supersedes it. Never back below v4.
+    import re  # noqa: PLC0415
+    m = re.search(r"^mlb_hr_v(\d+)$", MODEL_VERSIONS["hr"])
+    assert m and int(m.group(1)) >= 4, MODEL_VERSIONS["hr"]
 
 
 if __name__ == "__main__":

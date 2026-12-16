@@ -16,11 +16,11 @@ The registry module is the thing the bot actually imports.
 
 ---
 
-## Current model versions (as of 2026-08-23)
+## Current model versions (as of 2026-12-15)
 
 | Market | Version | What it represents |
 |---|---|---|
-| `hr` | `mlb_hr_v4` | The home-run score (`hr_score`) — the blend in `MODEL_WEIGHTS["hr_blend"]` plus the HR gate, caps, and recency multiplier. The flagship score; every other market's version below is versioned independently of it. |
+| `hr` | `mlb_hr_v6` | The home-run score (`hr_score`) — the blend in `MODEL_WEIGHTS["hr_blend"]` plus the HR gate, caps, and recency multiplier. The flagship score; every other market's version below is versioned independently of it. |
 | `hr_shadow` | `mlb_hr_v1_recency` | The recency-first HR variant kept alongside the production HR score for comparison (`hr_score_shadow`) — an older blend, not a candidate replacement. |
 | `hit` | `mlb_hit_v2` | The 1+ hit score (`hit_score`). |
 | `hrr` | `mlb_hrr_v2` | The hits+runs+RBI production score (`hrr_score`). |
@@ -29,7 +29,7 @@ The registry module is the thing the bot actually imports.
 | `top_board` | `mlb_top_v2` | The Top Board ranking score (`top_board_score_v2`). |
 | `hrw` | `mlb_hrw_v1` | Home Run Window — today's HR-timing score (`hrw_score`). |
 | `multi_hit` | `mlb_multihit_v1` | The multi-hit score (`multi_hit_score`). |
-| `picks` | `mlb_pickmap_v3` | The designation/selection logic (`build_game_pick_role_map()`) that decides who gets called TOP / HR / HIT / HRR / CONTACT on a given slate. This is versioned too, separately from any score, because it is itself a model: it determines who gets evaluated as "the pick," and changing the selection logic (e.g. the 2026-08 double-up redesign) can move results without any score formula changing at all. |
+| `picks` | `mlb_pickmap_v4` | The designation/selection logic (`build_game_pick_role_map()`) that decides who gets called TOP / HR / HIT / HRR / CONTACT on a given slate. This is versioned too, separately from any score, because it is itself a model: it determines who gets evaluated as "the pick," and changing the selection logic (e.g. the 2026-08 double-up redesign) can move results without any score formula changing at all. |
 
 `SCHEMA_VERSION = 2` — the *shape* of a published/archived prediction
 record (field names and types). See "Model version vs schema version"
@@ -313,6 +313,37 @@ archived column so that in a few weeks the question "holding `hr_score` fixed,
 do high-fit bats homer more often?" can be answered off real graded nights. If
 the answer is no it gets deleted. Same path `personal_shape_match` took, same
 reason. `config_hash` is unchanged by it; it is not a scoring input.
+
+## mlb_hr_v6 + mlb_pickmap_v4 — 2026-12-15
+supersedes: mlb_hr_v4 (v5 is `hr_matchup`'s, so the next free number), mlb_pickmap_v3
+commit: (this commit)
+what changed (the MLB model audit; no `hr_blend` weight moved):
+- **His own last season is the shrink target.** `season_power`'s ISO, HR/PA and
+  SLG were shrunk toward LEAGUE by this season's PA, so a star back from a
+  month on the IL read as a league-average bat. `shrink_to_prior` /
+  `hitter_power_shrunk` shrink toward his prior season (itself shrunk toward
+  league by its own sample) when he had 200+ PA in it; a man with no real prior
+  gets exactly the old league shrink. One statsapi read a hitter a season
+  (`get_prior_season_hitting`, cached).
+- **The starter's HR/9, FIP and wOBA against are shrunk by innings**
+  (`pitcher_rates_shrunk`, K = 60 IP) toward his prior season (40+ IP) else
+  league. A 4-IP first start with 2 HR no longer maxes the HR/9 term; a 0-IP
+  arm reads his record, not the 1.10 default (nor the 0.000 wOBA an empty line
+  computed). Unknown innings (a failed read) = the raw rates, as before.
+  Published per row as `pitcher_*_shrunk`; the moneyline bot reads
+  `pitcher_fip_shrunk` (its own `mlb_moneyline_v2`).
+- **The BvP window is the 730 days it said** (it was clamped to this season).
+  The part before this season is pulled once a season per batter
+  (`bvp_prior_rows`) and joined to the daily season pull.
+- **pickmap v4:** the board's HR leg is `hr_rate_shrunk` (HR/PA shrunk toward
+  his prior) instead of the raw season HR count; TOP/HR's tier-1 pool admits a
+  man with a real prior season under 15 PA; the legacy TOP ISO floor reads the
+  same shrunk ISO. The HR overlay's power tier (`hr_tiers.py`, `hr_overlay_v3`)
+  reads `season_iso_shrunk`.
+Replay (board leg only; the hr_score changes need the full pipeline): the 26
+pregame logs on the data branch (09-27 to 10-28, 55 graded games, 2025 priors
+batch-read): TOP 12 -> 12 homers, HR slot 5 -> 9, 22 of 110 picks changed.
+Thin; judge on 2027 nights.
 
 ---
 

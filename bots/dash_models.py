@@ -39,11 +39,11 @@ log = logging.getLogger("dash_models")
 # REGISTRY -- every model, one row each. status: live | shadow | planned
 # ---------------------------------------------------------------------------
 REGISTRY: List[Dict[str, str]] = [
-    {"sport": "MLB", "name": "MOONSHOT hr_score",   "version": "mlb_hr_v4",     "status": "live",    "where": "bots/mlb_dashboard.py (MODEL_WEIGHTS hr_blend)",           "out": "today.json rows"},
+    {"sport": "MLB", "name": "MOONSHOT hr_score",   "version": "mlb_hr_v6",     "status": "live",    "where": "bots/mlb_dashboard.py (MODEL_WEIGHTS hr_blend)",           "out": "today.json rows"},
     # 2026-11-05 (LEFTOVERS B16): the four "built, published, read by nothing on the site" boards are SHADOW, not live
     # (grep of the site for moonshot_v4_latest / tuddy_v2_latest / nhl_board_latest / nba_board_latest: no reader)
     {"sport": "MLB", "name": "MOONSHOT batter x matchup", "version": "mlb_hr_v5", "status": "shadow",    "where": "bots/moonshot_v4_scorer.py via dash_models.run_moonshot", "out": "public/data/current/moonshot_v4_latest.json"},
-    {"sport": "MLB", "name": "Moneyline",           "version": "(unversioned)", "status": "live",    "where": "bots/moneyline_bot.py (playoff_odds.win_probability vs market)", "out": "moneyline bot output"},
+    {"sport": "MLB", "name": "Moneyline",           "version": "mlb_moneyline_v2", "status": "live",    "where": "bots/moneyline_bot.py (team base + innings-shrunk starter FIP vs market)", "out": "moneyline bot output"},
     {"sport": "MLB", "name": "Spread / run line",   "version": "-",             "status": "planned", "where": "no model exists; odds_fetch.py only carries the lines",  "out": "-"},
     {"sport": "NFL", "name": "TUDDY TD",            "version": "nfl_td_v5",     "status": "live",    "where": "bots/nfl/nfl_scoring.py MODELS['TD']",                    "out": "nfl_bot.py output"},
     {"sport": "NFL", "name": "TUDDY TD shadow",     "version": "nfl_td_v3",     "status": "shadow",  "where": "bots/nfl/nfl_scoring.py SHADOW_MODELS['TD']",             "out": "nfl_bot.py output"},

@@ -9,7 +9,15 @@ from __future__ import annotations
 from typing import Any, Mapping
 
 
-VERSION = "hr_overlay_v2"
+# v3 (2026-12-15, the MLB model audit): the power tier reads the season ISO
+# SHRUNK by plate appearances (toward his own prior season when he has one),
+# not the raw ISO -- a 15-PA fluke at ISO .500 passed ".230" under v2.
+VERSION = "hr_overlay_v3"
+
+# Same constants as bots/mlb_dashboard.py (LEAGUE_ISO, SHRINK_K_PA). Used only
+# for a row that predates the published season_iso_shrunk.
+LEAGUE_ISO = 0.160
+SHRINK_K_PA = 150.0
 
 
 def _number(value: Any) -> float | None:
@@ -27,6 +35,22 @@ def _rate(value: Any) -> float | None:
     return number / 100.0 if number > 1 else number
 
 
+def power_iso_of(row: Mapping[str, Any]) -> float | None:
+    """The ISO the power tier judges. The scoring bot's season_iso_shrunk
+    (mlb_dashboard.hitter_power_shrunk: shrunk by PA toward his own prior
+    season, else league) when the row has it; else the raw season ISO shrunk
+    by season_pa toward league here; else (no PA on the row) the raw ISO."""
+    shrunk = _number(row.get("season_iso_shrunk"))
+    if shrunk is not None and shrunk > 0:
+        return shrunk
+    iso = _number(row.get("season_iso"))
+    pa = _number(row.get("season_pa"))
+    if iso is None or pa is None:
+        return iso
+    pa = max(0.0, pa)
+    return (pa * iso + SHRINK_K_PA * LEAGUE_ISO) / (pa + SHRINK_K_PA)
+
+
 def build_hr_overlay(row: Mapping[str, Any]) -> dict[str, Any]:
     air = _rate(row.get("l25pa_air_rate"))
     if air is None:
@@ -34,6 +58,7 @@ def build_hr_overlay(row: Mapping[str, Any]) -> dict[str, Any]:
         air = sum(value for value in pieces if value is not None) if any(value is not None for value in pieces) else None
     exit_velocity = _number(row.get("recent_ev"))
     season_iso = _number(row.get("season_iso"))
+    power_iso = power_iso_of(row)
     hrw = _number(row.get("hrw_score"))
 
     checks = {
@@ -42,7 +67,7 @@ def build_hr_overlay(row: Mapping[str, Any]) -> dict[str, Any]:
     }
     fit_passed = sum(checks.values())
     core = fit_passed == len(checks)
-    power = core and season_iso is not None and season_iso >= 0.230
+    power = core and power_iso is not None and power_iso >= 0.230
     premium = power and hrw is not None and hrw >= 60
 
     qualified = []
@@ -93,6 +118,7 @@ def build_hr_overlay(row: Mapping[str, Any]) -> dict[str, Any]:
             "recent_blast_rate": _rate(row.get("recent_blast_rate")),
             "recent_sweet_spot_rate": _rate(row.get("recent_sweet_spot_rate")),
             "season_iso": season_iso,
+            "power_iso": power_iso,
             "hrw_score": hrw,
             "pitcher_hr9": pitcher_hr9,
             "season_hr_game_probability": _number(row.get("season_hr_game_probability")),

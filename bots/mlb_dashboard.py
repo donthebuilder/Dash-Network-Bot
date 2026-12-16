@@ -959,6 +959,14 @@ class PitcherSummary:
     # sibling status field on this class.
     season_stats_status: str = "missing"
     hr9: float = 1.10
+    # INNINGS AND HIS PRIOR SEASON (2026-12-15, mlb_hr_v6): ip None = the
+    # season read failed (unknown, never "zero innings"); prior_* come from
+    # get_prior_season_pitching (prior_ip 0 / rates None = no prior read).
+    ip: Optional[float] = None
+    prior_ip: float = 0.0
+    prior_hr9: Optional[float] = None
+    prior_fip: Optional[float] = None
+    prior_woba: Optional[float] = None
     hr_allowed: int = 0
     k_rate: float = 0.0
     k9: float = 0.0
@@ -1744,6 +1752,31 @@ class HitterRecord:
     board_score: float = 0.0      # 0-100, higher = higher on the board
     board_rank: int = 0           # 1 = top of tonight's board
     board_of: int = 0             # how many hitters that rank is out of (distinct men)
+    # HIS OWN LAST SEASON (2026-12-15, mlb_hr_v6 / mlb_pickmap_v4). Read once
+    # a season per man (get_prior_season_hitting). prior_pa 0 / rates None =
+    # no prior read, and every shrink keeps the league target as before.
+    prior_pa: float = 0.0
+    prior_iso: Optional[float] = None
+    prior_hr_per_pa: Optional[float] = None
+    prior_slg: Optional[float] = None
+    # Season ISO and HR per PA shrunk by season PA toward his own prior
+    # (hitter_power_shrunk). hr_rate_shrunk is the board's HR leg (it replaced
+    # the raw season HR count); season_iso_shrunk is what the HR overlay's
+    # power tier reads (hr_tiers.py).
+    hr_rate_shrunk: float = 0.0
+    season_iso_shrunk: float = 0.0
+    # The opposing starter's innings this season (None = unknown, the raw
+    # rates are used) and his prior season, plus the three rates pitcher_damage
+    # reads, shrunk by innings (pitcher_rates_shrunk). The moneyline bot reads
+    # pitcher_fip_shrunk off the slate.
+    pitcher_ip: Optional[float] = None
+    pitcher_prior_ip: float = 0.0
+    pitcher_prior_hr9: Optional[float] = None
+    pitcher_prior_fip: Optional[float] = None
+    pitcher_prior_woba: Optional[float] = None
+    pitcher_hr9_shrunk: Optional[float] = None
+    pitcher_fip_shrunk: Optional[float] = None
+    pitcher_woba_shrunk: Optional[float] = None
     # Docket #20: expected HRs from contact + luck (actual − expected).
     season_xhr: float = 0.0
     season_hr_luck: float = 0.0
@@ -6441,6 +6474,100 @@ def resolve_probable_pitcher(game_pk: int, sched_id: int, team_id: int, slate_da
     return 0, False
 
 
+def _season_total_stat(blob: Dict[str, Any]) -> Dict[str, Any]:
+    """The season stat line out of a /people/{id}/stats?stats=season blob.
+
+    A man traded in season comes back with one split per club plus one for
+    the whole season (the entry with no "team"); the total is the one wanted.
+    With one split (the usual case) that split is it. Failing a team-less
+    entry, the split with the most plate appearances / batters faced."""
+    stats_list = (blob or {}).get("stats") or []
+    splits = (stats_list[0].get("splits") if stats_list else []) or []
+    if not splits:
+        return {}
+    if len(splits) == 1:
+        return splits[0].get("stat") or {}
+    for sp in splits:
+        if not sp.get("team"):
+            return sp.get("stat") or {}
+    def _n(sp):
+        st = sp.get("stat") or {}
+        return safe_int(st.get("plateAppearances"), 0) or safe_int(st.get("battersFaced"), 0)
+    return max(splits, key=_n).get("stat") or {}
+
+
+# PRIOR SEASON READS (2026-12-15, mlb_hr_v6). Last season never changes, so
+# each man is read ONCE (cached PRIOR_CACHE_DAYS; the key carries the season,
+# so a new season reads afresh): one statsapi call per hitter / starter per
+# season, through the same MLBClient.person_stats every season read uses. A
+# FAILED read is returned (status error:...) and NOT cached, so it is tried
+# again next run and costs the man nothing but the old league target.
+PRIOR_CACHE_DAYS = 60
+
+
+def prior_hitting_from_stat(stat: Dict[str, Any]) -> Dict[str, Any]:
+    """Pure: {pa, iso, hr_per_pa, slg} from a season hitting stat line."""
+    pa = safe_int((stat or {}).get("plateAppearances"), 0)
+    if pa <= 0:
+        return {"pa": 0, "iso": None, "hr_per_pa": None, "slg": None, "status": "empty"}
+    avg = safe_float(stat.get("avg"), 0.0)
+    slg = safe_float(stat.get("slg"), 0.0)
+    return {
+        "pa": pa,
+        "iso": round(max(0.0, slg - avg), 4),
+        "hr_per_pa": round(safe_int(stat.get("homeRuns"), 0) / pa, 5),
+        "slg": round(slg, 4),
+        "status": "ok",
+    }
+
+
+def prior_pitching_from_stat(stat: Dict[str, Any]) -> Dict[str, Any]:
+    """Pure: {ip, hr9, fip, woba} from a season pitching stat line, built the
+    same way the live season's are (flatten_pitching, compute_pitcher_extended_stats)."""
+    ip = _parse_ip_to_float((stat or {}).get("inningsPitched"))
+    if ip <= 0:
+        return {"ip": 0.0, "hr9": None, "fip": None, "woba": None, "status": "empty"}
+    flat = flatten_pitching(stat)
+    ext = compute_pitcher_extended_stats(stat, flat, {})
+    hr9 = safe_float(stat.get("homeRunsPer9"), safe_int(stat.get("homeRuns"), 0) * 9.0 / ip)
+    return {"ip": round(ip, 1), "hr9": round(hr9, 3), "fip": ext["fip"],
+            "woba": ext["woba_against"], "status": "ok"}
+
+
+def get_prior_season_hitting(client: "MLBClient", db: "CacheDB", player_id: int) -> Dict[str, Any]:
+    empty = {"pa": 0, "iso": None, "hr_per_pa": None, "slg": None, "status": "missing"}
+    if not player_id:
+        return empty
+    key = f"prior_season_hitting_v1:{SEASON - 1}:{player_id}"
+    cached = db.get(key, max_age_days=PRIOR_CACHE_DAYS)
+    if isinstance(cached, dict):
+        return cached
+    try:
+        blob = client.person_stats(player_id, group="hitting", stat_type="season", season=SEASON - 1)
+    except Exception as exc:
+        return dict(empty, status=f"error:{type(exc).__name__}")
+    out = prior_hitting_from_stat(_season_total_stat(blob))
+    db.set(key, out)
+    return out
+
+
+def get_prior_season_pitching(client: "MLBClient", db: "CacheDB", player_id: int) -> Dict[str, Any]:
+    empty = {"ip": 0.0, "hr9": None, "fip": None, "woba": None, "status": "missing"}
+    if not player_id:
+        return empty
+    key = f"prior_season_pitching_v1:{SEASON - 1}:{player_id}"
+    cached = db.get(key, max_age_days=PRIOR_CACHE_DAYS)
+    if isinstance(cached, dict):
+        return cached
+    try:
+        blob = client.person_stats(player_id, group="pitching", stat_type="season", season=SEASON - 1)
+    except Exception as exc:
+        return dict(empty, status=f"error:{type(exc).__name__}")
+    out = prior_pitching_from_stat(_season_total_stat(blob))
+    db.set(key, out)
+    return out
+
+
 def build_pitcher_profile(client: MLBClient, db: CacheDB, pitcher_id: int, team_abbr: str, data_end_date: Optional[dt.date] = None) -> PitcherSummary:
     if not pitcher_id:
         return PitcherSummary(0, "TBD", team_abbr)
@@ -6449,7 +6576,10 @@ def build_pitcher_profile(client: MLBClient, db: CacheDB, pitcher_id: int, team_
     # no such key, PitcherSummary(**allowed) would fall back to its 0 default,
     # and pitcher_hr_per_bbe would publish a confident 0.0% instead of None for
     # up to a day. Bumping forces one re-pull.
-    key = f"pitcher_profile_v6_l5l8:{SEASON}:{pitcher_id}:{data_end_date.isoformat()}"
+    # v7 (2026-12-15): ip and prior_* are new (mlb_hr_v6's innings shrink). A v6
+    # entry has no ip, which reads as UNKNOWN (raw rates) -- right, but a day of
+    # unshrunk starters; the bump re-pulls once.
+    key = f"pitcher_profile_v7_ip_prior:{SEASON}:{pitcher_id}:{data_end_date.isoformat()}"
     cached = db.get(key, max_age_days=1)
     if cached is not None:
         allowed = {k: cached[k] for k in PitcherSummary.__dataclass_fields__.keys() if k in cached}
@@ -6499,6 +6629,11 @@ def build_pitcher_profile(client: MLBClient, db: CacheDB, pitcher_id: int, team_
         stat = {}
         season_stats_status = f"error:{type(exc).__name__}"
     flat = flatten_pitching(stat)
+    # Innings this season: known (0.0 for an arm with no line yet) only when the
+    # season read came back; a failed read is None = unknown (raw rates kept).
+    season_ip: Optional[float] = (_parse_ip_to_float(stat.get("inningsPitched")) if stat else 0.0) \
+        if not str(season_stats_status).startswith("error") else None
+    prior_p = get_prior_season_pitching(client, db, pitcher_id)
     split_meta = parse_pitcher_handed_splits(client, db, pitcher_id)
     sit_splits = parse_pitcher_situational_splits(client, db, pitcher_id)
     psc = build_pitcher_statcast_profile(db, pitcher_id, data_end_date)
@@ -6528,6 +6663,11 @@ def build_pitcher_profile(client: MLBClient, db: CacheDB, pitcher_id: int, team_
         "whip": flat["whip"],
         "season_stats_status": season_stats_status,
         "hr9": flat["hr9"],
+        "ip": season_ip,
+        "prior_ip": safe_float(prior_p.get("ip"), 0.0),
+        "prior_hr9": prior_p.get("hr9"),
+        "prior_fip": prior_p.get("fip"),
+        "prior_woba": prior_p.get("woba"),
         "hr_allowed": flat["hr_allowed"],
         "k_rate": flat.get("k_rate", 0.0),
         "k9": flat.get("k9", 0.0),
@@ -6637,6 +6777,67 @@ def build_pitcher_profile(client: MLBClient, db: CacheDB, pitcher_id: int, team_
     return PitcherSummary(**clean_payload)
 
 
+# BvP LOOKBACK (2026-12-15, mlb_hr_v6). The window was written as "the last
+# 730 days" and then clamped to max(SEASON_START, ...), which cancelled the
+# lookback: every BvP sample was THIS season only, so a hitter who has seen an
+# arm 20 times over two years read "No BvP sample" in April. The window is now
+# the 730 days it says. The part before this season never changes, so it is
+# pulled ONCE a season per batter (bvp_prior_rows, compact: only the rows with
+# an event, the five fields the summary reads) and joined to the season pull
+# that already happens every day -- not a two-year Statcast pull per batter
+# per day.
+BVP_LOOKBACK_DAYS = 730
+_BVP_ROW_COLS = ("game_date", "events", "type", "launch_speed", "launch_angle")
+
+
+def _bvp_window_start(end_date: dt.date) -> dt.date:
+    return end_date - dt.timedelta(days=BVP_LOOKBACK_DAYS)
+
+
+def bvp_prior_rows(db: CacheDB, batter_id: int) -> Optional[Dict[str, List[List[Any]]]]:
+    """{pitcher_id: [[game_date, events, type, launch_speed, launch_angle], ...]}
+    for the batter's PA-ending pitches in the BVP_LOOKBACK_DAYS before this
+    season. None when the pull failed (not cached; the BvP then reads the
+    season alone, as before)."""
+    key = f"bvp_prior_rows_v1:{SEASON}:{batter_id}"
+    cached = db.get(key, max_age_days=PRIOR_CACHE_DAYS)
+    if isinstance(cached, dict) and isinstance(cached.get("rows"), dict):
+        return cached["rows"]
+    if statcast_batter is None or not batter_id:
+        return None
+    start = SEASON_START - dt.timedelta(days=BVP_LOOKBACK_DAYS)
+    end = SEASON_START - dt.timedelta(days=1)
+    try:
+        df = statcast_batter(start.isoformat(), end.isoformat(), batter_id)
+    except Exception as exc:
+        print(f"BvP prior pull failed for {batter_id} ({type(exc).__name__}); season only this run", file=sys.stderr)
+        return None
+    rows: Dict[str, List[List[Any]]] = {}
+    if df is not None and len(df) and "pitcher" in df.columns and "events" in df.columns:
+        for rec in df.to_dict("records"):
+            ev = str(rec.get("events") or "")
+            if ev in {"", "nan", "None"}:
+                continue
+            pid = safe_int(rec.get("pitcher"), 0)
+            if not pid:
+                continue
+            ls, la = rec.get("launch_speed"), rec.get("launch_angle")
+            rows.setdefault(str(pid), []).append([
+                str(rec.get("game_date") or "")[:10], ev, str(rec.get("type") or ""),
+                None if ls is None or ls != ls else float(ls),
+                None if la is None or la != la else float(la),
+            ])
+    db.set(key, {"rows": rows})
+    return rows
+
+
+def bvp_prior_frame(prior_rows: Optional[Dict[str, List[List[Any]]]], pitcher_id: int, end_date: dt.date) -> "pd.DataFrame":
+    """The prior rows against THIS pitcher, inside the 730-day window."""
+    lo = _bvp_window_start(end_date).isoformat()
+    keep = [r for r in (prior_rows or {}).get(str(int(pitcher_id)), []) if str(r[0]) >= lo]
+    return pd.DataFrame(keep, columns=list(_BVP_ROW_COLS))
+
+
 def build_batter_vs_pitcher_profile(db: CacheDB, batter_id: int, pitcher_id: int, end_date: dt.date) -> Dict[str, Any]:
     """Batter vs probable pitcher from Statcast pitch-level events.
 
@@ -6647,7 +6848,9 @@ def build_batter_vs_pitcher_profile(db: CacheDB, batter_id: int, pitcher_id: int
     wOBA uses standard fixed linear weights (not exact year-specific
     constants) -- same approximation caveat as the pitcher-side wOBA.
     """
-    key = f"bvp_v2_extended:{SEASON}:{batter_id}:{pitcher_id}:{end_date.isoformat()}"
+    # v3 (2026-12-15): the 730-day window (see BVP_LOOKBACK_DAYS); v2 entries
+    # are season-only and must not be read as two-year samples.
+    key = f"bvp_v3_730d:{SEASON}:{batter_id}:{pitcher_id}:{end_date.isoformat()}"
     defaults = {
         "pa": 0, "ab": 0, "hits": 0, "hr": 0, "xbh": 0,
         "avg": 0.0, "ops": 0.0, "note": "No BvP sample", "status": "missing",
@@ -6665,20 +6868,33 @@ def build_batter_vs_pitcher_profile(db: CacheDB, batter_id: int, pitcher_id: int
         db.set(key, out)
         return out
     try:
-        start_date = max(SEASON_START, end_date - dt.timedelta(days=730))
-        df = statcast_batter(start_date.isoformat(), end_date.isoformat(), batter_id)
+        # This season (the daily pull) + the BVP_LOOKBACK_DAYS before it
+        # (bvp_prior_rows, once a season). A failed prior pull leaves the
+        # season alone -- the old window -- and is not cached as a full read.
+        season_start = max(SEASON_START, _bvp_window_start(end_date))
+        df = statcast_batter(season_start.isoformat(), end_date.isoformat(), batter_id)
+        prior_rows = bvp_prior_rows(db, batter_id)
+        prior_vs = bvp_prior_frame(prior_rows, pitcher_id, end_date)
         if df is None or len(df) == 0 or "pitcher" not in df.columns:
+            cur_vs = prior_vs.iloc[0:0]
+        else:
+            df = df.copy()
+            df["pitcher"] = pd.to_numeric(df.get("pitcher"), errors="coerce").fillna(0).astype(int)
+            cur_vs = df[df["pitcher"] == int(pitcher_id)]
+        if len(cur_vs) == 0 and len(prior_vs) == 0 and (df is None or len(df) == 0 or "pitcher" not in df.columns):
             out = dict(defaults)
             out["status"] = "empty"
-            db.set(key, out)
+            if prior_rows is not None:
+                db.set(key, out)
             return out
-        df = df.copy()
-        df["pitcher"] = pd.to_numeric(df.get("pitcher"), errors="coerce").fillna(0).astype(int)
-        vs = df[df["pitcher"] == int(pitcher_id)].copy()
+        cols = [c for c in _BVP_ROW_COLS if c != "game_date"]
+        vs = pd.concat([cur_vs.reindex(columns=cols), prior_vs.reindex(columns=cols)], ignore_index=True)
         if len(vs) == 0:
             out = dict(defaults)
             out["status"] = "empty_vs_pitcher"
-            db.set(key, out)
+            out["window"] = "730d" if prior_rows is not None else "season_only"
+            if prior_rows is not None:
+                db.set(key, out)
             return out
         events = vs["events"].fillna("") if "events" in vs.columns else []
         pa_events = [str(e) for e in events if str(e) not in {"", "nan", "None"}]
@@ -6738,7 +6954,10 @@ def build_batter_vs_pitcher_profile(db: CacheDB, batter_id: int, pitcher_id: int
             "babip": round(babip, 3), "woba": round(woba, 3), "iso": round(iso, 3),
             "obp": round(obp, 3), "k_pct": round(k_pct, 3), "bb_pct": round(bb_pct, 3),
             "barrels": barrels, "hard_hit": hard_hit,
+            "window": "730d" if prior_rows is not None else "season_only",
         }
+        if prior_rows is None:
+            return out   # season only (the prior pull failed): not kept, tried again next run
     except Exception as exc:
         out = dict(defaults)
         out["status"] = f"error:{type(exc).__name__}"
@@ -7247,7 +7466,9 @@ def _hr2_best_bet_and_label_core(rec: "HitterRecord", score: float, pitch_fit: f
 # and stores both verdicts on row.hr_label_shadow. apply_model_v2_layers is in
 # _HR_CONFIG_FORMULA_FUNCS and is deliberately NOT edited, so config_hash and
 # every live field stay byte-identical (tests/test_hr_label_shadow.py).
-HR_LABEL_SHADOW_VERSION = "mlb_hr_v4+gate_power_order_1"
+# mlb_hr_v6 (2026-12-15): the shadow re-runs the label on the live inputs, and
+# those moved with the live model, so it takes a new string (never the old one).
+HR_LABEL_SHADOW_VERSION = "mlb_hr_v6+gate_power_order_1"
 _HR_LABEL_SHADOW_PENDING: Dict[int, Tuple[Any, Any, Tuple[Any, ...], Tuple[str, str]]] = {}
 
 
@@ -7703,6 +7924,113 @@ def shrink_to_league(rate: float, pa: float, league: float, k: float = SHRINK_K_
     return (pa * r + k * league) / denom
 
 
+# ── HIS OWN LAST SEASON IS THE PRIOR (2026-12-15, the MLB model audit) ──────
+# shrink_to_league pulls a short line toward the LEAGUE. That is right for a
+# man nobody has seen, and wrong for a star back from a month on the IL: 100
+# PA of a 40-homer bat were being pulled toward a league-average hitter as if
+# his 600 PA last season did not exist (the same hole hockey had, fixed the
+# same way). Now the target is HIS OWN prior season -- itself shrunk toward the
+# league by its own sample, so a 210-PA prior counts for less than a 650-PA
+# one -- whenever he has a real prior sample (PRIOR_MIN_PA / PRIOR_MIN_IP).
+# A man with no real prior (a rookie, a cup of coffee) keeps the league target,
+# exactly as before. PRIOR_MIN_PA and PRIOR_MIN_IP are CHOSEN, not tuned on
+# the archive (the same reason K=150 was): 200 PA is about a third of a
+# regular's season, 40 IP a reliever's full year or six starts.
+PRIOR_MIN_PA = 200.0
+PRIOR_MIN_IP = 40.0
+# Innings of league-average prior a pitcher's season rate must overcome. HR/9
+# is the noisiest rate in the blend (a 4-IP start with 2 homers is "4.50");
+# at K=60 that start reads ~1.2 against a 1.0 prior, a 180-IP season keeps
+# 75% of its own number. Chosen, not tuned, like SHRINK_K_PA.
+SHRINK_K_IP = 60.0
+LEAGUE_HR9 = 1.15            # ~MLB HR/9
+LEAGUE_FIP = 4.10            # ~MLB FIP on this bot's fixed-constant formula
+LEAGUE_WOBA_AGAINST = 0.315  # ~MLB wOBA
+
+
+def prior_target(prior_rate: Optional[float], prior_n: float, league: float,
+                 k: float = SHRINK_K_PA, min_n: float = PRIOR_MIN_PA) -> float:
+    """The shrink target: his prior season (shrunk toward league by its own
+    sample) when it is real, else the league. A prior rate of None is "no
+    prior read"; a prior of 0.0 on 200+ PA is a real zero and is kept."""
+    n = max(0.0, safe_float(prior_n, 0.0))
+    if prior_rate is None or n < min_n:
+        return league
+    return shrink_to_league(prior_rate, n, league, k)
+
+
+def shrink_to_prior(rate: float, n: float, prior_rate: Optional[float], prior_n: float,
+                    league: float, k: float = SHRINK_K_PA, min_n: float = PRIOR_MIN_PA) -> float:
+    """shrink_to_league, toward HIS OWN prior season when he has a real one.
+
+    Worked example (K=150, league ISO .160): a star back from the IL with
+    100 PA at ISO .180 this season and 600 PA at .280 last season. Old: toward
+    league -> .168 (a league-average bat). New: prior target (600*.280 +
+    150*.160)/750 = .256, then (100*.180 + 150*.256)/250 = .226. A man with
+    no prior gets exactly the old number."""
+    return shrink_to_league(rate, n, prior_target(prior_rate, prior_n, league, k, min_n), k)
+
+
+def pitcher_rates_shrunk(h: "HitterRecord") -> Dict[str, float]:
+    """The opposing starter's HR/9, FIP and wOBA against, shrunk by INNINGS.
+
+    THE SMALL-IP HOLE (2026-12-15 audit): pitcher_damage read his season
+    HR/9, FIP and wOBA raw. A first start back with 4 IP and 2 homers maxed
+    the HR/9 term (4.50 against a 2.00 ceiling), and an arm with 0 IP got the
+    1.10 default (and a wOBA against of 0.000, which reads as elite) -- never
+    his own record. Each rate is now shrunk toward HIS prior season (when he
+    threw PRIOR_MIN_IP+ innings in it) else the league, by IP/(IP+SHRINK_K_IP).
+
+    pitcher_ip None = UNKNOWN (a season read that failed, or a row from before
+    this field existed): the raw rates are used, exactly as before -- an
+    unknown is never treated as zero innings. Stamps the three *_shrunk fields
+    on the row (published, so the moneyline bot and the site read the same
+    number) and returns them."""
+    ip_raw = getattr(h, "pitcher_ip", None)
+    hr9 = safe_float(getattr(h, "pitcher_hr9", 1.10), 1.10)
+    fip = safe_float(getattr(h, "pitcher_fip", 4.00), 4.00)
+    woba = safe_float(getattr(h, "pitcher_woba_against", 0.320), 0.320)
+    if ip_raw is None:
+        out = {"hr9": hr9, "fip": fip, "woba": woba}
+    else:
+        ip = max(0.0, safe_float(ip_raw, 0.0))
+        pip = safe_float(getattr(h, "pitcher_prior_ip", 0.0), 0.0)
+        kw = dict(k=SHRINK_K_IP, min_n=PRIOR_MIN_IP)
+        out = {
+            "hr9": shrink_to_prior(hr9, ip, getattr(h, "pitcher_prior_hr9", None), pip, LEAGUE_HR9, **kw),
+            "fip": shrink_to_prior(fip, ip, getattr(h, "pitcher_prior_fip", None), pip, LEAGUE_FIP, **kw),
+            "woba": shrink_to_prior(woba, ip, getattr(h, "pitcher_prior_woba", None), pip, LEAGUE_WOBA_AGAINST, **kw),
+        }
+    h.pitcher_hr9_shrunk = round(out["hr9"], 3)
+    h.pitcher_fip_shrunk = round(out["fip"], 3)
+    h.pitcher_woba_shrunk = round(out["woba"], 4)
+    return out
+
+
+def hitter_power_shrunk(h: "HitterRecord", split_iso: float = 0.0) -> Dict[str, float]:
+    """His season ISO, HR/PA and SLG shrunk by season PA toward his own prior
+    season (shrink_to_prior). One place, read by season_power, the TOP ISO
+    floor, the board's HR-rate leg and the HR overlay (hr_tiers via the
+    published season_iso_shrunk). split_iso rides inside the ISO max() the way
+    season_power always used it; the published season_iso_shrunk is the plain
+    season ISO (split 0)."""
+    pa = safe_float(getattr(h, "season_pa", 0.0), 0.0)
+    ppa = safe_float(getattr(h, "prior_pa", 0.0), 0.0)
+    season_iso = safe_float(getattr(h, "season_iso", 0.0), 0.0)
+    hr_per_pa = safe_float(getattr(h, "season_hr", 0.0), 0.0) / max(1.0, pa)
+    return {
+        "iso": shrink_to_prior(max(season_iso, safe_float(split_iso, 0.0)), pa, getattr(h, "prior_iso", None), ppa, LEAGUE_ISO),
+        "iso_plain": shrink_to_prior(season_iso, pa, getattr(h, "prior_iso", None), ppa, LEAGUE_ISO),
+        "hr_per_pa": shrink_to_prior(hr_per_pa, pa, getattr(h, "prior_hr_per_pa", None), ppa, LEAGUE_HR_PER_PA),
+        "slg": shrink_to_prior(safe_float(getattr(h, "season_slg", 0.0), 0.0), pa, getattr(h, "prior_slg", None), ppa, LEAGUE_SLG),
+    }
+
+
+def has_real_prior(h: "HitterRecord") -> bool:
+    """He has a real prior-season sample (PRIOR_MIN_PA+ last season)."""
+    return safe_float(getattr(h, "prior_pa", 0.0), 0.0) >= PRIOR_MIN_PA
+
+
 def _pitch_match_term(raw: float) -> float:
     """0-100 hr_blend term from pitch_type_match_score (raw 0-120).
 
@@ -8023,12 +8351,17 @@ def apply_model_v2_layers(h: HitterRecord) -> HitterRecord:
     h.meatball_pct_vs_hand = round(meatball_hand, 4)
     h.meatball_edge_pp = round(100.0 * (meatball_hand - _mb_other), 2) if _mb_both_real else 0.0
 
+    # mlb_hr_v6 (2026-12-15): HR/9, FIP and wOBA against are read SHRUNK BY
+    # INNINGS toward his own prior season (else league) -- pitcher_rates_shrunk.
+    # A 4-IP first start with 2 homers no longer maxes the HR/9 term, and a
+    # 0-IP arm reads his own record, not the 1.10 default.
+    _pd_rates = pitcher_rates_shrunk(h)
     if str(getattr(h, "pitcher_statcast_status", "missing")) == "ok" and safe_int(getattr(h, "pitcher_statcast_bbe", 0), 0) > 0:
         # When advanced stats are present, give them ~25% of the pitcher_damage layer.
         # When missing, weights collapse back into the existing HR/9-driven blend.
         if has_advanced:
             pitcher_damage = 100 * (
-                0.18 * minmax_norm(getattr(h, "pitcher_hr9", 1.10), 0.70, 2.00) +
+                0.18 * minmax_norm(_pd_rates["hr9"], 0.70, 2.00) +
                 0.13 * minmax_norm(getattr(h, "pitcher_barrel_allowed", 0.07), 0.03, 0.13) +
                 0.11 * minmax_norm(getattr(h, "pitcher_hardhit_allowed", 0.38), 0.30, 0.52) +
                 0.08 * minmax_norm(getattr(h, "pitcher_ev_allowed", 88.5), 86.0, 92.5) +
@@ -8045,12 +8378,12 @@ def apply_model_v2_layers(h: HitterRecord) -> HitterRecord:
                 # true-talent level independent of ballpark/defense noise).
                 # Both reuse the already-fetched official season stat blob --
                 # see compute_pitcher_extended_stats -- no new network calls.
-                0.14 * minmax_norm(getattr(h, "pitcher_woba_against", 0.320), 0.290, 0.380) +
-                0.08 * minmax_norm(getattr(h, "pitcher_fip", 4.00), 2.50, 5.50)
+                0.14 * minmax_norm(_pd_rates["woba"], 0.290, 0.380) +
+                0.08 * minmax_norm(_pd_rates["fip"], 2.50, 5.50)
             )
         else:
             pitcher_damage = 100 * (
-                0.30 * minmax_norm(getattr(h, "pitcher_hr9", 1.10), 0.70, 2.00) +
+                0.30 * minmax_norm(_pd_rates["hr9"], 0.70, 2.00) +
                 0.22 * minmax_norm(getattr(h, "pitcher_barrel_allowed", 0.07), 0.03, 0.13) +
                 0.20 * minmax_norm(getattr(h, "pitcher_hardhit_allowed", 0.38), 0.30, 0.52) +
                 0.15 * minmax_norm(getattr(h, "pitcher_ev_allowed", 88.5), 86.0, 92.5) +
@@ -8059,7 +8392,7 @@ def apply_model_v2_layers(h: HitterRecord) -> HitterRecord:
             )
             missing_flags.append("pitcher_advanced_stats")
     else:
-        pitcher_damage = 100 * (0.58 * minmax_norm(getattr(h, "pitcher_hr9", 1.10), 0.70, 2.00) + 0.42 * minmax_norm(getattr(h, "pitcher_whip", 1.30), 1.05, 1.60)) * 0.70
+        pitcher_damage = 100 * (0.58 * minmax_norm(_pd_rates["hr9"], 0.70, 2.00) + 0.42 * minmax_norm(getattr(h, "pitcher_whip", 1.30), 1.05, 1.60)) * 0.70
         missing_flags.append("pitcher_statcast")
     # Recent-form adjustment (per audit, 2026-06-27): pitcher_damage above is
     # entirely season-long. Pitchers previously had no recency window at all
@@ -8410,10 +8743,15 @@ def apply_model_v2_layers(h: HitterRecord) -> HitterRecord:
     # split has FEWER PAs than the season line, so this under-shrinks it
     # slightly rather than inventing a per-side PA the record doesn't carry;
     # the direction is conservative and stated.
-    _sp_pa = safe_float(getattr(h, "season_pa", 0.0), 0.0)
-    _sp_iso = shrink_to_league(max(h.season_iso, split_iso), _sp_pa, LEAGUE_ISO)
-    _sp_hrpa = shrink_to_league(h.hr_per_pa, _sp_pa, LEAGUE_HR_PER_PA)
-    _sp_slg = shrink_to_league(h.season_slg, _sp_pa, LEAGUE_SLG)
+    # mlb_hr_v6 (2026-12-15): the target is HIS OWN prior season when he has
+    # a real one (hitter_power_shrunk / shrink_to_prior), else the league as
+    # before -- a star back from the IL is no longer pulled to league average.
+    _sp = hitter_power_shrunk(h, split_iso)
+    _sp_iso = _sp["iso"]
+    _sp_hrpa = _sp["hr_per_pa"]
+    _sp_slg = _sp["slg"]
+    h.season_iso_shrunk = round(_sp["iso_plain"], 4)
+    h.hr_rate_shrunk = round(_sp["hr_per_pa"], 5)
     season_power = 100 * (0.50 * minmax_norm(_sp_iso, 0.08, 0.38) + 0.30 * minmax_norm(_sp_hrpa, 0.015, 0.085) + 0.20 * minmax_norm(_sp_slg, 0.330, 0.700))
     season_power = _hr2_clip(season_power)
 
@@ -9984,6 +10322,9 @@ def build_hitter_records(client: MLBClient, db: CacheDB, game: Dict[str, Any], s
             except Exception:
                 stat = {}
             season = flatten_season_hitting(stat)
+            # His own last season (2026-12-15, mlb_hr_v6): the shrink target
+            # for his short-sample rates. One read a man a season (cached).
+            prior_h = get_prior_season_hitting(client, db, pid)
             # Instrumentation (2026-08-13): unlike the person_stats call just
             # above (which already catches and falls back to stat={}), this
             # call had no try/except and compute_window_from_gamelog() has no
@@ -10077,6 +10418,10 @@ def build_hitter_records(client: MLBClient, db: CacheDB, game: Dict[str, Any], s
                 season_babip=season.get("season_babip", 0.0),
                 season_hr=season["season_hr"],
                 season_pa=season["season_pa"],
+                prior_pa=safe_float(prior_h.get("pa"), 0.0),
+                prior_iso=prior_h.get("iso"),
+                prior_hr_per_pa=prior_h.get("hr_per_pa"),
+                prior_slg=prior_h.get("slg"),
                 season_bb_rate=season["season_bb_rate"],
                 season_k_rate=season["season_k_rate"],
                 season_rbi=season["season_rbi"],
@@ -10180,6 +10525,11 @@ def build_hitter_records(client: MLBClient, db: CacheDB, game: Dict[str, Any], s
                 pitcher_whip=pitcher.whip,
                 pitcher_season_stats_status=getattr(pitcher, "season_stats_status", "missing"),
                 pitcher_hr9=pitcher.hr9,
+                pitcher_ip=getattr(pitcher, "ip", None),
+                pitcher_prior_ip=safe_float(getattr(pitcher, "prior_ip", 0.0), 0.0),
+                pitcher_prior_hr9=getattr(pitcher, "prior_hr9", None),
+                pitcher_prior_fip=getattr(pitcher, "prior_fip", None),
+                pitcher_prior_woba=getattr(pitcher, "prior_woba", None),
                 pitcher_bb9=getattr(pitcher, "bb9", 3.20),
                 pitcher_hr_allowed=pitcher.hr_allowed,
                 pitcher_k_rate=getattr(pitcher, "k_rate", 0.0),
@@ -10995,12 +11345,22 @@ def build_top10_alt_board(rows: List[HitterRecord]) -> str:
     # (season_avg_ev 0) ranks at the bottom of that one leg, not out of the
     # board. Ties on the score break on hr_score, then player_id, so the
     # order is the same on every run of the same slate.
+    #
+    # THE HR LEG IS A RATE (2026-12-15, mlb_pickmap_v4). It was the RAW season
+    # HR count, so a star back from a four-week IL stint with 6 HR sat in the
+    # bottom third of that leg next to a regular with 25 -- and every hitter in
+    # April ranked on a handful of homers. It is now his HR per PA shrunk
+    # toward HIS OWN prior season (else league): hitter_power_shrunk, the same
+    # number season_power reads. Computed here (not read off the row) so a row
+    # that skipped the scoring layer still ranks on the same rule.
     if rows:
         _bo_n = len(rows)
+        for r in rows:
+            r.hr_rate_shrunk = round(hitter_power_shrunk(r)["hr_per_pa"], 5)
         def _bo_pct(key):
             order = sorted(rows, key=lambda r: safe_float(getattr(r, key, 0.0), 0.0))
             return {id(r): (i + 1) / _bo_n for i, r in enumerate(order)}
-        _bo_pr = [_bo_pct(k) for k in ("hr_score", "season_hr", "season_avg_ev")]
+        _bo_pr = [_bo_pct(k) for k in ("hr_score", "hr_rate_shrunk", "season_avg_ev")]
         for r in rows:
             r.board_score = round(100.0 * sum(p[id(r)] for p in _bo_pr) / 3.0, 1)
         _bo_sorted = sorted(
@@ -11448,9 +11808,8 @@ def _top_and_hr_slots(hitters: List[HitterRecord]) -> Tuple[HitterRecord, Hitter
     the long notes in build_game_pick_role_map for why each is what it is.
     """
     def _shrunk_iso(h) -> float:
-        return shrink_to_league(safe_float(getattr(h, "season_iso", 0.0), 0.0),
-                                safe_float(getattr(h, "season_pa", 0.0), 0.0),
-                                LEAGUE_ISO)
+        # mlb_pickmap_v4 (2026-12-15): toward his own prior season, else league.
+        return hitter_power_shrunk(h)["iso_plain"]
 
     def _power_rank(h) -> float:
         return (100.0 * _shrunk_iso(h)
@@ -11474,7 +11833,12 @@ def _top_and_hr_slots(hitters: List[HitterRecord]) -> Tuple[HitterRecord, Hitter
         # safety net) -- A2 only adds a price preference INSIDE each tier
         # via _priced(), it never removes a tier or changes what happens
         # when a tier is empty for non-price reasons.
-        tier1 = _priced([h for h in hitters if h.player_id not in exclude and getattr(h, "season_pa", 0) >= 15])
+        # mlb_pickmap_v4 (2026-12-15): the 15-PA floor locked an established
+        # hitter off an opening-day IL stint out of TOP/HR for his first games.
+        # A man with a real prior season (PRIOR_MIN_PA+) is in tier 1 whatever
+        # his PA this season; a man with neither is still held to 15.
+        tier1 = _priced([h for h in hitters if h.player_id not in exclude
+                         and (getattr(h, "season_pa", 0) >= 15 or has_real_prior(h))])
         if tier1:
             return tier1
         tier2 = _priced([h for h in hitters if h.player_id not in exclude])
@@ -14615,6 +14979,14 @@ _HR_CONFIG_FORMULA_FUNCS = (
     # numbers and must move the hash. Same only-called-not-hashed gap the two
     # entries above closed.
     meatball_vs_hand,
+    # 2026-12-15 (mlb_hr_v6): the prior-season shrink target and the innings
+    # shrink. Their bodies are the policy (PRIOR_MIN_PA / PRIOR_MIN_IP floors,
+    # the prior shrunk by its own sample, unknown innings = raw rates), so an
+    # edit to any of them must move the hash.
+    prior_target,
+    shrink_to_prior,
+    hitter_power_shrunk,
+    pitcher_rates_shrunk,
 )
 # The centralized HR tuning surface from MODEL_WEIGHTS (see that dict's own
 # header comment). Order fixed for readability only -- canonical_json sorts
@@ -14624,7 +14996,7 @@ _HR_CONFIG_WEIGHT_KEYS = ("hr_blend", "hr_gate_thresholds", "recency_multiplier"
 
 def hr_config_hash() -> Optional[str]:
     """Deterministic fingerprint of the exact scoring configuration
-    currently producing mlb_hr_v4's HR Score -- see config_fingerprint.py
+    currently producing the live HR Score (model_registry MODEL_VERSIONS["hr"]) -- see config_fingerprint.py
     and docs/MODELS.md. None if the fingerprint module failed to import, or
     if hashing itself raises for any reason (e.g. a function in
     _HR_CONFIG_FORMULA_FUNCS can't be source-located) -- a provenance
