@@ -309,6 +309,87 @@ REG_TGT, REG_CAR, REG_ATT = 4.0, 8.0, 15.0
 FILL_RATIO, FILL_JUMP = 1.5, 5.0
 
 
+# ── TWO LIVE-ONLY HOLES, CLOSED (2026-12-15 audit) ─────────────────────────────
+#
+#   ROLE_FORM_BUILD   THE ROLE DEFENCE LIVE READS THE SAME FORM build() DOES.
+#                     upcoming_rows ranked each club's backs and receivers into
+#                     RB1 / WR2 ... off `form`, but that form is rolled for the
+#                     week being PRICED only (weeks=[w]); nfl_role_dvp.assign_roles
+#                     joins it to the played weeks on (player_id, week), matched
+#                     nothing, gave every man 0 targets and 0 carries, and handed
+#                     the roles out by player id (a 2-carry back came out RB1, the
+#                     20-carry back RB2). build() -- the backtest the weights were
+#                     measured on -- rolls every week and was right, so live never
+#                     saw the feature that was measured. Now live rolls every
+#                     played week the way build() does (role_form) for the roles
+#                     behind the allowed table, and ranks the men who play week w
+#                     (role_population) on their form INTO week w for his own role.
+#                     It feeds oppr_rush_soft: RUSH_ATT, RUSH_YDS and the RUSH_ATT
+#                     snap shadow are new versions (nfl_registry.py, 2026-12-15).
+#                     REPLAYED 2026 weeks 4-14 (injuries = the truth): live roles
+#                     equal build()'s on 99.9% of player-weeks (35.8% before; the
+#                     4 left are 0-usage men tied with a man debuting that week,
+#                     who live cannot know will play); RUSH_ATT top 10 a week
+#                     17.4 -> 18.4 carries, 90 -> 94 of 110 at 12+, weekly rank
+#                     correlation .766 -> .805; RUSH_YDS .695 -> .708.
+#   FRESH_GAMES       A FRESH MAN (no last-season baseline: a rookie, a new starter;
+#                     scoring_cutoff) WITH MIN_GP+ GAMES THIS SEASON IS NOT DROPPED
+#                     BECAUSE HIS CALENDAR WINDOW IS THIN. He has no carryover to
+#                     fall back on, so 4 missed weeks took him off the board and a
+#                     return game scored him off one game. When his calendar window
+#                     holds under MIN_GP games and the season holds MIN_GP or more,
+#                     his form is his last FORM_W GAMES PLAYED (the games window a
+#                     return case already gets). Everyone else is exactly as before.
+#                     Replayed weeks 4-14: 35 player-weeks, 23 men (10 back on the
+#                     board, 25 off one game). Every market a fresh man can hold is a
+#                     new version; KICK_PTS is not (DEPTH_CUT has no kicker).
+ROLE_FORM_BUILD = True
+FRESH_GAMES = True
+
+
+def fresh_thin(wk: pl.DataFrame, ids: set, week: int) -> set:
+    """The fresh men (`ids`) who get the games window for week w: MIN_GP+ rows this season before w and under MIN_GP of
+    them inside w's calendar window (weeks w-FORM_W .. w-1)."""
+    if not ids or wk.is_empty():
+        return set()
+    h = wk.filter(pl.col("week") < week, pl.col("player_id").is_in(list(ids)))
+    if h.is_empty():
+        return set()
+    g = h.group_by("player_id").agg(pl.len().alias("n"),
+                                    pl.col("week").is_between(week - FORM_W, week - 1).sum().alias("c"))
+    return set(g.filter((pl.col("n") >= MIN_GP) & (pl.col("c") < MIN_GP))["player_id"].to_list())
+
+
+def role_form(wk: pl.DataFrame, week: int, here: set) -> pl.DataFrame:
+    """f_targets / f_carries for EVERY played week before w and for w itself, rolled exactly as build() rolls its form
+    (a played week's "plays" = has a row; week w's = `here`, who plays it), so a role live is the role build() measured."""
+    cols = [c for c in ("targets", "carries") if c in wk.columns]
+    played = {int(x): set(g["player_id"].to_list()) for (x,), g in wk.group_by(["week"])}
+    if here:
+        played[week] = set(here)
+    drops, gwin = _return_window(wk, played)
+    return _roll(wk.select(["player_id", "week", *cols]), cols,
+                 weeks=sorted(set(int(x) for x in wk["week"].unique().to_list()) | {week}),
+                 games=gwin, drop=drops)
+
+
+def role_population(wk: pl.DataFrame, roster: pl.DataFrame, week: int, on: set, out: set | None) -> pl.DataFrame:
+    """Who is ranked into a role for week w: every man with a stat row this season whose club (his roster club now, else
+    his last row's) plays week w and who is not ruled out (`out`; None = no report read, nobody ruled out). Position is
+    his last row's. build()'s population for a played week is the men with a row IN it; live cannot know that, so a man
+    who sits without being listed out holds his depth slot here (explained in the replay, never guessed away)."""
+    last = (wk.filter(pl.col("team").is_not_null()).sort("week")
+              .group_by("player_id").agg(pl.col("team").last(), pl.col("position").last()))
+    if not roster.is_empty() and {"player_id", "team_now"} <= set(roster.columns):
+        last = (last.join(roster.select("player_id", "team_now"), on="player_id", how="left")
+                    .with_columns(pl.coalesce("team_now", "team").alias("team")).drop("team_now"))
+    last = last.filter(pl.col("team").is_in(list(on)))
+    if out:
+        last = last.filter(~pl.col("player_id").is_in(list(out)))
+    return last.with_columns(pl.lit(week).cast(wk.schema["week"]).alias("week")) \
+               .select(["player_id", "week", "team", "position"])
+
+
 def fill_in_drops(wk: pl.DataFrame, playing: dict) -> dict:
     """The drops half of return_cases."""
     return return_cases(wk, playing)[0]
@@ -893,24 +974,37 @@ def _playing_week(season: int, week: int, roster: pl.DataFrame, avail: dict) -> 
     weeks away (the form is then the games window alone)."""
     if roster.is_empty():
         return set()
+    out = _ruled_out(avail)
+    if out is None:
+        return set()
+    on = _clubs_on(season, week)
+    if not on:
+        return set()
+    return {p for p, t in roster.select("player_id", "team_now").iter_rows()
+            if t in on and p not in out}
+
+
+def _ruled_out(avail: dict) -> set | None:
+    """The ids the week's report rules out (Out / Doubtful; ESPN's OUT / IR / SUSP / PUP / NFI / D). None = no report read."""
     hist, live = avail.get("hist"), avail.get("live")
     if hist is not None and not hist.is_empty():
-        out = set(hist.filter(pl.col("inj_out") == 1)["player_id"].to_list())
-    elif live is not None:
+        return set(hist.filter(pl.col("inj_out") == 1)["player_id"].to_list())
+    if live is not None:
         try:
             import nfl_injuries
             codes = set(nfl_injuries.OUT_CODES) | {"D"}
         except Exception:  # noqa: BLE001
             codes = {"OUT", "IR", "SUSP", "PUP", "NFI", "D"}
-        out = {k for k, v in live.items() if v in codes}
-    else:
-        return set()
+        return {k for k, v in live.items() if v in codes}
+    return None
+
+
+def _clubs_on(season: int, week: int) -> set:
+    """The clubs with a game in week w (empty when the schedule could not be read)."""
     teams = _try(lambda: team_context(season).filter(pl.col("week") == week), f"{season} schedule")
     if teams.is_empty() or "team" not in teams.columns:
         return set()
-    on = set(teams["team"].to_list())
-    return {p for p, t in roster.select("player_id", "team_now").iter_rows()
-            if t in on and p not in out}
+    return set(teams["team"].to_list())
 
 
 def upcoming_rows(season: int, week: int) -> tuple[pl.DataFrame, pl.DataFrame]:
@@ -1008,6 +1102,14 @@ def upcoming_rows(season: int, week: int) -> tuple[pl.DataFrame, pl.DataFrame]:
         here = _playing_week(season, week, roster, avail) if GAMES_WINDOW and FILL_IN_DROP else set()
         drops, gwin = (_return_window(wk, {week: here}) if here
                        else (None, bool(GAMES_WINDOW and GAMES_WINDOW_ALL)))
+        # FRESH_GAMES: a fresh man with MIN_GP+ games this season and a thin calendar window takes the games window.
+        if FRESH_GAMES and gwin is not True and "fresh" in rows.columns:
+            thin_fresh = fresh_thin(wk, set(rows.filter(pl.col("fresh") == 1)["player_id"].to_list()), week)
+            if thin_fresh:
+                g = {k: set(v) for k, v in gwin.items()} if isinstance(gwin, dict) else {}
+                g[week] = g.get(week, set()) | thin_fresh
+                gwin = g
+                print(f"  fresh men on their own last {FORM_W} games: {len(thin_fresh)}")
         form = _roll(wk.select(["player_id", "week", *form_cols]), form_cols, weeks=[week],
                      games=gwin, drop=drops)
 
@@ -1037,10 +1139,20 @@ def upcoming_rows(season: int, week: int) -> tuple[pl.DataFrame, pl.DataFrame]:
         # and the backtest would be measuring a model the site never runs.
         try:
             import nfl_role_dvp
-            _roles_w = nfl_role_dvp.assign_roles(wk, form)
-            rallow = nfl_role_dvp.role_allowed(wk, _roles_w, weeks=[week])
-            roles_now = nfl_role_dvp.assign_roles(
-                wk.filter(pl.col("week") == wk["week"].max()), form)
+            if ROLE_FORM_BUILD:
+                # ROLE_FORM_BUILD: the form every played week had (build()'s roll), not the priced week's alone
+                rform = role_form(wk, week, here)
+                _roles_w = nfl_role_dvp.assign_roles(wk, rform)
+                rallow = nfl_role_dvp.role_allowed(wk, _roles_w, weeks=[week])
+                roles_now = nfl_role_dvp.assign_roles(
+                    role_population(wk, roster, week, _clubs_on(season, week), _ruled_out(avail)), rform)
+            else:
+                # the old rule (origin/main before 2026-12-15), kept for the replay: `form` holds week w only, so the
+                # join inside assign_roles matched nothing and roles went out by player id
+                _roles_w = nfl_role_dvp.assign_roles(wk, form)
+                rallow = nfl_role_dvp.role_allowed(wk, _roles_w, weeks=[week])
+                roles_now = nfl_role_dvp.assign_roles(
+                    wk.filter(pl.col("week") == wk["week"].max()), form)
         except Exception as e:
             print(f"  {season} role defence unavailable ({type(e).__name__}: {e})")
 
@@ -1145,7 +1257,8 @@ def upcoming_rows(season: int, week: int) -> tuple[pl.DataFrame, pl.DataFrame]:
             pl.when(pl.col("inj_q") == 1).then(pl.col(c) * QUESTIONABLE_DAMP)
               .otherwise(pl.col(c)).alias(c) for c in damp])
 
-    # A cutoff man scores from his first game of his own (thin until MIN_GP).
+    # A cutoff man scores from his first game of his own (thin until MIN_GP). With FRESH_GAMES a man with MIN_GP+ games this
+    # season reaches here with his last FORM_W games as his window, so a thin calendar window no longer drops him.
     keep = (pl.col("f_gp") >= MIN_GP) | ((pl.col("fresh") == 1) & (pl.col("f_gp") >= 1))
     rows = rows.filter(keep) \
                .with_columns(pl.lit(season).alias("season_yr"),

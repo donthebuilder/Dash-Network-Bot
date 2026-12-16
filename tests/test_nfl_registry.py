@@ -60,13 +60,16 @@ def test_versions_are_pinned_deliberately():
     # 2026-12-15: every market bumped -- the player form is the last FORM_W games
     # PLAYED (nfl_features.GAMES_WINDOW) and a fill-in's weeks drop out once the
     # regular is back (FILL_IN_DROP). TD skips v3 / v4 (shadow strings).
+    # 2026-12-15, the NFL audit: fresh men's games window (FRESH_GAMES) moves every
+    # market a fresh man can hold (not KICK_PTS); the live role defence
+    # (ROLE_FORM_BUILD) moves RUSH_YDS and RUSH_ATT again.
     assert R.MODEL_VERSIONS == {
-        "TD": "nfl_td_v5",
-        "REC_YDS": "nfl_recyds_v3",
-        "REC": "nfl_rec_v2",
-        "RUSH_YDS": "nfl_rushyds_v4",
-        "RUSH_ATT": "nfl_rushatt_v3",
-        "PASS_YDS": "nfl_passyds_v3",
+        "TD": "nfl_td_v6",
+        "REC_YDS": "nfl_recyds_v4",
+        "REC": "nfl_rec_v3",
+        "RUSH_YDS": "nfl_rushyds_v5",
+        "RUSH_ATT": "nfl_rushatt_v4",
+        "PASS_YDS": "nfl_passyds_v4",
         "KICK_PTS": "nfl_kickpts_v2",
     }
     for market, version in R.MODEL_VERSIONS.items():

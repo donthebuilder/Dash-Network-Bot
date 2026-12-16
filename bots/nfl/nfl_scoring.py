@@ -204,7 +204,8 @@ SHADOW_MODELS = {
         },
     },
     "RUSH_ATT": {
-        "model_version": "nfl_rushatt_snap_v1",
+        # v2 2026-12-15: oppr_rush_soft's live role defence reads build()'s form (nfl_features.ROLE_FORM_BUILD)
+        "model_version": "nfl_rushatt_snap_v2",
         "label": "Rushing attempts (shadow, + snap share)", "pos": ["RB"], "bar": 12,
         "w": {
             "f_carries":                              0.468,   # .52 x .9

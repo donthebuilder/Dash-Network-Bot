@@ -93,14 +93,20 @@ MODEL_FAMILY = "moonshot-nfl"
 # at a position is back from missed games, his form is his last FORM_W GAMES PLAYED (not the last FORM_W calendar
 # weeks, which held one game) and his fill-ins lose the weeks they started for him. Everyone else's form is unchanged. Every market's player features go through that roll, so every market is a new version. TD skips
 # v3 and v4: both strings are taken by shadows (nfl_scoring.SHADOW_MODELS, bots/tuddy_v2_scorer.py) and are never reused.
+# 2026-12-15, LATER THE SAME DAY (THE NFL AUDIT, nfl_features.FRESH_GAMES / ROLE_FORM_BUILD): (1) a FRESH man (no last-season
+# baseline, scoring_cutoff) with MIN_GP+ games this season and a thin calendar window is scored on his last FORM_W games played
+# instead of dropping off the board or being scored off one game -- every market whose positions a fresh man can hold (QB / RB /
+# WR / TE) is a new version; KICK_PTS is not (a kicker is never fresh: DEPTH_CUT has no K) and keeps v2. (2) The live role
+# defence reads the form every played week had (build()'s roll); it had handed roles out by player id. That is oppr_rush_soft:
+# RUSH_YDS and RUSH_ATT (and the RUSH_ATT snap shadow, nfl_scoring.SHADOW_MODELS, nfl_rushatt_snap_v2).
 MODEL_VERSIONS: Dict[str, str] = {
-    "TD":       "nfl_td_v5",   # v5 2026-12-15: returning starter (games-played form + fill-in drop); v2 2026-09-14: candidate C weights (see nfl_scoring.py)
-    "REC_YDS":  "nfl_recyds_v3",   # v3 2026-12-15: returning starter; v2 2026-10-17: bar 40 -> 100
-    "REC":      "nfl_rec_v2",      # v2 2026-12-15: returning starter
-    "RUSH_YDS": "nfl_rushyds_v4",  # v4 2026-12-15: returning starter; v3 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input); v2 2026-10-17: bar 50 -> 100, + oppr_rush_soft .15
-    "RUSH_ATT": "nfl_rushatt_v3",  # v3 2026-12-15: returning starter; v2 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input)
-    "PASS_YDS": "nfl_passyds_v3",  # v3 2026-12-15: returning starter; v2 2026-10-17: bar 225 -> 300
-    "KICK_PTS": "nfl_kickpts_v2",  # v2 2026-12-15: returning starter
+    "TD":       "nfl_td_v6",   # v6 2026-12-15: fresh men on their own last 4 games; v5 2026-12-15: returning starter (games-played form + fill-in drop); v2 2026-09-14: candidate C weights (see nfl_scoring.py)
+    "REC_YDS":  "nfl_recyds_v4",   # v4 2026-12-15: fresh men's games window; v3 2026-12-15: returning starter; v2 2026-10-17: bar 40 -> 100
+    "REC":      "nfl_rec_v3",      # v3 2026-12-15: fresh men's games window; v2 2026-12-15: returning starter
+    "RUSH_YDS": "nfl_rushyds_v5",  # v5 2026-12-15: live role defence = build's (roles were by player id) + fresh men's games window; v4 2026-12-15: returning starter; v3 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input); v2 2026-10-17: bar 50 -> 100, + oppr_rush_soft .15
+    "RUSH_ATT": "nfl_rushatt_v4",  # v4 2026-12-15: live role defence = build's + fresh men's games window; v3 2026-12-15: returning starter; v2 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input)
+    "PASS_YDS": "nfl_passyds_v4",  # v4 2026-12-15: fresh men's games window; v3 2026-12-15: returning starter; v2 2026-10-17: bar 225 -> 300
+    "KICK_PTS": "nfl_kickpts_v2",  # v2 2026-12-15: returning starter (the audit's fixes cannot reach a kicker: unchanged)
 }
 # NOT HERE ON PURPOSE (2026-11-19): shadow models. This registry is the version OF RECORD per market that
 # nfl_scoring.MODELS scores (nfl_scoring.py SHADOW_MODELS says the same). The usage-trend x lane model,
