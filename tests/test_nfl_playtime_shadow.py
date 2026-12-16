@@ -96,7 +96,7 @@ def test_score_shadow_scores_all_three_and_published_untouched():
     assert before == after
     assert {"TD", "REC", "RUSH_ATT"} <= set(sh)
     assert sh["REC"]["model_version"] == "nfl_rec_snap_v1"
-    assert sh["RUSH_ATT"]["model_version"] == "nfl_rushatt_snap_v1"
+    assert sh["RUSH_ATT"]["model_version"] == "nfl_rushatt_snap_v2"   # v2 2026-12-15: live role defence = build()'s
     # RUSH_ATT is RB only
     assert set(sh["RUSH_ATT"]["scores"]) == {"t1", "t4", "t6"}
     assert "f_snap_pct" in sh["REC"]["scores"]["t2"]["components"]

@@ -94,6 +94,8 @@ def choose(results: dict) -> float | None:
 # score, graded on the market's bar from nflverse weekly stats. No stat line =
 # void, not a miss. Logs from origin/data via git, or a local folder (--logs).
 LIVE_SHADOWS = {"REC": "nfl_rec_snap_v1", "RUSH_ATT": "nfl_rushatt_snap_v1"}
+# a shadow's later versions (2026-12-15: nfl_rushatt_snap_v2) are read where the older one is absent
+LIVE_SHADOWS_NEXT = {"RUSH_ATT": "nfl_rushatt_snap_v2"}
 STAT = {"REC": "receptions", "RUSH_ATT": "carries"}
 
 
@@ -150,7 +152,9 @@ def live_record(season: int, weeks: list[int], repo: str, logs: str | None) -> N
             actual = {r["player_id"]: (r[STAT[m]] or 0) for r in wkstats.iter_rows(named=True)}
             bar = MODELS[m]["bar"]
             lh, ln = grade_top5(rows, lambda r: r["score"], actual, bar)
-            sh, sn = grade_top5(rows, lambda r: ((r.get("shadow") or {}).get(ver) or {}).get("score"), actual, bar)
+            sh, sn = grade_top5(rows, lambda r: ((r.get("shadow") or {}).get(ver)
+                                                 or (r.get("shadow") or {}).get(LIVE_SHADOWS_NEXT.get(m, ""))
+                                                 or {}).get("score"), actual, bar)
             for i, v in enumerate((lh, ln, sh, sn)):
                 pooled[m][i] += v
             print(f"week {wk} {m:<8} rows {len(rows):>3}  live top-5 {lh}/{ln}   {ver} top-5 {sh}/{sn}")

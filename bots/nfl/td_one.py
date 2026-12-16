@@ -24,9 +24,10 @@ same. The stretch term q lets the top climb while the ORDER stays the 50/50 orde
 THE ABSENCE TERMS (bots/nfl/nfl_td_absence_lab.py). When a regular sits, the man who inherits his work scores well above what his
 OLD usage says: most similar teammate +9.1 points over the model, next man up +9.8, an RB out -> the most similar RB 46.5% vs
 22.7%. Four terms: sub_sim (play-type similarity to the absent man), sub_next (next man up at his position), and each times the
-absent man's red-zone looks a game. Training reads "absent" as a regular with no row that week; live reads the ESPN report's OUT
-list (OUT / IR / SUSP / PUP / NFI, plus Doubtful). Both go through absence_rows() below, on the same play-by-play usage, so the
-two cannot drift.
+absent man's red-zone looks a game. Training reads "absent" as a regular with a row in his club's previous game and none that week;
+live reads the ESPN report's OUT list (OUT / IR / SUSP / PUP / NFI, plus Doubtful) for every week of an absence. The two differ in
+weeks 2+ of an absence, on purpose: see FIRST_MISS (replayed 2026-12-15, live's rule is the closer one). Both go through
+absence_rows() below, on the same play-by-play usage, so the terms themselves cannot drift.
 
 THE GATES (site, agreed 2026-12-14) read components.TD f_rz_opp / f_gl_opp / f_xtd / implied_total, depth, position, the dvp
 tables and nfl_td_log.pct. None of that changes: this number is ADDED to each row as td_pct.
@@ -50,6 +51,16 @@ WIN = 4                         # trailing weeks for usage (nfl_features.FORM_W)
 MIN_TOUCH = 12                  # touches before week w for a profile to exist
 REG_TGT, REG_CAR = 4.0, 8.0     # a "regular": this many targets or carries a game over the window
 ABSENT_CODES = frozenset({"OUT", "IR", "SUSP", "PUP", "NFI", "D"})
+# FIRST_MISS (2026-12-15 audit, OFF ON PURPOSE). train_absence counts a regular as absent only in the week he first sits (a row in
+# his club's previous game, none this week). Live reads every man the report lists OUT who touched the ball in the last WIN
+# calendar weeks, so in weeks 2-4 of an absence his fill-in still gets sub_next / next_inherit_rz, which training never gave
+# there, on top of a trailing form that already holds his starts. FIRST_MISS = True makes live match training (absent only when
+# he touched the ball in his club's LAST game). REPLAYED 2026 weeks 4-14 through the bot's week path, injuries = the truth: the
+# 90 fill-ins who would lose the boost (week 2+ of an absence) SCORED 35 of 90 (38.9%); the live rule says 36.3%, the trained
+# rule 31.5%; AUC 0.7405 -> 0.7396, top-5 a week 41 -> 40 of 55. The "double count" is not over-saying them: the fill-in keeps
+# inheriting the work. So live stays as it is (False); the right fix is the next refit training absence over EVERY missed week
+# (live's rule), not live copying training's. True = the trained rule.
+FIRST_MISS = False
 
 
 # ── play-by-play usage ────────────────────────────────────────────────────────────────────────────────────────────────────────────
@@ -134,6 +145,17 @@ def absence_rows(tch: pl.DataFrame, here: pl.DataFrame, gone: pl.DataFrame, w: i
         [pl.col(c).max() for c in ABS] + [pl.col("fill_in_for").drop_nulls().first()])
 
 
+def last_game(tch: pl.DataFrame, w: int) -> pl.DataFrame:
+    """(player_id, team): the men who touched the ball in their club's last game before week w -- the live side of
+    train_absence's "a row in his club's previous game". A man listed out who is missing from it has sat before: not absent."""
+    h = tch.filter(pl.col("week") < w)
+    if h.height == 0:
+        return pl.DataFrame(schema={"player_id": pl.Utf8, "team": pl.Utf8})
+    lw = h.group_by("team").agg(pl.col("week").max().alias("lw"))
+    return (h.join(lw, on="team").filter(pl.col("week") == pl.col("lw"))
+             .select(["player_id", "team"]).unique())
+
+
 # ── the number ───────────────────────────────────────────────────────────────────────────────────────────────────────────────────
 def _z(model: dict, d: pl.DataFrame) -> np.ndarray:
     cols = []
@@ -192,6 +214,8 @@ def score_week(tbl: pl.DataFrame, v2: dict, season: int, week: int, out_ids: set
     pos.update({r["player_id"]: r["position"] for r in tbl.select(["player_id", "position"]).iter_rows(named=True)})
     gone = use.filter(pl.col("player_id").is_in(list(out_ids))).with_columns(
         pl.col("player_id").replace_strict(pos, default=None, return_dtype=pl.Utf8).alias("position")).filter(pl.col("position").is_not_null())
+    if FIRST_MISS:
+        gone = gone.join(last_game(tch, week), on=["player_id", "team"], how="semi")
     here = d.select(["player_id", "team", "position"])
     ab = absence_rows(tch, here, gone.select(["player_id", "team", "position"]), week)
     d = d.join(ab.drop("fill_in_for", strict=False), on="player_id", how="left").with_columns([pl.col(c).fill_null(0.0) for c in ABS])
