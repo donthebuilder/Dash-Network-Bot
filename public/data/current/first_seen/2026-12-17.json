@@ -160,6 +160,76 @@
    "value": "Pyotr Kochetkov",
    "first_seen_utc": "2026-12-17T06:03:21Z",
    "mins_before_start": 1197
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892947",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "TB",
+   "what": "goalie",
+   "value": "Dennis Hildeby",
+   "first_seen_utc": "2026-12-17T17:55:54Z",
+   "mins_before_start": 364
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910130",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "IND",
+   "what": "starters",
+   "value": "Expected:Andrew Nembhard|Aaron Nesmith|Braden Smith|Pascal Siakam|Ivica Zubac",
+   "first_seen_utc": "2026-12-17T17:55:54Z",
+   "mins_before_start": 364
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910130",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "POR",
+   "what": "starters",
+   "value": "Expected:Jayson Kent|Toumani Camara|Ja Morant|Deni Avdija|Donovan Clingan",
+   "first_seen_utc": "2026-12-17T17:55:54Z",
+   "mins_before_start": 364
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910131",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "PHI",
+   "what": "starters",
+   "value": "Expected:VJ Edgecombe|Jaylen Brown|Tyrese Maxey|LeBron James|Joel Embiid",
+   "first_seen_utc": "2026-12-17T17:55:54Z",
+   "mins_before_start": 364
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910131",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "DAL",
+   "what": "starters",
+   "value": "Expected:Caleb Martin|Zaccharie Risacher|Cooper Flagg|Morez Johnson Jr.|Daniel Gafford",
+   "first_seen_utc": "2026-12-17T17:55:54Z",
+   "mins_before_start": 364
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910132",
+   "start_utc": "2026-12-18T02:00Z",
+   "team": "DEN",
+   "what": "starters",
+   "value": "Expected:Julian Strawther|Christian Braun|Jamal Murray|Cameron Johnson|Nikola Joki\u0107",
+   "first_seen_utc": "2026-12-17T17:55:54Z",
+   "mins_before_start": 484
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910132",
+   "start_utc": "2026-12-18T02:00Z",
+   "team": "ATL",
+   "what": "starters",
+   "value": "Expected:Nickeil Alexander-Walker|Dyson Daniels|Kingston Flemings|Luguentz Dort|Onyeka Okongwu",
+   "first_seen_utc": "2026-12-17T17:55:54Z",
+   "mins_before_start": 484
   }
  ]
 }
