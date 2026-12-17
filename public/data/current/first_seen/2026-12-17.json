@@ -1,0 +1,165 @@
+{
+ "day": "2026-12-17",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401892946",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "BOS",
+   "what": "goalie",
+   "value": "Jeremy Swayman",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892946",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "STL",
+   "what": "goalie",
+   "value": "Joel Hofer",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892947",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "TB",
+   "what": "goalie",
+   "value": "Andrei Vasilevskiy",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892947",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "CGY",
+   "what": "goalie",
+   "value": "Dustin Wolf",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892949",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "PIT",
+   "what": "goalie",
+   "value": "Sergei Murashov",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892949",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "LA",
+   "what": "goalie",
+   "value": "Darcy Kuemper",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892950",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "WSH",
+   "what": "goalie",
+   "value": "Logan Thompson",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892950",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "DET",
+   "what": "goalie",
+   "value": "Michal Postava",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892951",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "CBJ",
+   "what": "goalie",
+   "value": "Cam Talbot",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892951",
+   "start_utc": "2026-12-18T00:00Z",
+   "team": "SEA",
+   "what": "goalie",
+   "value": "Philipp Grubauer",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1077
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892948",
+   "start_utc": "2026-12-18T00:30Z",
+   "team": "NJ",
+   "what": "goalie",
+   "value": "Connor Hellebuyck",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1107
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892948",
+   "start_utc": "2026-12-18T00:30Z",
+   "team": "TOR",
+   "what": "goalie",
+   "value": "Anthony Stolarz",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1107
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892952",
+   "start_utc": "2026-12-18T01:00Z",
+   "team": "EDM",
+   "what": "goalie",
+   "value": "Devon Levi",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1137
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892952",
+   "start_utc": "2026-12-18T01:00Z",
+   "team": "DAL",
+   "what": "goalie",
+   "value": "Jake Oettinger",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1137
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892953",
+   "start_utc": "2026-12-18T02:00Z",
+   "team": "UTA",
+   "what": "goalie",
+   "value": "Karel Vejmelka",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1197
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892953",
+   "start_utc": "2026-12-18T02:00Z",
+   "team": "CAR",
+   "what": "goalie",
+   "value": "Pyotr Kochetkov",
+   "first_seen_utc": "2026-12-17T06:03:21Z",
+   "mins_before_start": 1197
+  }
+ ]
+}
