@@ -230,6 +230,26 @@
    "value": "Expected:Nickeil Alexander-Walker|Dyson Daniels|Kingston Flemings|Luguentz Dort|Onyeka Okongwu",
    "first_seen_utc": "2026-12-17T17:55:54Z",
    "mins_before_start": 484
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892952",
+   "start_utc": "2026-12-18T01:00Z",
+   "team": "DAL",
+   "what": "goalie",
+   "value": "Casey DeSmith",
+   "first_seen_utc": "2026-12-17T22:07:13Z",
+   "mins_before_start": 173
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892953",
+   "start_utc": "2026-12-18T02:00Z",
+   "team": "CAR",
+   "what": "goalie",
+   "value": "Brandon Bussi",
+   "first_seen_utc": "2026-12-17T22:07:13Z",
+   "mins_before_start": 233
   }
  ]
 }
