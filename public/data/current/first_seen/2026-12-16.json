@@ -380,6 +380,26 @@
    "value": "Expected:Isaiah Joe|Duncan Robinson|Daniss Jenkins|Ausar Thompson|Jalen Duren",
    "first_seen_utc": "2026-12-16T21:05:22Z",
    "mins_before_start": 175
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910128",
+   "start_utc": "2026-12-17T01:30Z",
+   "team": "HOU",
+   "what": "starters",
+   "value": "Confirmed:Amen Thompson|Kevin Durant|Fred VanVleet|Jabari Smith Jr.|Alperen Sengun",
+   "first_seen_utc": "2026-12-17T01:47:05Z",
+   "mins_before_start": -17
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910128",
+   "start_utc": "2026-12-17T01:30Z",
+   "team": "MIL",
+   "what": "starters",
+   "value": "Confirmed:Tyler Herro|Caris LeVert|Ryan Rollins|Pete Nance|Kel'el Ware",
+   "first_seen_utc": "2026-12-17T01:47:05Z",
+   "mins_before_start": -17
   }
  ]
 }
