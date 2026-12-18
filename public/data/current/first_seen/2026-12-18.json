@@ -160,6 +160,276 @@
    "value": "Ilya Sorokin",
    "first_seen_utc": "2026-12-18T05:33:37Z",
    "mins_before_start": 1286
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401891810",
+   "start_utc": "2026-12-18T18:00Z",
+   "team": "CHI",
+   "what": "goalie",
+   "value": "Drew Commesso",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 17
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892954",
+   "start_utc": "2026-12-19T00:30Z",
+   "team": "MTL",
+   "what": "goalie",
+   "value": "Jakub Dobes",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 407
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892959",
+   "start_utc": "2026-12-19T02:00Z",
+   "team": "CAR",
+   "what": "goalie",
+   "value": "Pyotr Kochetkov",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 497
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910133",
+   "start_utc": "2026-12-19T00:00Z",
+   "team": "CHA",
+   "what": "starters",
+   "value": "Expected:Grayson Allen|Brandon Miller|Dennis Schr\u00f6der|Naz Reid|Moussa Diabat\u00e9",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 377
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910133",
+   "start_utc": "2026-12-19T00:00Z",
+   "team": "OKC",
+   "what": "starters",
+   "value": "Expected:Jared McCain|Ajay Mitchell|Shai Gilgeous-Alexander|Aday Mara|Isaiah Hartenstein",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 377
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910135",
+   "start_utc": "2026-12-19T00:00Z",
+   "team": "WSH",
+   "what": "starters",
+   "value": "Expected:Kyshawn George|AJ Dybantsa|Trae Young|Anthony Davis|Alex Sarr",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 377
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910135",
+   "start_utc": "2026-12-19T00:00Z",
+   "team": "NY",
+   "what": "starters",
+   "value": "Expected:Josh Hart|Mikal Bridges|Jalen Brunson|OG Anunoby|Karl-Anthony Towns",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 377
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910139",
+   "start_utc": "2026-12-19T00:00Z",
+   "team": "TOR",
+   "what": "starters",
+   "value": "Expected:Ja'Kobe Walter|RJ Barrett|Immanuel Quickley|Allen Graves|Jakob Poeltl",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 377
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910139",
+   "start_utc": "2026-12-19T00:00Z",
+   "team": "GS",
+   "what": "starters",
+   "value": "Expected:Brandin Podziemski|Gui Santos|Stephen Curry|Yaxel Lendeborg|Draymond Green",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 377
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910136",
+   "start_utc": "2026-12-19T00:30Z",
+   "team": "BOS",
+   "what": "starters",
+   "value": "Expected:Jordan Walsh|Jayson Tatum|Derrick White|Paul George|Neemias Queta",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 407
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910136",
+   "start_utc": "2026-12-19T00:30Z",
+   "team": "UTAH",
+   "what": "starters",
+   "value": "Expected:Svi Mykhailiuk|Ace Bailey|Keyonte George|Lauri Markkanen|Jusuf Nurki\u0107",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 407
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910137",
+   "start_utc": "2026-12-19T00:30Z",
+   "team": "BKN",
+   "what": "starters",
+   "value": "Expected:Trey Murphy III|Danny Wolf|Mikel Brown Jr.|Julius Randle|Day'Ron Sharpe",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 407
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910137",
+   "start_utc": "2026-12-19T00:30Z",
+   "team": "ORL",
+   "what": "starters",
+   "value": "Expected:Desmond Bane|Tristan da Silva|Jalen Suggs|Wendell Carter Jr.|Goga Bitadze",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 407
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910138",
+   "start_utc": "2026-12-19T00:30Z",
+   "team": "DET",
+   "what": "starters",
+   "value": "Expected:Duncan Robinson|Ausar Thompson|Daniss Jenkins|John Collins|Jalen Duren",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 407
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910138",
+   "start_utc": "2026-12-19T00:30Z",
+   "team": "CLE",
+   "what": "starters",
+   "value": "Expected:Donovan Mitchell|Sam Merrill|James Harden|Evan Mobley|Jarrett Allen",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 407
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910134",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "MIA",
+   "what": "starters",
+   "value": "Expected:Klay Thompson|Pelle Larsson|Davion Mitchell|Giannis Antetokounmpo|Bam Adebayo",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910134",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "LAC",
+   "what": "starters",
+   "value": "Expected:Keaton Wagler|Brandon Ingram|Darius Garland|Max Strus|Brook Lopez",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910140",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "MEM",
+   "what": "starters",
+   "value": "Expected:Cedric Coward|Jaylen Wells|Cam Spencer|Kris Murray|Zach Edey",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910140",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "HOU",
+   "what": "starters",
+   "value": "Expected:Amen Thompson|Kevin Durant|Fred VanVleet|Jabari Smith Jr.|Alperen Sengun",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910141",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "MIL",
+   "what": "starters",
+   "value": "Expected:Tyler Herro|Caris LeVert|Ryan Rollins|Kyle Kuzma|Kel'el Ware",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910141",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "PHX",
+   "what": "starters",
+   "value": "Expected:Devin Booker|Dillon Brooks|Dejounte Murray|Miles Bridges|Khaman Maluach",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910142",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "MIN",
+   "what": "starters",
+   "value": "Expected:Ayo Dosunmu|Jonathan Kuminga|LaMelo Ball|Jaden McDaniels|Rudy Gobert",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910142",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "LAL",
+   "what": "starters",
+   "value": "Expected:Austin Reaves|Matisse Thybulle|Luka Don\u010di\u0107|Jake LaRavia|Walker Kessler",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910143",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "NO",
+   "what": "starters",
+   "value": "Expected:Jalen Green|Michael Porter Jr.|Jeremiah Fears|Zion Williamson|Yves Missi",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910143",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "SAC",
+   "what": "starters",
+   "value": "Expected:Zach LaVine|Leaky Black|Darius Acuff Jr.|De'Andre Hunter|Domantas Sabonis",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910144",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "SA",
+   "what": "starters",
+   "value": "Expected:Stephon Castle|Julian Champagnie|Dylan Harper|Devin Vassell|Victor Wembanyama",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910144",
+   "start_utc": "2026-12-19T01:00Z",
+   "team": "CHI",
+   "what": "starters",
+   "value": "Expected:Norman Powell|Isaac Okoro|Josh Giddey|Matas Buzelis|Jalen Smith",
+   "first_seen_utc": "2026-12-18T17:43:23Z",
+   "mins_before_start": 437
   }
  ]
 }
