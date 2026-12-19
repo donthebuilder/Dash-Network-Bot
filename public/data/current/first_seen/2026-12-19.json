@@ -290,6 +290,26 @@
    "value": "Expected:Austin Reaves|Matisse Thybulle|Luka Don\u010di\u0107|Jake LaRavia|Walker Kessler",
    "first_seen_utc": "2026-12-19T17:07:19Z",
    "mins_before_start": 533
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910147",
+   "start_utc": "2026-12-20T01:00Z",
+   "team": "CHI",
+   "what": "starters",
+   "value": "Expected:Norman Powell|Isaac Okoro|Josh Giddey|Matas Buzelis|Nic Claxton",
+   "first_seen_utc": "2026-12-19T20:16:22Z",
+   "mins_before_start": 284
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910148",
+   "start_utc": "2026-12-20T02:00Z",
+   "team": "LAL",
+   "what": "starters",
+   "value": "Expected:Austin Reaves|Matisse Thybulle|Collin Sexton|Jake LaRavia|Walker Kessler",
+   "first_seen_utc": "2026-12-19T20:16:22Z",
+   "mins_before_start": 344
   }
  ]
 }
