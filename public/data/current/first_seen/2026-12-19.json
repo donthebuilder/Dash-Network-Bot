@@ -310,6 +310,26 @@
    "value": "Expected:Austin Reaves|Matisse Thybulle|Collin Sexton|Jake LaRavia|Walker Kessler",
    "first_seen_utc": "2026-12-19T20:16:22Z",
    "mins_before_start": 344
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910145",
+   "start_utc": "2026-12-19T23:00Z",
+   "team": "CHA",
+   "what": "starters",
+   "value": "Confirmed:Brandon Miller|Grayson Allen|Coby White|Naz Reid|Moussa Diabat\u00e9",
+   "first_seen_utc": "2026-12-19T23:05:20Z",
+   "mins_before_start": -5
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910145",
+   "start_utc": "2026-12-19T23:00Z",
+   "team": "POR",
+   "what": "starters",
+   "value": "Confirmed:Deni Avdija|Toumani Camara|Ja Morant|Jayson Kent|Donovan Clingan",
+   "first_seen_utc": "2026-12-19T23:05:20Z",
+   "mins_before_start": -5
   }
  ]
 }
