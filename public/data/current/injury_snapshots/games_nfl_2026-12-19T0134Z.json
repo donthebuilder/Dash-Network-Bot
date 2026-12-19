@@ -1,0 +1,40 @@
+[
+ {
+  "sport": "nfl",
+  "game_id": "401873125",
+  "start_utc": "2026-12-19T22:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "PHI",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "SEA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SEA -11.5",
+  "total": 38.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873126",
+  "start_utc": "2026-12-20T01:20Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BUF",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "CHI",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BUF -3.5",
+  "total": 56.5
+ }
+]
