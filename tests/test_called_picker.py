@@ -83,6 +83,14 @@ def test_the_cap_never_leaves_the_ladder_short_when_men_are_there():
     assert [r["player_id"] for r in two] == ["A1", "B1"]
 
 
+def test_a_thin_man_never_takes_his_clubs_rung_from_its_solid_man():
+    # three clubs with a solid man, and club AAA also has a low-sample man with the best score on the slate (a short slate: a title weekend)
+    rows = [_row("A1", "AAA", 90), _row("AX", "AAA", 99, True), _row("B1", "BBB", 80), _row("C1", "CCC", 70), _row("D9", "DDD", 60, True)]
+    new = nfl_picks.build(rows, one_a_club=True)["TD"]["rungs"]
+    assert [r["player_id"] for r in new] == ["A1", "B1", "C1", "D9"], "AAA keeps its solid man; the thin man of a club with nobody else fills the ladder"
+    assert [r["low_sample"] for r in new] == [False, False, False, True]
+
+
 def test_the_shadow_ladder_takes_the_same_cap():
     rows = [_row("A1", "AAA", 90), _row("A2", "AAA", 85), _row("B1", "BBB", 80)]
     sc = {"A1": {"score": 90.0}, "A2": {"score": 85.0}, "B1": {"score": 80.0}}

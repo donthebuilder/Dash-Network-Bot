@@ -91,9 +91,15 @@ def _select(pool: list[dict], score_of, depth: int, one_a_club: bool = False) ->
     # ONE RUNG A CLUB A MARKET (the one picker, bots/called_picker.py, from week 16 of 2026): a club's best man holds its rung and the next man by
     # score takes the rung a second man would have held. Same order of preference as above: solid rows first, the thin ones only when the solid
     # rows cannot fill the ladder.
-    top = lambda use: called_picker.one_a_club(sorted(use, key=lambda r: -score_of(r)))[:depth]
-    first = top(solid)
-    return first if len(first) >= depth else top(pool)
+    rank = lambda use: called_picker.one_a_club(sorted(use, key=lambda r: -score_of(r)))
+    first = rank(solid)
+    if len(first) >= depth:
+        return first[:depth]
+    # Short of a full ladder (few clubs on the slate): the thin rows may fill it, but ONLY for clubs that have no solid man. A thin-sample man never takes his club's
+    # rung from its solid man (review 2026-12-19: the fallback used to re-rank the whole pool by score, so a low-sample man at 99 beat his club's solid man at 90).
+    have = {str(r.get("team") or "") for r in first}
+    thin = rank([r for r in pool if r.get("low_sample") and str(r.get("team") or "") not in have])
+    return sorted(first + thin, key=lambda r: -score_of(r))[:depth]
 
 
 def _playing(rows: list[dict], started_teams=None) -> list[dict]:
