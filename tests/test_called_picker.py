@@ -57,8 +57,8 @@ def _row(pid, team, td, low=False):
 
 
 def test_the_card_week_switch():
-    assert cp.CARD_FROM == (2026, 17) and cp.CARD_RULE == "card-one-a-club-v1"
-    assert not cp.card_one_a_club(2026, 16) and cp.card_one_a_club(2026, 17) and cp.card_one_a_club(2027, 1)
+    assert cp.CARD_FROM == (2026, 16) and cp.CARD_RULE == "card-one-a-club-v1"
+    assert not cp.card_one_a_club(2026, 15) and cp.card_one_a_club(2026, 16) and cp.card_one_a_club(2027, 1)
     assert not cp.card_one_a_club(None, None) and not cp.card_one_a_club("x", 3)
 
 

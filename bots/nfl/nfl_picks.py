@@ -88,7 +88,7 @@ def _select(pool: list[dict], score_of, depth: int, one_a_club: bool = False) ->
         use = solid if len(solid) >= depth else (
             solid + [r for r in pool if r.get("low_sample")])
         return sorted(use, key=lambda r: -score_of(r))[:depth]
-    # ONE RUNG A CLUB A MARKET (the one picker, bots/called_picker.py, from week 17 of 2026): a club's best man holds its rung and the next man by
+    # ONE RUNG A CLUB A MARKET (the one picker, bots/called_picker.py, from week 16 of 2026): a club's best man holds its rung and the next man by
     # score takes the rung a second man would have held. Same order of preference as above: solid rows first, the thin ones only when the solid
     # rows cannot fill the ladder.
     top = lambda use: called_picker.one_a_club(sorted(use, key=lambda r: -score_of(r)))[:depth]
@@ -137,7 +137,7 @@ def build(rows: list[dict], edges: dict | None = None, depth: int = DEPTH, start
     "the pick" separately will eventually name different players, and then
     nobody can tell which one is lying.
 
-    `one_a_club` (called_picker.card_one_a_club(season, week): True from week 17 of 2026): a club holds one rung in a market. The caller passes the
+    `one_a_club` (called_picker.card_one_a_club(season, week): True from week 16 of 2026): a club holds one rung in a market. The caller passes the
     week's own answer, so an older week rebuilds exactly as it was.
     """
     edges = edges or {}

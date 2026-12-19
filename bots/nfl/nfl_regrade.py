@@ -131,7 +131,7 @@ def lock_replay_card(current: Path, season: int, week: int, why: str) -> Path:
     nfl_results.grade() counts each player once per market. Nothing is
     re-scored; every score is one logged before that player's kickoff."""
     import nfl_picks
-    import called_picker   # an old week rebuilds under its own week's card rule (one rung a club from week 17 of 2026)
+    import called_picker   # an old week rebuilds under its own week's card rule (one rung a club from week 16 of 2026)
     ko = kickoffs(season, week)
     runs = _runs(current, season, week)
     if not runs:
@@ -170,7 +170,7 @@ def lock_replay_card(current: Path, season: int, week: int, why: str) -> Path:
 
 def rebuild_card(current: Path, season: int, week: int) -> Path:
     import nfl_picks
-    import called_picker   # an old week rebuilds under its own week's card rule (one rung a club from week 17 of 2026)
+    import called_picker   # an old week rebuilds under its own week's card rule (one rung a club from week 16 of 2026)
     ko = kickoffs(season, week)
     rows = pregame_rows(current, season, week, ko)
     if not rows:
