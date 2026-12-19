@@ -41,6 +41,7 @@ import sys
 from pathlib import Path as _Path
 sys.path.insert(0, str(_Path(__file__).resolve().parents[1]))
 import availability  # noqa: E402
+import called_picker  # noqa: E402
 
 DEPTH = 5
 
@@ -74,7 +75,7 @@ def _rung(r: dict, key: str, rank: int) -> dict:
     }
 
 
-def _select(pool: list[dict], score_of, depth: int) -> list[dict]:
+def _select(pool: list[dict], score_of, depth: int, one_a_club: bool = False) -> list[dict]:
     """The card's selection rule, shared by the published card and the shadow
     ladder so the two can only differ by the score they rank on.
 
@@ -83,9 +84,16 @@ def _select(pool: list[dict], score_of, depth: int) -> list[dict]:
     backfill rather than publish a short ladder, and let the flag ride so the
     site can show what it is."""
     solid = [r for r in pool if not r.get("low_sample")]
-    use = solid if len(solid) >= depth else (
-        solid + [r for r in pool if r.get("low_sample")])
-    return sorted(use, key=lambda r: -score_of(r))[:depth]
+    if not one_a_club:
+        use = solid if len(solid) >= depth else (
+            solid + [r for r in pool if r.get("low_sample")])
+        return sorted(use, key=lambda r: -score_of(r))[:depth]
+    # ONE RUNG A CLUB A MARKET (the one picker, bots/called_picker.py, from week 17 of 2026): a club's best man holds its rung and the next man by
+    # score takes the rung a second man would have held. Same order of preference as above: solid rows first, the thin ones only when the solid
+    # rows cannot fill the ladder.
+    top = lambda use: called_picker.one_a_club(sorted(use, key=lambda r: -score_of(r)))[:depth]
+    first = top(solid)
+    return first if len(first) >= depth else top(pool)
 
 
 def _playing(rows: list[dict], started_teams=None) -> list[dict]:
@@ -95,7 +103,7 @@ def _playing(rows: list[dict], started_teams=None) -> list[dict]:
     return [r for r in rows if not availability.unavailable(r, started=r.get("team") in started)]
 
 
-def shadow_ladder(rows: list[dict], shadow_scores: dict, depth: int = DEPTH, started_teams=None) -> list[dict]:
+def shadow_ladder(rows: list[dict], shadow_scores: dict, depth: int = DEPTH, started_teams=None, one_a_club: bool = False) -> list[dict]:
     """Top-`depth` rungs by a SHADOW model's score (nfl_scoring.SHADOW_MODELS),
     for the prediction log only -- never the card. `shadow_scores` is
     {player_id: {"score": float, ...}} from nfl_bot.score_shadow(). Same pool
@@ -104,7 +112,7 @@ def shadow_ladder(rows: list[dict], shadow_scores: dict, depth: int = DEPTH, sta
     generated before each player's kickoff, exactly like the real card."""
     pool = [r for r in _playing(rows, started_teams)
             if isinstance((shadow_scores.get(str(r.get("player_id"))) or {}).get("score"), (int, float))]
-    use = _select(pool, lambda r: float(shadow_scores[str(r["player_id"])]["score"]), depth)
+    use = _select(pool, lambda r: float(shadow_scores[str(r["player_id"])]["score"]), depth, one_a_club)
     return [{
         "rank": i + 1,
         "player_id": r.get("player_id"),
@@ -120,7 +128,7 @@ def shadow_ladder(rows: list[dict], shadow_scores: dict, depth: int = DEPTH, sta
     } for i, r in enumerate(use)]
 
 
-def build(rows: list[dict], edges: dict | None = None, depth: int = DEPTH, started_teams=None) -> dict:
+def build(rows: list[dict], edges: dict | None = None, depth: int = DEPTH, started_teams=None, one_a_club: bool = False) -> dict:
     """{market_key: {label, bar, positions, edge, rungs:[...]}}
 
     `rows` are the finished payload rows — the SAME objects the Boards tab
@@ -128,6 +136,9 @@ def build(rows: list[dict], edges: dict | None = None, depth: int = DEPTH, start
     deliberate: the MLB side learned the hard way that two surfaces computing
     "the pick" separately will eventually name different players, and then
     nobody can tell which one is lying.
+
+    `one_a_club` (called_picker.card_one_a_club(season, week): True from week 17 of 2026): a club holds one rung in a market. The caller passes the
+    week's own answer, so an older week rebuilds exactly as it was.
     """
     edges = edges or {}
     out: dict = {}
@@ -138,7 +149,7 @@ def build(rows: list[dict], edges: dict | None = None, depth: int = DEPTH, start
         if not pool:
             continue
 
-        use = _select(pool, lambda r: float(r["scores"][key]), depth)
+        use = _select(pool, lambda r: float(r["scores"][key]), depth, one_a_club)
 
         out[key] = {
             "key": key,

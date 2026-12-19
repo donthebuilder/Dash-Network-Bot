@@ -131,6 +131,7 @@ def lock_replay_card(current: Path, season: int, week: int, why: str) -> Path:
     nfl_results.grade() counts each player once per market. Nothing is
     re-scored; every score is one logged before that player's kickoff."""
     import nfl_picks
+    import called_picker   # an old week rebuilds under its own week's card rule (one rung a club from week 17 of 2026)
     ko = kickoffs(season, week)
     runs = _runs(current, season, week)
     if not runs:
@@ -139,7 +140,7 @@ def lock_replay_card(current: Path, season: int, week: int, why: str) -> Path:
     meta: dict[str, dict] = {}
     started = lambda team, now: team in ko and now >= ko[team]
     for gen, rows in runs:
-        card = nfl_picks.build(_run_players(rows))
+        card = nfl_picks.build(_run_players(rows), one_a_club=called_picker.card_one_a_club(season, week))
         for mk, blk in card.items():
             meta.setdefault(mk, {k: v for k, v in blk.items() if k != "rungs"})
             for i, rung in enumerate(blk.get("rungs") or []):
@@ -169,11 +170,12 @@ def lock_replay_card(current: Path, season: int, week: int, why: str) -> Path:
 
 def rebuild_card(current: Path, season: int, week: int) -> Path:
     import nfl_picks
+    import called_picker   # an old week rebuilds under its own week's card rule (one rung a club from week 17 of 2026)
     ko = kickoffs(season, week)
     rows = pregame_rows(current, season, week, ko)
     if not rows:
         raise SystemExit(f"no pregame log rows for {season} week {week} -- nothing rebuilt")
-    card = nfl_picks.build(rows)
+    card = nfl_picks.build(rows, one_a_club=called_picker.card_one_a_club(season, week))
     out = current / f"nfl_picks_{season}_w{week:02d}.json"
     out.write_text(json.dumps({
         "season": season, "week": week, "card": card,

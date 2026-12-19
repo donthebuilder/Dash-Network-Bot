@@ -1325,11 +1325,13 @@ def build_nfl_prediction_log_lines(run_meta: dict, players: list[dict],
     it saw before. With shadow=None the output is identical to before."""
     header = dict(run_meta)
     shadow = shadow or {}
+    import called_picker
+    _one_a_club = called_picker.card_one_a_club(run_meta.get("season"), run_meta.get("week"))   # the shadow ladder takes the card's own rule for its week
     if shadow:
         header["shadow"] = {
             mk: {"model_version": blk.get("model_version"), "of_record": False,
                  "weights": blk.get("weights"), "dropped": blk.get("dropped"),
-                 "card": nfl_picks.shadow_ladder(players, blk.get("scores") or {})}
+                 "card": nfl_picks.shadow_ladder(players, blk.get("scores") or {}, one_a_club=_one_a_club)}
             for mk, blk in shadow.items()
         }
     lines: list[dict] = [header]
@@ -1922,7 +1924,10 @@ def main() -> int:
     # a questionable man whose game is on or done may be playing (bots/availability.py); only a not-yet-started game keeps him off the card
     import availability
     _started = availability.started_teams(payload.get("games") or [])
-    card = nfl_picks.build(payload["players"], edges=edges, depth=nfl_picks.DEPTH, started_teams=_started)
+    # THE ONE PICKER (bots/called_picker.py): from week 17 of 2026 a club holds one rung in a market; the card says which rule built it
+    import called_picker
+    card = nfl_picks.build(payload["players"], edges=edges, depth=nfl_picks.DEPTH, started_teams=_started,
+                           one_a_club=called_picker.card_one_a_club(a.season, a.week))
     picks_body = json.dumps({
         # a.season / a.week / a.mode — NOT bare names. Those are locals of
         # build_payload; here they were NameErrors, and the very first live run
@@ -1934,6 +1939,7 @@ def main() -> int:
         "built_at": payload["built_at"],
         "built_at_human": payload["built_at_human"],
         "depth": nfl_picks.DEPTH,
+        "card_rule": called_picker.CARD_RULE if called_picker.card_one_a_club(a.season, a.week) else None,
         "label": payload["label"],
         # WHAT BUILT THIS CARD (2026-10-16). The week's results grade this very
         # card, so the version of record rides on it and the grader copies it
