@@ -1,0 +1,158 @@
+name: MLB tier state (daily)
+
+# THE DAILY RUN OF BASEBALL'S WHOLE-BOARD TIER STATE (2026-12-19, Donovan: "Build workflow"). bots/mlb_tier_inputs.py builds the twelve pregame inputs the
+# tiers read from ONE small gzip state a season; this adds yesterday's games to it each morning and publishes it, so the slate job (today.yml) can read inputs
+# that are through the day before. WHAT IT DOES, in order: (1) harvest the day's batted balls if bbe-history does not hold them yet (hr-v3-shadow.yml does
+# it at 15:20 UTC, too late for a morning slate; the harvest skips a day already on disk and the later run rewrites the same rows), (2) bots/mlb_tier_daily.py:
+# no state for the season = SEED it (a cold start, opening week), state behind = ADVANCE it day by day, state already through the day = skip, then read the
+# file back and prove it, (3) push the state (and the day's batted balls) to the bbe-history branch under public/data/current/mlb_tiers/.
+#
+# NOTHING READS THE STATE UNLESS MLB_TIER_PICKS=on (a repo variable the slate job passes to bots/mlb_dashboard.py): this workflow can run for weeks with no
+# effect on a pick. It changes no pick, no score and no record.
+#
+# SAFETY: a day is added only once EVERY game of it is final (a run that is too early fails red and the second slot adds it); a failed run publishes nothing;
+# the state file is replaced as a whole, never edited; the slate job refuses a state that is not through the day before its slate (bots/mlb_tier_daily.py
+# --fresh-for) and names nobody then.
+# GROWTH: a daily state commit is about 0.3 MB (it does not delta), so about 60 MB a season on bbe-history. Undo = delete this file; the state already
+# written stays on the branch and a new season is a new file.
+#
+# TIMES: 10:41 UTC = 3:41am Phoenix, after the latest West-coast last out (08:45 UTC worst case measured for an 18-inning game); the second slot is
+# runner-acquisition insurance and a no-op when the first one finished. "Yesterday" is the PHOENIX date, like every MLB workflow here.
+on:
+  workflow_dispatch:
+    # OFF FOR THE MLB OFFSEASON, like every MLB workflow (2026-11-20). RE-ENABLE for spring training (late Feb 2027) with the others: uncomment the schedule
+    # block below, then run it ONCE BY HAND with mode=seed and day=<the day before opening day> to build the first state (a few minutes).
+    inputs:
+      day:
+        description: 'Game day to add (YYYY-MM-DD, default: yesterday, Phoenix date)'
+        required: false
+      mode:
+        description: 'auto (seed when there is no state, else advance), seed, or advance'
+        required: false
+        default: 'auto'
+      scheduled:
+        description: 'set by the dispatcher on a backed-up scheduled slot: the offseason guard still applies'
+        required: false
+  # schedule:
+    #- cron: '41 10 * * *'    # 3:41am Phoenix
+    #- cron: '41 11 * * *'    # backup an hour later (a no-op when the first finished)
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mlb-tier-state
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    # OFFSEASON GUARD (bots/mlb_season_guard.py): no MLB game from 1 day back to 1 ahead -> skip. A hand-started run always goes; an unreadable schedule fails OPEN.
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      active: ${{ steps.g.outputs.active }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bots/mlb_season_guard.py
+          sparse-checkout-cone-mode: false
+      - id: g
+        run: python3 bots/mlb_season_guard.py --back 1 --ahead 1
+
+  state:
+    needs: [guard]
+    if: ${{ needs.guard.outputs.active == 'true' || (github.event_name == 'workflow_dispatch' && github.event.inputs.scheduled != 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+
+      - name: Install deps
+        run: pip install -r bots/requirements.txt
+
+      - name: Dates
+        id: d
+        run: |
+          DAY="${{ inputs.day }}"
+          [ -n "$DAY" ] || DAY="$(TZ=America/Phoenix date -d yesterday +%F)"
+          echo "day=$DAY" >> "$GITHUB_OUTPUT"
+          echo "year=${DAY:0:4}" >> "$GITHUB_OUTPUT"
+
+      # The branch is ~1.5 GB and most of it is bbe_history/ (known-issues #107): download only what this run reads. A state that exists needs the last two
+      # weeks of batted-ball files (a run that missed days fills them in order); a missing state or mode=seed is the cold start and reads every batted ball
+      # since 2024. A gap of more than 14 days is a reseed (mode=seed), never a quiet hole.
+      - name: Checkout the bbe-history branch (read/write, only what this run reads)
+        env:
+          DAY: ${{ steps.d.outputs.day }}
+          YEAR: ${{ steps.d.outputs.year }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -euo pipefail
+          git config --global user.name  "moonshot-bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch bbe-history \
+            "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" _data
+          STATE="public/data/current/mlb_tiers/state_${YEAR}.json.gz"
+          if [ "${MODE:-auto}" != "seed" ] && git -C _data ls-tree --name-only HEAD -- "$STATE" | grep -q .; then
+            pats=("/$STATE")
+            for i in $(seq 0 14); do pats+=("/public/data/current/bbe_history/bbe_$(date -u -d "$DAY - $i day" +%F).jsonl"); done
+            echo "state exists: reading it and the last 15 batted-ball days"
+          else
+            pats=("/public/data/current/mlb_tiers/" "/public/data/current/bbe_history/bbe_*.jsonl")
+            echo "no state for $YEAR (or mode=seed): the cold start reads every batted-ball file"
+          fi
+          git -C _data sparse-checkout set --no-cone "${pats[@]}"
+          mkdir -p _data/public/data/current/bbe_history _data/public/data/current/mlb_tiers
+
+      - name: Restore the statsapi cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/tiercache
+          key: mlb-tier-cache-${{ github.run_id }}
+          restore-keys: |
+            mlb-tier-cache-
+
+      - name: 1 · harvest the day's batted balls (skips a day already on disk)
+        run: |
+          python bots/backfill_bbe_history.py harvest \
+            --start "${{ steps.d.outputs.day }}" --end "${{ steps.d.outputs.day }}" \
+            --out-dir _data/public/data/current/bbe_history
+
+      - name: 2 · seed or advance the state, then read it back
+        id: run
+        run: |
+          python bots/mlb_tier_daily.py \
+            --day "${{ steps.d.outputs.day }}" --mode "${{ inputs.mode || 'auto' }}" \
+            --root _data/public/data/current/mlb_tiers \
+            --bbe-dir _data/public/data/current/bbe_history \
+            --cache-dir "${{ runner.temp }}/tiercache"
+
+      - name: Save the statsapi cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/tiercache
+          key: mlb-tier-cache-${{ github.run_id }}
+
+      - name: 3 · publish the state to the bbe-history branch
+        if: ${{ steps.run.outputs.changed == 'true' }}
+        working-directory: _data
+        run: |
+          set -euo pipefail
+          git add --sparse "public/data/current/mlb_tiers/state_${{ steps.d.outputs.year }}.json.gz"
+          F="public/data/current/bbe_history/bbe_${{ steps.d.outputs.day }}.jsonl"
+          [ -e "$F" ] && git add --sparse "$F"
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -qm "mlb tier state through ${{ steps.d.outputs.day }} ($(date -u +%FT%H%MZ))"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin bbe-history && git push -q origin HEAD:bbe-history && exit 0; echo "push race, retry $i"; sleep $((i * 5)); done
+          echo "::error::could not push the tier state"; exit 1

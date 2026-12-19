@@ -182,10 +182,32 @@ jobs:
       # including pulling confirmed lineups inline -- which is why the old
       # standalone "Check lineups" step is gone. Nothing consumed the
       # lineups.json it produced.
+      # THE BASEBALL TIER STATE (2026-12-19, .github/workflows/mlb-tier-state.yml keeps it through yesterday on bbe-history). Only when the repo variable
+      # MLB_TIER_PICKS is "on" (the whole-board tier picks, bots/mlb_dashboard.py build_team_lane_role_map; OFF by default and nothing reads the state without
+      # it). A state that is missing, unreadable or not through the day before the slate is NOT used: the file is removed and the tier picks name nobody this
+      # run (a read that fails names nobody, never the old map). continue-on-error: this step must never stop the slate.
+      - name: Fetch the baseball tier state (only when MLB_TIER_PICKS=on)
+        if: ${{ vars.MLB_TIER_PICKS == 'on' }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          Y="$(TZ=America/Phoenix date +%Y)"; D="$(TZ=America/Phoenix date +%F)"
+          mkdir -p public/data/current/mlb_tiers
+          F="public/data/current/mlb_tiers/state_${Y}.json.gz"
+          if curl -fsSL -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+               "https://api.github.com/repos/${{ github.repository }}/contents/${F}?ref=bbe-history" -o "$F"; then
+            python bots/mlb_tier_daily.py --fresh-for "$D" --root public/data/current/mlb_tiers || { echo "::warning::tier state not fresh: the tier picks name nobody this run"; rm -f "$F"; }
+          else
+            echo "::warning::no tier state on bbe-history: the tier picks name nobody this run"; rm -f "$F"
+          fi
+
       - name: Run scoring bot (today)
         env:
           # Optional: slate-board Discord posts when picks change (silent without it)
           DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          # the whole-board tier picks (bots/mlb_dashboard.py): off unless the repo variable is "on"; the state is the file the step above fetched
+          MLB_TIER_PICKS: ${{ vars.MLB_TIER_PICKS }}
         # THE RUN LOG IS PUBLIC (2026-11-29, the site's leak review): this script prints the whole sheet (Top Pick, HR Pick, the top 30)
         # and the sheet file itself is sealed. Its standard output goes to a file on the runner; errors still print.
         run: |
