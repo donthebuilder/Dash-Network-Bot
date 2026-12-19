@@ -23,6 +23,13 @@
         { "id": "TEST_c", "team": "BBB", "game": "g1", "lane": "POINTS" },
         { "id": "TEST_d", "team": "AAA", "game": "g1", "lane": "GOAL" }
       ], "expect": ["TEST_a|POINTS", "TEST_a|ASSISTS", "TEST_c|POINTS", "TEST_d|GOAL"] },
+    { "id": "nhl-two-plus-points-is-its-own-lane", "sport": "nhl", "entries": [
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "POINTS" },
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "2+ POINTS" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "2+ POINTS" },
+        { "id": "TEST_c", "team": "BBB", "game": "g1", "lane": "2+ POINTS" },
+        { "id": "TEST_d", "team": "BBB", "game": "g1", "lane": "POINTS" }
+      ], "expect": ["TEST_a|POINTS", "TEST_a|2+ POINTS", "TEST_c|2+ POINTS", "TEST_d|POINTS"] },
     { "id": "nba-four-lanes", "sport": "nba", "entries": [
         { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "DD" },
         { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "DD" },
