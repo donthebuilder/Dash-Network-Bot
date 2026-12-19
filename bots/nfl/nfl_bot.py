@@ -1924,7 +1924,7 @@ def main() -> int:
     # a questionable man whose game is on or done may be playing (bots/availability.py); only a not-yet-started game keeps him off the card
     import availability
     _started = availability.started_teams(payload.get("games") or [])
-    # THE ONE PICKER (bots/called_picker.py): from week 17 of 2026 a club holds one rung in a market; the card says which rule built it
+    # THE ONE PICKER (bots/called_picker.py): from week 16 of 2026 a club holds one rung in a market; the card says which rule built it
     import called_picker
     card = nfl_picks.build(payload["players"], edges=edges, depth=nfl_picks.DEPTH, started_teams=_started,
                            one_a_club=called_picker.card_one_a_club(a.season, a.week))

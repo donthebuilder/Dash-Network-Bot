@@ -10,7 +10,7 @@ same sitting, the site first.
 
 WHERE THE BOT CALLS A MAN, AND WHAT EACH PLACE DOES:
   football game calls   bots/nfl/nfl_game_calls.py: already one man a club (TOP / TD), score floor 67.5.
-  football pick card    bots/nfl/nfl_picks.py: a five-rung ladder a market across the slate. FROM WEEK 17 OF 2026 a club holds ONE rung in a market
+  football pick card    bots/nfl/nfl_picks.py: a five-rung ladder a market across the slate. FROM WEEK 16 OF 2026 a club holds ONE rung in a market
                         (CARD_RULE below); the next man by score takes the rung a club's second man would have held. Earlier weeks build and
                         rebuild exactly as they were (card_one_a_club).
   hockey, basketball    the bot calls nobody: nhl_live / nba_live publish numbers only; the site's tiers and gates pick the called men.
@@ -40,7 +40,7 @@ MLB_ROLE_LANE = {"TOP": "HR", "HR": "HR", "HIT": "HIT", "HRR": "HRR", "CONTACT":
 
 # THE FOOTBALL PICK CARD: one rung a club a market, from this season and week on
 CARD_RULE = "card-one-a-club-v1"
-CARD_FROM = (2026, 17)
+CARD_FROM = (2026, 16)   # the games of Dec 24 on; first set to 17 on the wrong belief that 16 was the live week (the live week on 12-18 was 15)
 
 
 def _txt(v) -> str:
