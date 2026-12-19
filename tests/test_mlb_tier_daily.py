@@ -4,15 +4,12 @@ The decision (seed / advance / skip) and the read-back proof run on the same TES
 data). The workflow files are read as text and held to the wiring the bot needs: the state lands where mlb_dashboard.py looks for it, a failed run publishes
 nothing, the slate job refuses a stale state, and nothing reads the state unless MLB_TIER_PICKS is on.
 """
-import gzip
-import json
 import os
 import re
 import sys
 import tempfile
 from pathlib import Path
 
-import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "bots"))
@@ -155,52 +152,48 @@ def test_the_slate_check_wants_the_state_through_the_day_before():
         assert daily.main(["--fresh-for", "2027-04-05", "--root", root]) == 1
 
 
-# ── the workflow files ──
+# ── the workflow files (read as text: the CI image has no YAML parser) ──
 
-def load(rel):
-    text = (ROOT / rel).read_text()
-    return text, yaml.safe_load(text)
+def text_of(rel):
+    return (ROOT / rel).read_text()
+
+
+def step_block(text, name_start):
+    """The text of one step: from its `- name: <name_start...>` line to the next `- name:` / `- uses:` at the same indent."""
+    m = re.search(r"^( +)- (?:name|uses): " + re.escape(name_start) + r".*?(?=^\1- (?:name|uses):|\Z)", text, re.M | re.S)
+    assert m, name_start
+    return m.group(0)
 
 
 def test_the_state_workflow_is_wired_the_way_the_bot_reads_it():
-    text, wf = load(".github/workflows/mlb-tier-state.yml")
-    on = wf.get("on", wf.get(True))
-    assert "workflow_dispatch" in on and "schedule" not in on, "off for the offseason: the schedule block is commented until spring"
+    text = text_of(".github/workflows/mlb-tier-state.yml")
+    assert re.search(r"^on:\n  workflow_dispatch:", text, re.M)
+    assert not re.search(r"^  schedule:", text, re.M), "off for the offseason: the schedule block is commented until spring"
     assert re.search(r"^  # schedule:\n\s*#- cron: '41 10 \* \* \*'", text, re.M), "the commented slots must stay written down"
-    steps = wf["jobs"]["state"]["steps"]
-    runs = "\n".join(s.get("run", "") for s in steps)
-    assert "mlb_tier_daily.py" in runs and "backfill_bbe_history.py harvest" in runs
-    assert wf["jobs"]["state"]["needs"] == ["guard"] and "mlb_season_guard.py" in json.dumps(wf["jobs"]["guard"])
-    # the publish step: only on a change, only the state and the day's batted balls, to the bbe-history branch, and the run fails when the push never lands
-    pub = [s for s in steps if s.get("name", "").startswith("3 ·")][0]
-    assert pub["if"].strip("${} ") == "steps.run.outputs.changed == 'true'"
-    assert "git add --sparse" in pub["run"] and "HEAD:bbe-history" in pub["run"] and "exit 1" in pub["run"]
+    assert "mlb_season_guard.py" in text and "needs: [guard]" in text
+    assert "mlb_tier_daily.py" in text and "backfill_bbe_history.py harvest" in text
+    pub = step_block(text, "3 · publish the state")
+    assert "steps.run.outputs.changed == 'true'" in pub
+    assert "git add --sparse" in pub and "HEAD:bbe-history" in pub and "exit 1" in pub
     assert "git add -A" not in text and "git add ." not in text
-    # the file lands where mlb_dashboard.py reads it from
     assert "public/data/current/mlb_tiers" in text
-    dash = (ROOT / "bots" / "mlb_dashboard.py").read_text()
+    dash = text_of("bots/mlb_dashboard.py")
     assert 'os.path.join("public", "data", "current", "mlb_tiers", f"state_{str(day)[:4]}.json.gz")' in dash
     assert "state_${{ steps.d.outputs.year }}.json.gz" in text
-    assert wf["concurrency"]["cancel-in-progress"] is False
+    assert re.search(r"concurrency:\n  group: mlb-tier-state\n  cancel-in-progress: false", text)
 
 
 def test_the_slate_job_fetches_only_when_on_and_refuses_a_stale_state():
-    text, wf = load(".github/workflows/today.yml")
-    steps = wf["jobs"][list(wf["jobs"])[0]]["steps"] if len(wf["jobs"]) == 1 else None
-    if steps is None:
-        steps = [s for j in wf["jobs"].values() for s in j.get("steps", []) if "Fetch the baseball tier state" in s.get("name", "")]
-    fetch = [s for s in steps if s.get("name", "").startswith("Fetch the baseball tier state")]
-    assert len(fetch) == 1
-    s = fetch[0]
-    assert "MLB_TIER_PICKS == 'on'" in s["if"] and s.get("continue-on-error") is True
-    assert "--fresh-for" in s["run"] and "rm -f" in s["run"] and "ref=bbe-history" in s["run"]
-    run_step = [x for j in wf["jobs"].values() for x in j.get("steps", []) if x.get("name") == "Run scoring bot (today)"][0]
-    assert "vars.MLB_TIER_PICKS" in run_step["env"]["MLB_TIER_PICKS"]
-    order = [x.get("name") for j in wf["jobs"].values() for x in j.get("steps", [])]
-    assert order.index(s["name"]) < order.index("Run scoring bot (today)")
+    text = text_of(".github/workflows/today.yml")
+    fetch = step_block(text, "Fetch the baseball tier state")
+    assert "if: ${{ vars.MLB_TIER_PICKS == 'on' }}" in fetch and "continue-on-error: true" in fetch
+    assert "--fresh-for" in fetch and "rm -f" in fetch and "ref=bbe-history" in fetch
+    run = step_block(text, "Run scoring bot (today)")
+    assert "MLB_TIER_PICKS: ${{ vars.MLB_TIER_PICKS }}" in run
+    assert text.index("Fetch the baseball tier state") < text.index("name: Run scoring bot (today)")
 
 
 def test_the_seed_job_reads_every_batted_ball_and_a_normal_morning_reads_two_weeks():
-    text, _ = load(".github/workflows/mlb-tier-state.yml")
+    text = text_of(".github/workflows/mlb-tier-state.yml")
     assert "bbe_*.jsonl" in text and "seq 0 14" in text, "cold start = every file since 2024; a normal morning = the last 15 days"
     assert daily.SEED_FIRST_YEAR == 2024
