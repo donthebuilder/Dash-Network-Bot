@@ -1,0 +1,69 @@
+{
+  "_about": "THE ONE PICKER, the shared case table. BYTE-IDENTICAL in the site repo (scripts/fixtures/picker-cases.json, run by scripts/check-picker-cases.mjs) and the bot repo (tests/fixtures/picker_cases.json, run by tests/test_called_picker.py); the sha256 is pinned in both. Each repo runs every case through its OWN code: the switch date, the lane folds, and one called pick a team a lane (the first row of each game + team + lane stays, in the order given). A case changes in both repos in the same sitting, the site first. Every name here is TEST data.",
+  "version": 1,
+  "rule": "called-picker-v1",
+  "from": "2026-12-19",
+  "folds": {
+    "nhl": {},
+    "nba": {},
+    "nfl": { "Anytime TD": "TD", "TD game call": "TD", "TOP game call": "TD" },
+    "mlb": { "TOP HR": "HR", "HIT 1+": "HIT", "H+R+RBI 2+": "HRR", "TB 2+": "TB" }
+  },
+  "days": [
+    { "day": "2026-12-18", "on": false },
+    { "day": "2026-12-19", "on": true },
+    { "day": "2027-03-25", "on": true },
+    { "day": null, "on": false }
+  ],
+  "cases": [
+    { "id": "nhl-one-a-team-a-lane", "sport": "nhl", "entries": [
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "POINTS" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "POINTS" },
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "ASSISTS" },
+        { "id": "TEST_c", "team": "BBB", "game": "g1", "lane": "POINTS" },
+        { "id": "TEST_d", "team": "AAA", "game": "g1", "lane": "GOAL" }
+      ], "expect": ["TEST_a|POINTS", "TEST_a|ASSISTS", "TEST_c|POINTS", "TEST_d|GOAL"] },
+    { "id": "nba-four-lanes", "sport": "nba", "entries": [
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "DD" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "DD" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "R+A 12+" },
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "PRA 35+" },
+        { "id": "TEST_c", "team": "AAA", "game": "g1", "lane": "REB 10+" },
+        { "id": "TEST_d", "team": "AAA", "game": "g1", "lane": "REB 10+" }
+      ], "expect": ["TEST_a|DD", "TEST_b|R+A 12+", "TEST_a|PRA 35+", "TEST_c|REB 10+"] },
+    { "id": "nfl-touchdown-words-are-one-lane", "sport": "nfl", "entries": [
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "TOP game call" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "Anytime TD" },
+        { "id": "TEST_c", "team": "BBB", "game": "g1", "lane": "TD game call" },
+        { "id": "TEST_d", "team": "BBB", "game": "g1", "lane": "Anytime TD" }
+      ], "expect": ["TEST_a|TD", "TEST_c|TD"] },
+    { "id": "nfl-card-lane-one-a-club", "sport": "nfl", "entries": [
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "Receiving yards" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "Receiving yards" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "Receptions" },
+        { "id": "TEST_c", "team": "CCC", "game": "g2", "lane": "Receiving yards" }
+      ], "expect": ["TEST_a|Receiving yards", "TEST_b|Receptions", "TEST_c|Receiving yards"] },
+    { "id": "mlb-top-and-hr-are-one-home-run-lane", "sport": "mlb", "entries": [
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "TOP HR" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "HR" },
+        { "id": "TEST_c", "team": "BBB", "game": "g1", "lane": "HR" }
+      ], "expect": ["TEST_a|HR", "TEST_c|HR"] },
+    { "id": "mlb-hit-hrr-tb-one-a-team", "sport": "mlb", "entries": [
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "HIT 1+" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "HIT 1+" },
+        { "id": "TEST_c", "team": "BBB", "game": "g1", "lane": "HIT 1+" },
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "H+R+RBI 2+" },
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "TB 2+" },
+        { "id": "TEST_d", "team": "AAA", "game": "g1", "lane": "TB 2+" }
+      ], "expect": ["TEST_a|HIT", "TEST_c|HIT", "TEST_a|HRR", "TEST_a|TB"] },
+    { "id": "mlb-doubleheader-is-two-games", "sport": "mlb", "entries": [
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "HR" },
+        { "id": "TEST_b", "team": "AAA", "game": "g2", "lane": "HR" }
+      ], "expect": ["TEST_a|HR", "TEST_b|HR"] },
+    { "id": "a-row-with-no-id-or-lane-is-never-a-pick", "sport": "nhl", "entries": [
+        { "id": null, "team": "AAA", "game": "g1", "lane": "GOAL" },
+        { "id": "TEST_a", "team": "AAA", "game": "g1", "lane": "" },
+        { "id": "TEST_b", "team": "AAA", "game": "g1", "lane": "GOAL" }
+      ], "expect": ["TEST_b|GOAL"] }
+  ]
+}
