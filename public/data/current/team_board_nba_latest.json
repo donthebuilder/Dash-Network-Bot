@@ -1,0 +1,89 @@
+{
+ "date": "2026-12-13",
+ "games": [
+  {
+   "espn_id": "401910098",
+   "home": "BKN",
+   "away": "BOS",
+   "start": "2026-12-13T20:00Z",
+   "status": "Scheduled",
+   "model_spread_home": 12.0,
+   "model_p_home": 0.1997,
+   "book_spread_home": 8.5,
+   "book_total": 213.5,
+   "gap_pts": 3.5,
+   "history_games": 269,
+   "model_version": "nba_team_v1"
+  },
+  {
+   "espn_id": "401910099",
+   "home": "OKC",
+   "away": "TOR",
+   "start": "2026-12-13T20:30Z",
+   "status": "Scheduled",
+   "model_spread_home": -4.2,
+   "model_p_home": 0.6154,
+   "book_spread_home": -4.5,
+   "book_total": 222.5,
+   "gap_pts": 0.3,
+   "history_games": 269,
+   "model_version": "nba_team_v1"
+  },
+  {
+   "espn_id": "401910100",
+   "home": "IND",
+   "away": "DET",
+   "start": "2026-12-13T22:00Z",
+   "status": "Scheduled",
+   "model_spread_home": 7.7,
+   "model_p_home": 0.2949,
+   "book_spread_home": -1.5,
+   "book_total": 218.5,
+   "gap_pts": 9.2,
+   "history_games": 269,
+   "model_version": "nba_team_v1"
+  },
+  {
+   "espn_id": "401910101",
+   "home": "CHI",
+   "away": "HOU",
+   "start": "2026-12-13T23:00Z",
+   "status": "Scheduled",
+   "model_spread_home": 8.6,
+   "model_p_home": 0.2728,
+   "book_spread_home": 10.5,
+   "book_total": 226.5,
+   "gap_pts": -1.9,
+   "history_games": 269,
+   "model_version": "nba_team_v1"
+  },
+  {
+   "espn_id": "401910102",
+   "home": "SA",
+   "away": "LAC",
+   "start": "2026-12-14T00:00Z",
+   "status": "Scheduled",
+   "model_spread_home": -13.3,
+   "model_p_home": 0.8256,
+   "book_spread_home": -7.5,
+   "book_total": 220.5,
+   "gap_pts": -5.8,
+   "history_games": 269,
+   "model_version": "nba_team_v1"
+  },
+  {
+   "espn_id": "401910103",
+   "home": "SAC",
+   "away": "NO",
+   "start": "2026-12-14T02:00Z",
+   "status": "Scheduled",
+   "model_spread_home": 1.8,
+   "model_p_home": 0.4502,
+   "book_spread_home": 4.5,
+   "book_total": 230.5,
+   "gap_pts": -2.7,
+   "history_games": 269,
+   "model_version": "nba_team_v1"
+  }
+ ]
+}

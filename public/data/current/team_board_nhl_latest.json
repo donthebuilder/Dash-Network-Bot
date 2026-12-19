@@ -1,0 +1,61 @@
+{
+ "date": "2026-12-13",
+ "games": [
+  {
+   "espn_id": "401892922",
+   "home": "CAR",
+   "away": "BOS",
+   "start": "2026-12-13T18:00Z",
+   "status": "Scheduled",
+   "model_spread_home": -1.0,
+   "model_p_home": 0.6498,
+   "book_spread_home": null,
+   "book_total": 6.5,
+   "gap_pts": null,
+   "history_games": 103,
+   "model_version": "nhl_team_v1"
+  },
+  {
+   "espn_id": "401892923",
+   "home": "NYR",
+   "away": "CBJ",
+   "start": "2026-12-13T23:00Z",
+   "status": "Scheduled",
+   "model_spread_home": -0.4,
+   "model_p_home": 0.5576,
+   "book_spread_home": null,
+   "book_total": 5.5,
+   "gap_pts": null,
+   "history_games": 123,
+   "model_version": "nhl_team_v1"
+  },
+  {
+   "espn_id": "401892924",
+   "home": "TOR",
+   "away": "ANA",
+   "start": "2026-12-14T00:00Z",
+   "status": "Scheduled",
+   "model_spread_home": 0.2,
+   "model_p_home": 0.4663,
+   "book_spread_home": null,
+   "book_total": 6.5,
+   "gap_pts": null,
+   "history_games": 123,
+   "model_version": "nhl_team_v1"
+  },
+  {
+   "espn_id": "401892925",
+   "home": "STL",
+   "away": "TBL",
+   "start": "2026-12-14T01:00Z",
+   "status": "Scheduled",
+   "model_spread_home": -0.0,
+   "model_p_home": 0.5041,
+   "book_spread_home": null,
+   "book_total": 6.5,
+   "gap_pts": null,
+   "history_games": 107,
+   "model_version": "nhl_team_v1"
+  }
+ ]
+}
