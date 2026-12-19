@@ -15,9 +15,10 @@ WHERE THE BOT CALLS A MAN, AND WHAT EACH PLACE DOES:
                         rebuild exactly as they were (card_one_a_club).
   hockey, basketball    the bot calls nobody: nhl_live / nba_live publish numbers only; the site's tiers and gates pick the called men.
   baseball              bots/mlb_dashboard.py build_game_pick_role_map is still one man a GAME a role (TOP and HR can both be one club's; HIT and
-                        HRR leave the other club with nobody). NOT CHANGED HERE: baseball is out of season and each lane's rule has to be measured
-                        first. MLB_ROLE_LANE and team_lane_picks are what the opening-day build takes (the site's harness lists this as owed:
-                        lib/calledPicker.js PICKER_SPORTS.mlb, scripts/check-picker-sports.mjs).
+                        HRR leave the other club with nobody) and is what runs. THE ONE-PICK-A-CLUB-A-LANE MAP IS BUILT AND OFF (2026-12-19):
+                        build_team_lane_role_map (bots/mlb_dashboard.py) over the whole-board tiers (bots/mlb_tiers.py, inputs bots/mlb_tier_inputs.py),
+                        MLB_TIER_PICKS=on, model mlb_pickmap_v5_tiers; it is mlb_tiers.team_picks, the same one-a-team-a-lane rule as team_lane_picks
+                        below (MLB_ROLE_LANE is its role -> lane table). See docs/MODELS.md.
 
 Pure. No reads, no network.
 """

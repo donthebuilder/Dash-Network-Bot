@@ -23,6 +23,11 @@ What this version tries to do:
 Notes:
 - This version intentionally avoids fragile CBS scraping and uses MLB Stats API + pybaseball + weather.
 - If pybaseball is not installed, the bot still runs with fallbacks, but recent 350+ / FB / BABIP detail will be lighter.
+
+THE ROLE MAP HAS TWO RULES (2026-12-19). build_game_pick_role_map is one man a GAME a role (TOP / HR / HIT / HRR / CONTACT, model mlb_pickmap_v4) and is what
+runs. build_team_lane_role_map is one pick a CLUB a lane from the whole-board tiers (bots/mlb_tiers.py, inputs bots/mlb_tier_inputs.py, model
+mlb_pickmap_v5_tiers, same role words, plus tier_hr / tier_hit / tier_hrr / tier_tb and pick_rule on every row): OFF unless MLB_TIER_PICKS=on, and with it
+off no row, label or role changes. Either way the roles freeze at first pitch (freeze_roles_at_first_pitch, bots/pick_lock.py).
 """
 
 from __future__ import annotations
@@ -12049,6 +12054,122 @@ def build_game_pick_role_map(rows: List[HitterRecord]) -> Dict[Tuple[int, int], 
     return {k: "/".join(v) for k, v in role_map.items()}
 
 
+# ── THE WHOLE-BOARD TIER PICKS (2026-12-19, Donovan: "make sure we're looking at the whole board ... building those gated systems and tier systems") ──
+# ONE PICK A TEAM A LANE, FROM THE TIERS (bots/mlb_tiers.py, one voice with the site's lib/mlb/tiers.js; the inputs are bots/mlb_tier_inputs.py). The old map
+# above is one man a GAME a role (TOP and HR both one club's; HIT, HRR and CONTACT leave the other club with nobody) and ranks on the bot's own scores. This map
+# gives each CLUB in each game, in each of the four lanes, its best tier-1 man, else its best tier-2 man, else NOBODY (the ladder rule: no gate-less fallback).
+# OFF BY DEFAULT: MLB_TIER_PICKS=on turns it on, and with it off nothing in this file or its output changes (no new row field, the old map, the old version label).
+# THE ROLES ARE THE EXISTING ROLE WORDS, so bots/pick_lock.py (CATEGORIES) and the site read them unchanged: lane HR -> "HR", and "TOP" on the better (higher
+# o_hr, then the lower starter ground-ball share) of the game's two clubs' HR picks, so a TOP/HR man is still one man; HIT -> "HIT"; HRR -> "HRR"; TB -> "CONTACT".
+# A man may hold several lanes ("HR/CONTACT"). There is no WATCH tier in this map. The row's tier_hr / tier_hit / tier_hrr / tier_tb (1, 2 or None) are stamped
+# on EVERY hitter the inputs could read, picked or not, with pick_rule "mlb-tier-picks-v1"; the model-version label is mlb_pickmap_v5_tiers (model_registry).
+# NO PRICE IS IN THIS RULE: baseball has no regular-season price on file, so these picks are hit rates; the Card plays no baseball until April's prices set a band.
+# A READ THAT FAILS NAMES NOBODY (load_mlb_tier_inputs raising leaves the map empty), never the old map in its place: one run would be one rule, the next another.
+# THE PICK LOCK IS UNCHANGED AND CARRIES THE TIERS: the freeze at first pitch stores the role words as always and the tier fields beside them under "tier:<game_pk>".
+MLB_TIER_PICKS_RULE = "mlb-tier-picks-v1"
+MLB_TIER_LANE_ROLE = {"HR": "HR", "HIT": "HIT", "HRR": "HRR", "TB": "CONTACT"}
+
+
+def mlb_tier_picks_on() -> bool:
+    return os.environ.get("MLB_TIER_PICKS", "").strip().lower() == "on"
+
+
+def build_team_lane_role_map(rows: List[HitterRecord], tier_inputs: Dict[Tuple[int, int], Dict[str, Any]]) -> Tuple[Dict[Tuple[int, int], str], Dict[Tuple[int, int], Dict[str, Any]]]:
+    """(role_map, tier_fields). `tier_inputs` = {(game_pk, player_id): the twelve inputs}. A hitter with no inputs has no tier and is never a pick. The men the
+    availability rule rules out (OUT / IL / DOUBTFUL, a day-to-day man with no posted lineup) are never a pick; the next man in the club's order takes the lane."""
+    import mlb_tiers
+    by_game: Dict[int, List[HitterRecord]] = {}
+    for r in rows:
+        by_game.setdefault(r.game_pk, []).append(r)
+    playable = _playable_by_game(by_game)
+    fields: Dict[Tuple[int, int], Dict[str, Any]] = {}
+    for r in rows:
+        x = tier_inputs.get((r.game_pk, r.player_id))
+        if x is None:
+            continue
+        t = mlb_tiers.tiers_of(x)
+        fields[(r.game_pk, r.player_id)] = {"tier_hr": t["HR"], "tier_hit": t["HIT"], "tier_hrr": t["HRR"], "tier_tb": t["TB"], "pick_rule": MLB_TIER_PICKS_RULE}
+    cand: List[Dict[str, Any]] = []
+    for game_pk, hitters in playable.items():
+        for h in hitters:
+            x = tier_inputs.get((game_pk, h.player_id))
+            if x is not None:
+                cand.append(dict(x, id=h.player_id, team=h.team, game=game_pk))
+    picks = mlb_tiers.team_picks(cand)
+    held: Dict[Tuple[int, int], List[str]] = {}
+    hr_by_game: Dict[int, List[Dict[str, Any]]] = {}
+    byid = {(c["game"], str(c["id"])): c for c in cand}
+    for pk in picks:
+        key = (pk["game"], int(pk["id"]))
+        held.setdefault(key, []).append(MLB_TIER_LANE_ROLE[pk["lane"]])
+        if pk["lane"] == "HR":
+            hr_by_game.setdefault(pk["game"], []).append(byid[(pk["game"], pk["id"])])
+    # TOP: the better of the game's HR picks by o_hr, then the lower p_gb, then the id (the same key the lane orders its club by)
+    for game, men in hr_by_game.items():
+        top = sorted(men, key=lambda m: (-(mlb_tiers.num(m.get("o_hr")) if mlb_tiers.num(m.get("o_hr")) is not None else -1.0),
+                                         (mlb_tiers.num(m.get("p_gb")) if mlb_tiers.num(m.get("p_gb")) is not None else 9.0), str(m["id"])))[0]
+        held[(game, int(top["id"]))].insert(0, "TOP")
+    order = {"TOP": 0, "HR": 1, "HIT": 2, "HRR": 3, "CONTACT": 4}
+    return {k: "/".join(sorted(v, key=lambda w: order[w])) for k, v in held.items()}, fields
+
+
+def load_mlb_tier_inputs(rows: List[HitterRecord], day: str) -> Dict[Tuple[int, int], Dict[str, Any]]:
+    """The inputs for a slate's rows from the state file (MLB_TIER_STATE, default public/data/current/mlb_tiers/state_<year>.json.gz) and the day's schedule.
+    Raises when the state cannot be read or is not behind the day (the caller names nobody then). A row whose club cannot be placed in its game has no inputs."""
+    import mlb_tier_inputs as ti
+    path = os.environ.get("MLB_TIER_STATE") or os.path.join("public", "data", "current", "mlb_tiers", f"state_{str(day)[:4]}.json.gz")
+    st = ti.read_state(path)
+    fetch = ti.Fetcher(os.environ.get("MLB_TIER_CACHE") or os.path.join("public", "data", "current", "mlb_tiers", "cache"))
+    games = ti.slate_games(fetch, str(day)[:10])
+    need = sorted({_s for r in rows for _s in (str(r.player_id), str(r.pitcher_id or "")) if _s and _s not in st["hands"]})
+    if need:
+        st["hands"].update({k: list(v) for k, v in fetch.people(need).items()})
+    out: Dict[Tuple[int, int], Dict[str, Any]] = {}
+    for r in rows:
+        h = ti.hitter_from_record(r, games.get(r.game_pk))
+        if h is None:
+            continue
+        h["bats"] = h["bats"] or (st["hands"].get(h["pid"]) or [None, None])[0]
+        h["p_throws"] = h["p_throws"] or ((st["hands"].get(h["spid"]) or [None, None])[1] if h["spid"] else None)
+        out[(r.game_pk, r.player_id)] = ti.hitter_inputs_on(st, str(day)[:10], h)
+    return out
+
+
+def freeze_roles_at_first_pitch(role_map: Dict[Tuple[int, int], str], tier_fields: Dict[Tuple[int, int], Dict[str, Any]], lock: Dict[str, Any],
+                                started, tier_on: bool = False) -> Tuple[Dict[Tuple[int, int], str], Dict[Tuple[int, int], Dict[str, Any]]]:
+    """THE PICK LOCK (2026-08-06), the role map's freeze, lifted out of main() unchanged so it can be tested: the last map written BEFORE a game's first pitch is
+    that game's map forever. `lock` is the persisted {game_pk: {player_id: role}} (mutated); `started(game_pk)` says whether first pitch has passed. With the
+    tier picks on (tier_on) the tier fields are frozen beside the roles under the non-digit key "tier:<game_pk>" (which the game loop never reads as a game);
+    with it off nothing about the tiers is read or written and the result is exactly the old lock's."""
+    locked_map: Dict[Tuple[int, int], str] = {}
+    fresh_by_game: Dict[int, Dict[str, str]] = {}
+    for (pk, pid), role in role_map.items():
+        fresh_by_game.setdefault(pk, {})[str(pid)] = role
+    tier_fresh: Dict[int, Dict[str, Dict[str, Any]]] = {}
+    tier_locked: Dict[Tuple[int, int], Dict[str, Any]] = {}
+    for (pk, pid), fl in tier_fields.items():
+        tier_fresh.setdefault(pk, {})[str(pid)] = fl
+    for pk in set(list(fresh_by_game.keys()) + [int(k) for k in lock.keys() if str(k).isdigit()]):
+        if started(pk) and str(pk) in lock:
+            # frozen: first-pitch map wins, this run's opinion discarded
+            for pid_s, role in lock[str(pk)].items():
+                locked_map[(pk, int(pid_s))] = role
+            if tier_on:
+                for pid_s, fl in (lock.get(f"tier:{pk}") or {}).items():
+                    tier_locked[(pk, int(pid_s))] = fl
+        else:
+            for pid_s, role in fresh_by_game.get(pk, {}).items():
+                locked_map[(pk, int(pid_s))] = role
+            if tier_on:
+                for pid_s, fl in tier_fresh.get(pk, {}).items():
+                    tier_locked[(pk, int(pid_s))] = fl
+            if not started(pk) and pk in fresh_by_game:
+                lock[str(pk)] = fresh_by_game[pk]
+                if tier_on:
+                    lock[f"tier:{pk}"] = tier_fresh.get(pk, {})
+    return locked_map, (tier_locked if tier_on else tier_fields)
+
+
 # ── ⛔ vs 🥇 — ONE RUN, ONE PIECE OF ADVICE (2026-08-16) ─────────────────────
 #
 # Donovan asked this twice: "if the top pick is homerun why give someone a skip
@@ -15840,7 +15961,17 @@ Use ALT LOOKS as quality variance, not primary plays.
         # made. Rule: the last role map stamped BEFORE a game's first pitch is
         # that game's map forever. Persisted in the cache per (date, game);
         # games with no lock yet (not started, or TBD time) keep updating.
-        _role_map = build_game_pick_role_map(all_rows)
+        _tier_on = mlb_tier_picks_on()
+        _tier_fields: Dict[Tuple[int, int], Dict[str, Any]] = {}
+        if _tier_on:
+            # THE WHOLE-BOARD TIER PICKS (off unless MLB_TIER_PICKS=on): one pick a club a lane. A failed read names nobody, never the old map.
+            try:
+                _role_map, _tier_fields = build_team_lane_role_map(all_rows, load_mlb_tier_inputs(all_rows, slate_date.isoformat()))
+            except Exception as _tier_exc:
+                print(f"MLB TIER PICKS: inputs unread ({_tier_exc}); nobody is picked this run", file=sys.stderr)
+                _role_map, _tier_fields = {}, {}
+        else:
+            _role_map = build_game_pick_role_map(all_rows)
         try:
             _lock_key = f"pick_lock:{slate_date.isoformat()}"
             _lock = db.get(_lock_key) or {}
@@ -15861,27 +15992,15 @@ Use ALT LOOKS as quality variance, not primary plays.
                     return _now >= ts
                 except Exception:
                     return False
-            _locked_map = {}
-            _fresh_by_game = {}
-            for (pk, pid), role in _role_map.items():
-                _fresh_by_game.setdefault(pk, {})[str(pid)] = role
-            for pk in set(list(_fresh_by_game.keys()) + [int(k) for k in _lock.keys() if str(k).isdigit()]):
-                if _started(pk) and str(pk) in _lock:
-                    # frozen: first-pitch map wins, this run's opinion discarded
-                    for pid_s, role in _lock[str(pk)].items():
-                        _locked_map[(pk, int(pid_s))] = role
-                else:
-                    for pid_s, role in _fresh_by_game.get(pk, {}).items():
-                        _locked_map[(pk, int(pid_s))] = role
-                    if not _started(pk) and pk in _fresh_by_game:
-                        _lock[str(pk)] = _fresh_by_game[pk]
+            _role_map, _tier_fields = freeze_roles_at_first_pitch(_role_map, _tier_fields, _lock, _started, _tier_on)
             db.set(_lock_key, _lock)
-            _role_map = _locked_map
         except Exception as _lock_exc:
             print(f"pick lock skipped (fresh map used): {_lock_exc}", file=sys.stderr)
         for row in rows_payload:
             key = (row.get('game_pk'), row.get('player_id'))
             row['game_pick_role'] = _role_map.get(key, '')
+            if _tier_on:
+                row.update(_tier_fields.get(key) or {"tier_hr": None, "tier_hit": None, "tier_hrr": None, "tier_tb": None, "pick_rule": MLB_TIER_PICKS_RULE})
             row['alt_look_tag'] = LAST_ALT_TAGS.get(row.get('player_id'), '')
             row['pitcher_projected'] = safe_int(row.get('pitcher_id'), 0) in PROJECTED_PITCHERS
 

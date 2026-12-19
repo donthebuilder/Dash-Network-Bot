@@ -66,6 +66,7 @@ grow into):
 
 from __future__ import annotations
 
+import os
 import re
 from typing import Dict
 
@@ -149,11 +150,25 @@ def validate_registry() -> None:
         raise ValueError(f"SCHEMA_VERSION must be a positive int, got {SCHEMA_VERSION!r}")
 
 
+# THE WHOLE-BOARD TIER PICKS (2026-12-19): the pick map that is one pick a CLUB a lane from the tiers (bots/mlb_tiers.py, bots/mlb_dashboard.py
+# build_team_lane_role_map). Its rows are a NEW model version, never a rewrite of v4's: while MLB_TIER_PICKS=on the run's snapshot says so; with the switch
+# off MODEL_VERSIONS["picks"] and the snapshot are exactly what they were.
+TIER_PICKS_VERSION = "mlb_pickmap_v5_tiers"
+
+
+def tier_picks_on() -> bool:
+    return os.environ.get("MLB_TIER_PICKS", "").strip().lower() == "on"
+
+
 def model_versions_snapshot() -> Dict[str, str]:
     """A defensive copy of MODEL_VERSIONS for embedding in run_meta / the
     prediction log, so a caller mutating the returned dict can never mutate
-    the registry itself."""
-    return dict(MODEL_VERSIONS)
+    the registry itself. While the tier pick map is on its label replaces
+    the pick map's."""
+    snap = dict(MODEL_VERSIONS)
+    if tier_picks_on():
+        snap["picks"] = TIER_PICKS_VERSION
+    return snap
 
 
 # Validate at import time. A bad registry should fail the bot run at
