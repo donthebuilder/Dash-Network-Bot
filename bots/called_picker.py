@@ -13,7 +13,9 @@ WHERE THE BOT CALLS A MAN, AND WHAT EACH PLACE DOES:
   football pick card    bots/nfl/nfl_picks.py: a five-rung ladder a market across the slate. FROM WEEK 16 OF 2026 a club holds ONE rung in a market
                         (CARD_RULE below); the next man by score takes the rung a club's second man would have held. Earlier weeks build and
                         rebuild exactly as they were (card_one_a_club).
-  hockey, basketball    the bot calls nobody: nhl_live / nba_live publish numbers only; the site's tiers and gates pick the called men.
+  hockey, basketball    the bot calls nobody: nhl_live / nba_live publish numbers only; the site's tiers and gates pick the called men. Hockey has FOUR
+                        lanes on the site (POINTS, ASSISTS, 2+ POINTS from games dated 2026-12-20, GOAL): "2+ POINTS" is its own lane word, so it needs no
+                        fold (the rule here is lane-agnostic: one pick a team a lane); the shared case table holds a case for it.
   baseball              bots/mlb_dashboard.py build_game_pick_role_map is still one man a GAME a role (TOP and HR can both be one club's; HIT and
                         HRR leave the other club with nobody). NOT CHANGED HERE: baseball is out of season and each lane's rule has to be measured
                         first. MLB_ROLE_LANE and team_lane_picks are what the opening-day build takes (the site's harness lists this as owed:

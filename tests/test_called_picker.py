@@ -16,7 +16,7 @@ import called_picker as cp  # noqa: E402
 import nfl_picks  # noqa: E402
 
 FIXTURE = ROOT / "tests" / "fixtures" / "picker_cases.json"
-PINNED = "1ea0a1282d08b3b736b9ccb781cbc042d02dc407e9a471f6a297e3fdfe2dbea3"
+PINNED = "b80b1a2baf823d9326384f84b7d8c9bc37299a4bbab77117fc546145fe5e2cb2"
 DOC = json.loads(FIXTURE.read_text())
 
 
