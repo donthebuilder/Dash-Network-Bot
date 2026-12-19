@@ -29,7 +29,7 @@ The registry module is the thing the bot actually imports.
 | `top_board` | `mlb_top_v2` | The Top Board ranking score (`top_board_score_v2`). |
 | `hrw` | `mlb_hrw_v1` | Home Run Window — today's HR-timing score (`hrw_score`). |
 | `multi_hit` | `mlb_multihit_v1` | The multi-hit score (`multi_hit_score`). |
-| `picks` | `mlb_pickmap_v4` | The designation/selection logic (`build_game_pick_role_map()`) that decides who gets called TOP / HR / HIT / HRR / CONTACT on a given slate. This is versioned too, separately from any score, because it is itself a model: it determines who gets evaluated as "the pick," and changing the selection logic (e.g. the 2026-08 double-up redesign) can move results without any score formula changing at all. |
+| `picks` | `mlb_pickmap_v4` | The designation/selection logic (`build_game_pick_role_map()`; a second map, `build_team_lane_role_map()`, labelled `mlb_pickmap_v5_tiers`, is built and OFF behind `MLB_TIER_PICKS=on`) that decides who gets called TOP / HR / HIT / HRR / CONTACT on a given slate. This is versioned too, separately from any score, because it is itself a model: it determines who gets evaluated as "the pick," and changing the selection logic (e.g. the 2026-08 double-up redesign) can move results without any score formula changing at all. |
 
 `SCHEMA_VERSION = 2` — the *shape* of a published/archived prediction
 record (field names and types). See "Model version vs schema version"
@@ -344,6 +344,32 @@ Replay (board leg only; the hr_score changes need the full pipeline): the 26
 pregame logs on the data branch (09-27 to 10-28, 55 graded games, 2025 priors
 batch-read): TOP 12 -> 12 homers, HR slot 5 -> 9, 22 of 110 picks changed.
 Thin; judge on 2027 nights.
+
+## mlb_pickmap_v5_tiers — 2026-12-19 (BUILT, OFF: MLB_TIER_PICKS=on turns it on)
+supersedes: nothing yet (mlb_pickmap_v4 is what runs; this is a second pick map beside it)
+what is built (the site's claude/BASEBALL-DEEP-DIVE-2026-12-19.md, every starter of all 2,430 games of 2026):
+- `bots/mlb_tiers.py`: the whole-board rule, one voice with the site's `lib/mlb/tiers.js` (`tests/fixtures/mlb_tier_cases.json` is byte-identical to the
+  site's `scripts/fixtures/mlb-tier-cases.json`, sha256 pinned in both, run by `tests/test_mlb_tiers.py`). Four lanes (HR, HIT, HRR, TB), tier 1 / tier 2
+  from twelve pregame inputs, an unknown never passes a part, ONE PICK A CLUB A LANE (best tier 1, else best tier 2, else nobody), the order inside a club
+  is the lane's own key. A change to a cutoff is made in both repos in the same sitting, the site first.
+- `bots/mlb_tier_inputs.py`: builds the twelve inputs for every starting hitter, strictly pregame, from the batted-ball files (`bbe_<day>.jsonl`), MLB's
+  box scores, last season's totals and the posted lineups. INCREMENTAL: a seed replays the batted balls since 2024 once, then each day adds one day to a
+  gzip JSON state (about 0.3 MB at the end of a season). CLI: `seed`, `advance --day`, `slate --day`. A doubleheader's second game reads the day's one state.
+- `bots/mlb_dashboard.py build_team_lane_role_map`: the pick map. It gives the existing role words (lane HR -> `HR`, with `TOP` on the better of the game's
+  two clubs' HR picks; HIT -> `HIT`; HRR -> `HRR`; TB -> `CONTACT`), and stamps `tier_hr / tier_hit / tier_hrr / tier_tb` (1, 2 or null) and
+  `pick_rule` = `mlb-tier-picks-v1` on every row it read. `model_registry.model_versions_snapshot()` says `mlb_pickmap_v5_tiers` while the switch is on;
+  `MODEL_VERSIONS["picks"]` stays `mlb_pickmap_v4`. The pick lock (`freeze_roles_at_first_pitch`, the old lock lifted out of `main()` unchanged) freezes
+  the roles AND the tier fields at first pitch; nothing locked is rewritten.
+what it does NOT do: no price (baseball has no regular-season price on file: the Card plays no baseball until April's prices set a band), no WATCH tier, a
+read that fails names NOBODY (never the old map in its place), no workflow runs `seed` / `advance` yet (the state has to be published by one before the
+switch is turned on).
+MUST BE VERIFIED ON OPENING WEEK (none of it can be proved in the offseason): (1) the first `slate` run reads posted lineups and probable pitchers for most
+games, and says how many clubs had no posted lineup (a club with none has no hitter, so no pick); (2) inputs coverage: `opp_rapg` is unknown for a club's first
+10 games and `park_pre` below 30 games (last season's count and this season's together), `m_hr` needs 40 batted balls to the starter's side or 40 in all (April
+has many starters with neither: the HR matchup part fails and the man can be tier 2 at best); (3) the scratched probable pitcher: the inputs read the probable,
+the deep dive's numbers were against the pitcher who started; (4) runtime and the state's size on a real morning, and that yesterday's `bbe_<day>.jsonl` and
+box scores are there when `advance` runs (a missing batted-ball day is listed in the state's `bbe_missing`, never hidden); (5) the first week's picks against
+the deep dive's rates (HR tier 1 22.4% one a club, HIT 70.0%, HRR 56.4%, TB 45.2%: judge only on games after 2026-12-19, in-sample cutoffs).
 
 ---
 

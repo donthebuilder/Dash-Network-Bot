@@ -1,0 +1,726 @@
+{
+ "_about": "BASEBALL'S WHOLE-BOARD TIERS, the shared case table. BYTE-IDENTICAL in the site repo (scripts/fixtures/mlb-tier-cases.json, run by scripts/check-mlb-tiers.mjs through lib/mlb/tiers.js) and the bot repo (tests/fixtures/mlb_tier_cases.json, run by tests/test_mlb_tiers.py through bots/mlb_tiers.py); the sha256 is pinned in both. Each case is one hitter's pregame numbers and the tier he holds in each lane (1, 2 or null). Cutoffs are in lib/mlb/tiers.js. A case changes in both repos in the same sitting, the site first. Test names only.",
+ "version": 1,
+ "cases": [
+  {
+   "id": "all-pass",
+   "why": "every part passes: tier 1 in all four lanes",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "spot-5",
+   "why": "spot 5: HR and HIT still tier 1, HRR and TB (spot 4) fall out of tier 1; HRR has no tier 2 for a spot miss; TB tier 2 takes spot 5",
+   "input": {
+    "spot": 5,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 1,
+    "HRR": null,
+    "TB": 2
+   }
+  },
+  {
+   "id": "spot-6",
+   "why": "spot 6 is in no tier",
+   "input": {
+    "spot": 6,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": null,
+    "HIT": null,
+    "HRR": null,
+    "TB": null
+   }
+  },
+  {
+   "id": "starter-k-high",
+   "why": "starter K .25 (not under .25): HR tier 2, HIT tier 2, HRR and TB none",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.25,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 2,
+    "HIT": 2,
+    "HRR": null,
+    "TB": null
+   }
+  },
+  {
+   "id": "starter-k-just-under",
+   "why": "starter K .249 passes",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.249,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "power-low",
+   "why": "power .054 fails HR (a must part): no HR tier; the others unchanged",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.054,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": null,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "power-exact",
+   "why": "power exactly .055 passes",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.055,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "hardhit-045",
+   "why": "hard-hit .45: HR still passes (.44), TB tier 1 fails (.46) but tier 2 holds (.44)",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.45,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 2
+   }
+  },
+  {
+   "id": "hardhit-043",
+   "why": "hard-hit .43 fails HR and TB",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.43,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": null,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": null
+   }
+  },
+  {
+   "id": "park-small",
+   "why": "park 2.2 fails the park part only: HR tier 2",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.2,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 2,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "park-unknown",
+   "why": "park unknown never passes: HR tier 2",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": null,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 2,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "no-mix",
+   "why": "no real pitch mix fails the matchup part only: HR tier 2",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": false
+   },
+   "expect": {
+    "HR": 2,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "matchup-below-power",
+   "why": "matchup number under his power fails the matchup part: HR tier 2",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.059,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 2,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "matchup-equal",
+   "why": "matchup equal to his power passes",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.06,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "two-soft-fail",
+   "why": "starter K and park both fail: HR has no tier (two parts)",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.3,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.0,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": null,
+    "HIT": 2,
+    "HRR": null,
+    "TB": null
+   }
+  },
+  {
+   "id": "avg-low",
+   "why": "average .254 fails HIT and HRR",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.254,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": null,
+    "HRR": null,
+    "TB": 1
+   }
+  },
+  {
+   "id": "batter-k",
+   "why": "batter strikeout rate .20 (not under): HIT tier 2 only",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.2,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 2,
+    "HRR": 1,
+    "TB": 1
+   }
+  },
+  {
+   "id": "starter-hits-low",
+   "why": "starter hits .209 fails a part of HIT, HRR and TB tier 1: HIT tier 2, HRR tier 2, and TB tier 2 (tier 2 does not read starter hits)",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.209,
+    "p_gb": 0.4,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 2,
+    "HRR": 2,
+    "TB": 2
+   }
+  },
+  {
+   "id": "opp-runs-4.3",
+   "why": "opposing runs 4.3: HIT passes (4.2) and HRR fails (4.4): HRR tier 2",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": 4.3,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 1,
+    "HRR": 2,
+    "TB": 1
+   }
+  },
+  {
+   "id": "opp-runs-unknown",
+   "why": "opposing runs unknown (under 10 games): HIT tier 2, HRR tier 2",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.4,
+    "opp_rapg": null,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 2,
+    "HRR": 2,
+    "TB": 1
+   }
+  },
+  {
+   "id": "ground-ball",
+   "why": "starter ground-ball .44 (not under): TB none; the rest unchanged",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.22,
+    "p_gb": 0.44,
+    "opp_rapg": 4.6,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": 1,
+    "HRR": 1,
+    "TB": null
+   }
+  },
+  {
+   "id": "opp-and-hits",
+   "why": "starter hits and opponent runs both fail: HIT and HRR have two soft fails so no tier; TB tier 2 (it reads neither)",
+   "input": {
+    "spot": 2,
+    "o_hr": 0.06,
+    "bl_hh": 0.5,
+    "b_avg": 0.27,
+    "b_k": 0.18,
+    "p_k": 0.2,
+    "p_h": 0.2,
+    "p_gb": 0.4,
+    "opp_rapg": 4.0,
+    "park_pre": 2.5,
+    "m_hr": 0.07,
+    "mix_real": true
+   },
+   "expect": {
+    "HR": 1,
+    "HIT": null,
+    "HRR": null,
+    "TB": 2
+   }
+  }
+ ],
+ "team_cases": [
+  {
+   "id": "team-picks-order",
+   "why": "one pick a team a lane: the tier 1 man beats a tier 2 man; the order inside a tier is the lane's own key; a lane with nobody has no pick; two lanes may share a man",
+   "rows": [
+    {
+     "id": "a",
+     "team": "AAA",
+     "game": "g1",
+     "spot": 3,
+     "o_hr": 0.07,
+     "bl_hh": 0.47,
+     "b_avg": 0.26,
+     "b_k": 0.18,
+     "p_k": 0.2,
+     "p_h": 0.22,
+     "p_gb": 0.4,
+     "opp_rapg": 4.6,
+     "park_pre": 2.5,
+     "m_hr": 0.07,
+     "mix_real": true
+    },
+    {
+     "id": "b",
+     "team": "AAA",
+     "game": "g1",
+     "spot": 1,
+     "o_hr": 0.09,
+     "bl_hh": 0.52,
+     "b_avg": 0.3,
+     "b_k": 0.18,
+     "p_k": 0.26,
+     "p_h": 0.22,
+     "p_gb": 0.4,
+     "opp_rapg": 4.6,
+     "park_pre": 2.5,
+     "m_hr": 0.07,
+     "mix_real": true
+    },
+    {
+     "id": "c",
+     "team": "AAA",
+     "game": "g1",
+     "spot": 2,
+     "o_hr": 0.065,
+     "bl_hh": 0.55,
+     "b_avg": 0.28,
+     "b_k": 0.18,
+     "p_k": 0.2,
+     "p_h": 0.22,
+     "p_gb": 0.4,
+     "opp_rapg": 4.6,
+     "park_pre": 2.5,
+     "m_hr": 0.07,
+     "mix_real": true
+    },
+    {
+     "id": "d",
+     "team": "BBB",
+     "game": "g1",
+     "spot": 8,
+     "o_hr": 0.05,
+     "bl_hh": 0.3,
+     "b_avg": 0.2,
+     "b_k": 0.18,
+     "p_k": 0.2,
+     "p_h": 0.22,
+     "p_gb": 0.4,
+     "opp_rapg": 4.6,
+     "park_pre": 2.5,
+     "m_hr": 0.07,
+     "mix_real": true
+    }
+   ],
+   "expect": [
+    {
+     "team": "AAA",
+     "lane": "HR",
+     "id": "a",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "HIT",
+     "id": "c",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "HRR",
+     "id": "c",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "TB",
+     "id": "c",
+     "tier": 1
+    }
+   ]
+  },
+  {
+   "id": "team-picks-doubleheader",
+   "why": "a doubleheader is two games: a team has a pick in each",
+   "rows": [
+    {
+     "id": "a",
+     "team": "AAA",
+     "game": "g1",
+     "spot": 2,
+     "o_hr": 0.06,
+     "bl_hh": 0.5,
+     "b_avg": 0.27,
+     "b_k": 0.18,
+     "p_k": 0.2,
+     "p_h": 0.22,
+     "p_gb": 0.4,
+     "opp_rapg": 4.6,
+     "park_pre": 2.5,
+     "m_hr": 0.07,
+     "mix_real": true
+    },
+    {
+     "id": "b",
+     "team": "AAA",
+     "game": "g2",
+     "spot": 2,
+     "o_hr": 0.06,
+     "bl_hh": 0.5,
+     "b_avg": 0.27,
+     "b_k": 0.18,
+     "p_k": 0.2,
+     "p_h": 0.22,
+     "p_gb": 0.4,
+     "opp_rapg": 4.6,
+     "park_pre": 2.5,
+     "m_hr": 0.07,
+     "mix_real": true
+    }
+   ],
+   "expect": [
+    {
+     "team": "AAA",
+     "lane": "HR",
+     "id": "a",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "HIT",
+     "id": "a",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "HRR",
+     "id": "a",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "TB",
+     "id": "a",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "HR",
+     "id": "b",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "HIT",
+     "id": "b",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "HRR",
+     "id": "b",
+     "tier": 1
+    },
+    {
+     "team": "AAA",
+     "lane": "TB",
+     "id": "b",
+     "tier": 1
+    }
+   ]
+  }
+ ]
+}
