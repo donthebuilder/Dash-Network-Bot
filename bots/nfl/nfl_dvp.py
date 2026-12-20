@@ -34,11 +34,12 @@ RUSH_ROLES = [("RB", 2)]                # RB1-2
 WINDOWS = {"season": None, "l3": 3, "l5": 5, "l10": 10}
 
 # The columns the reference view shows, in order.
-DVP_STATS = ["td", "rectd", "rshtd", "rec_g", "recyd_g", "rsha_g", "rshyd_g", "rz_tgts", "rz_car"]
+DVP_STATS = ["td", "rectd", "rshtd", "rec_g", "recyd_g", "rsha_g", "rshyd_g", "rz_tgts", "rz_car",
+             "rec20", "deep_rec", "rsh20"]   # 2026-12-20 (Donovan): 20+ yard catches, deep (20+ air yard) catches, 20+ yard runs allowed
 
 # Which stats actually mean something for a given role.
-_RECEIVING = {"td", "rectd", "rec_g", "recyd_g", "rz_tgts"}
-_RUSHING = {"td", "rshtd", "rsha_g", "rshyd_g", "rz_car"}
+_RECEIVING = {"td", "rectd", "rec_g", "recyd_g", "rz_tgts", "rec20", "deep_rec"}
+_RUSHING = {"td", "rshtd", "rsha_g", "rshyd_g", "rz_car", "rsh20"}
 
 
 def STATS_FOR_ROLE(role: str) -> set[str]:
@@ -125,6 +126,21 @@ def depth_roles(season: int) -> pl.DataFrame:
     return pl.concat(out) if out else wk.head(0).select(["player_id", "team", "week"])
 
 
+def _explosive(season: int) -> pl.DataFrame:
+    """Per player-week: 20+ yard catches, deep (20+ air yard) catches and 20+ yard runs, from the play-by-play.
+    A catch is a completed pass; yards are the play's yards_gained; air_yards is how far it travelled past the line."""
+    p = _pbp(season)
+    rec = (p.filter(pl.col("pass_attempt") == 1, pl.col("complete_pass") == 1, pl.col("receiver_player_id").is_not_null())
+            .group_by([pl.col("receiver_player_id").alias("player_id"), "week"])
+            .agg((pl.col("yards_gained") >= 20).sum().alias("rec20"),
+                 (pl.col("air_yards").fill_null(0) >= 20).sum().alias("deep_rec")))
+    rsh = (p.filter(pl.col("rush_attempt") == 1, pl.col("rusher_player_id").is_not_null())
+            .group_by([pl.col("rusher_player_id").alias("player_id"), "week"])
+            .agg((pl.col("yards_gained") >= 20).sum().alias("rsh20")))
+    return rec.join(rsh, on=["player_id", "week"], how="full", coalesce=True).with_columns(
+        pl.col("rec20").fill_null(0), pl.col("deep_rec").fill_null(0), pl.col("rsh20").fill_null(0))
+
+
 def _rz(season: int) -> pl.DataFrame:
     """Red-zone targets and carries per player-week."""
     p = _pbp(season).filter(pl.col("yardline_100") <= 20)
@@ -149,7 +165,9 @@ def build(season: int) -> dict:
 
     wk = (wk.join(depth_roles(season), on=["player_id", "team", "week"], how="inner")
             .join(_rz(season), on=["player_id", "week"], how="left")
-            .with_columns(pl.col("rz_tgts").fill_null(0), pl.col("rz_car").fill_null(0)))
+            .join(_explosive(season), on=["player_id", "week"], how="left")
+            .with_columns(pl.col("rz_tgts").fill_null(0), pl.col("rz_car").fill_null(0),
+                          pl.col("rec20").fill_null(0), pl.col("deep_rec").fill_null(0), pl.col("rsh20").fill_null(0)))
 
     max_week = int(wk["week"].max())
     out: dict = {}
@@ -173,7 +191,10 @@ def build(season: int) -> dict:
                     pl.col("receptions").sum().alias("rec"),
                     pl.col("carries").sum().alias("rsha"),
                     pl.col("rz_tgts").sum().alias("rz_tgts"),
-                    pl.col("rz_car").sum().alias("rz_car"))
+                    pl.col("rz_car").sum().alias("rz_car"),
+                    pl.col("rec20").sum().alias("rec20"),
+                    pl.col("deep_rec").sum().alias("deep_rec"),
+                    pl.col("rsh20").sum().alias("rsh20"))
                  .rename({"opponent_team": "def_team"})
                  .join(games, on="def_team", how="left")
                  .with_columns(
@@ -213,7 +234,29 @@ def build(season: int) -> dict:
 # td / rectd / rshtd / rz_tgts / rz_car (2026-11-19, Donovan: "total touchdowns, total receiving touchdowns, rushing
 # touchdowns, red zone targets ... isn't showing up" on the Slate's Total row). Same units as the role cells in build():
 # COUNTS over the window, not per game; the site's Total row fills a column only when the cell carries it.
-TOTAL_STATS = ["td", "rectd", "rshtd", "rec_g", "recyd_g", "rsha_g", "rshyd_g", "rz_tgts", "rz_car", "yds_g"]
+TOTAL_STATS = ["td", "rectd", "rshtd", "rec_g", "recyd_g", "rsha_g", "rshyd_g", "rz_tgts", "rz_car", "yds_g",
+               "rec20", "deep_rec", "rsh20", "xpl_pct", "xpl_off_pct"]
+
+
+def _team_explosive(season: int) -> pl.DataFrame:
+    """Per team-week from the play-by-play (2026-12-20, Donovan: explosive play percentage, offense and defense).
+    EXPLOSIVE PLAY = a completed pass of 20+ yards or a run of 10+ yards (the usual definition); the percentage is explosive
+    plays over every pass attempt and run. `def_*` is what the team's DEFENSE allowed, `off_*` what its OFFENSE produced.
+    rec20 / deep_rec / rsh20 are allowed (20+ yard catches, 20+ air-yard catches, 20+ yard runs)."""
+    p = _pbp(season).filter((pl.col("pass_attempt") == 1) | (pl.col("rush_attempt") == 1))
+    comp = (pl.col("pass_attempt") == 1) & (pl.col("complete_pass") == 1)
+    p = p.with_columns(
+        ((comp & (pl.col("yards_gained") >= 20)) | ((pl.col("rush_attempt") == 1) & (pl.col("yards_gained") >= 10))).cast(pl.Int32).alias("xpl"),
+        (comp & (pl.col("yards_gained") >= 20)).cast(pl.Int32).alias("r20"),
+        (comp & (pl.col("air_yards").fill_null(0) >= 20)).cast(pl.Int32).alias("dp"),
+        ((pl.col("rush_attempt") == 1) & (pl.col("yards_gained") >= 20)).cast(pl.Int32).alias("s20"))
+    d = (p.filter(pl.col("defteam").is_not_null()).group_by(["defteam", "week"]).agg(
+            pl.len().alias("def_plays"), pl.col("xpl").sum().alias("def_xpl"),
+            pl.col("r20").sum().alias("rec20"), pl.col("dp").sum().alias("deep_rec"), pl.col("s20").sum().alias("rsh20"))
+          .rename({"defteam": "team"}))
+    o = (p.filter(pl.col("posteam").is_not_null()).group_by(["posteam", "week"]).agg(
+            pl.len().alias("off_plays"), pl.col("xpl").sum().alias("off_xpl")).rename({"posteam": "team"}))
+    return d.join(o, on=["team", "week"], how="full", coalesce=True)
 
 
 def build_total(season: int) -> dict:
@@ -263,6 +306,14 @@ def build_total(season: int) -> dict:
                      (pl.col("rsha") / pl.col("g").clip(1)).round(1).alias("rsha_g"),
                      (pl.col("rshyd") / pl.col("g").clip(1)).round(1).alias("rshyd_g"))
                  .with_columns((pl.col("recyd_g") + pl.col("rshyd_g")).round(1).alias("yds_g")))
+        te = _team_explosive(season)
+        te = te.filter(pl.col("week") > max_week - wlen) if wlen is not None else te
+        te = te.group_by("team").agg(
+            pl.col("rec20").sum(), pl.col("deep_rec").sum(), pl.col("rsh20").sum(),
+            (100 * pl.col("def_xpl").sum() / pl.col("def_plays").sum().clip(1)).round(1).alias("xpl_pct"),
+            (100 * pl.col("off_xpl").sum() / pl.col("off_plays").sum().clip(1)).round(1).alias("xpl_off_pct"))
+        agg = agg.join(te.rename({"team": "opponent_team"}), on="opponent_team", how="left").with_columns(
+            [pl.col(c).fill_null(0) for c in ("rec20", "deep_rec", "rsh20", "xpl_pct", "xpl_off_pct")])
         for s in TOTAL_STATS:
             agg = agg.with_columns(pl.col(s).rank("min", descending=True).cast(pl.Int32).alias(f"{s}_rank"))
         blob: dict = {}
@@ -379,7 +430,8 @@ def current_roles(season: int) -> dict:
 
 
 TOTAL_LABELS = {"td": "TD", "rectd": "RECTD", "rshtd": "RSHTD", "rec_g": "REC/G", "recyd_g": "RECYD/G", "rsha_g": "ATT/G",
-                "rshyd_g": "RSHYDS/G", "rz_tgts": "RZ TGTS", "rz_car": "RZ CAR", "yds_g": "TOT YDS/G"}
+                "rshyd_g": "RSHYDS/G", "rz_tgts": "RZ TGTS", "rz_car": "RZ CAR", "yds_g": "TOT YDS/G",
+                "rec20": "20+ CATCH", "deep_rec": "DEEP CATCH", "rsh20": "20+ RUN", "xpl_pct": "XPL% ALLOWED", "xpl_off_pct": "XPL% OWN OFFENSE"}
 
 ROLE_ORDER = ["WR1", "WR2", "WR3", "Other WR", "TE1", "TE2", "Other TE",
               "RB1", "RB2", "Other RB", "QB"]
@@ -388,6 +440,7 @@ STAT_LABELS = {
     "td": "TD", "rectd": "RECTD", "rshtd": "RSHTD",
     "rec_g": "REC/G", "recyd_g": "RECYD/G", "rsha_g": "ATT/G", "rshyd_g": "RSHYDS/G",
     "rz_tgts": "RZ TGTS", "rz_car": "RZ CAR",
+    "rec20": "20+ CATCH", "deep_rec": "DEEP CATCH", "rsh20": "20+ RUN",
 }
 
 
