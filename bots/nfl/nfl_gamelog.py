@@ -40,6 +40,11 @@ WINDOWS = {"l5": 5, "l10": 10, "l20": 20}
 # ADDITIVE (2026-11-03, Donovan: yes to targets in the log): targets drive the two strongest TUDDY card flags (targets up 20% over
 # the last 3: +15% TDs; down 20%: -17%; 2024-25 nflverse, the site's lib/nfl/playerFlags.js).
 LOG_ONLY = {"g_patd": "passing_tds", "g_tgt": "targets"}
+# ADDITIVE (2026-12-20, Donovan: red-zone targets a game, game by game, in TUDDY's splits and game log): red-zone targets
+# (a target at or inside the opponent's 20) and red-zone carries, per player-week, from the play-by-play
+# (nfl_features.usage). Not in the weekly stats file, so they join in _shape; a season whose play-by-play cannot be read
+# carries NO g_rztgt / g_rzcar (absent, never zero), and the site draws no column.
+PBP_ONLY = {"g_rztgt": "rz_tgt", "g_rzcar": "rz_car"}
 
 _WD = {"Monday": "Mon", "Tuesday": "Tue", "Wednesday": "Wed", "Thursday": "Thu",
        "Friday": "Fri", "Saturday": "Sat", "Sunday": "Sun"}
@@ -113,6 +118,15 @@ def _shape(season: int) -> pl.DataFrame:
             d = d.with_columns(pl.col(c).fill_null(0))
         else:
             d = d.with_columns(pl.lit(0).alias(c))
+    pbp_cols: list[str] = []
+    try:
+        import nfl_features
+        u = nfl_features.usage(season).select(["player_id", "week", *PBP_ONLY.values()])
+        d = d.join(u, on=["player_id", "week"], how="left")
+        d = d.with_columns([pl.col(c).fill_null(0) for c in PBP_ONLY.values()])
+        pbp_cols = [pl.col(src).alias(dst) for dst, src in PBP_ONLY.items()]
+    except Exception:
+        pbp_cols = []
     return d.select([
         "player_id", "player_display_name", "position", "team", "opponent_team", "week",
         (pl.col("receiving_tds") + pl.col("rushing_tds")).alias("g_td"),
@@ -123,6 +137,7 @@ def _shape(season: int) -> pl.DataFrame:
         pl.col("passing_yards").alias("g_payd"),
         (pl.col("fg_made") * 3 + pl.col("pat_made")).alias("g_kick"),
         *[pl.col(src).alias(dst) for dst, src in LOG_ONLY.items()],
+        *pbp_cols,
         pl.lit(season).alias("season"),
     ])
 
@@ -157,6 +172,8 @@ def build(seasons: list[int], min_games: int = 3) -> dict:
                for m in MARKET_VALUE},
             # ADDITIVE (2026-10-20): log-only fields (LOG_ONLY), same rounding
             **{dst: round(float(r[dst] or 0), 1) for dst in LOG_ONLY},
+            # ADDITIVE (2026-12-20): red-zone targets / carries, only when the play-by-play was read for that season
+            **{dst: int(r[dst] or 0) for dst in PBP_ONLY if dst in r},
         } for r in rows]
 
         rates: dict = {}
