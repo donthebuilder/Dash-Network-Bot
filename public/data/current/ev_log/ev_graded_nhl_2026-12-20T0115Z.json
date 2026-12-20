@@ -1,0 +1,2287 @@
+{
+ "sport": "nhl",
+ "fetched_utc": "2026-12-20T0115Z",
+ "date_et": "2026-12-19",
+ "rows": [
+  {
+   "sport": "nhl",
+   "player": "Collin Graf",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 475,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-SJCGRAF51-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+456/-488",
+   "resting_usd": [
+    3510,
+    868
+   ],
+   "top_ev_pct": 0.6,
+   "fair_pct": 17.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+456/-488",
+     "ev": 0.0058,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -525",
+     "quote": "+456/-525",
+     "ev": -0.024,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -567",
+     "quote": "+456/-567",
+     "ev": -0.0544,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +426",
+     "quote": "+426/-488",
+     "ev": 0.0345,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +400",
+     "quote": "+400/-488",
+     "ev": 0.0618,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Will Smith",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 200,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-SJWSMITH2-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+194/-203",
+   "resting_usd": [
+    1330,
+    211
+   ],
+   "top_ev_pct": 0.5,
+   "fair_pct": 33.51,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+194/-203",
+     "ev": 0.0052,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -212",
+     "quote": "+194/-212",
+     "ev": -0.0092,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -223",
+     "quote": "+194/-223",
+     "ev": -0.0258,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +186",
+     "quote": "+186/-203",
+     "ev": 0.0194,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +178",
+     "quote": "+178/-203",
+     "ev": 0.0343,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Macklin Celebrini",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "draftkings",
+   "price": -165,
+   "ticker": "KXNHLAST-26DEC19SJVAN-SJMCELEBRINI71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-170/+163",
+   "resting_usd": [
+    134,
+    119
+   ],
+   "top_ev_pct": 0.3,
+   "fair_pct": 62.47,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-170/+163",
+     "ev": 0.0033,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +156",
+     "quote": "-170/+156",
+     "ev": -0.005,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +150",
+     "quote": "-170/+150",
+     "ev": -0.0124,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -178",
+     "quote": "-178/+163",
+     "ev": 0.0119,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -186",
+     "quote": "-186/+163",
+     "ev": 0.0201,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Liam Ohgren",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 325,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-VANLOHGREN92-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+317/-335",
+   "resting_usd": [
+    94,
+    299
+   ],
+   "top_ev_pct": -0.2,
+   "fair_pct": 23.48,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+317/-335",
+     "ev": -0.002,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -355",
+     "quote": "+317/-355",
+     "ev": -0.0239,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -376",
+     "quote": "+317/-376",
+     "ev": -0.0452,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +300",
+     "quote": "+300/-335",
+     "ev": 0.0193,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +285",
+     "quote": "+285/-335",
+     "ev": 0.0394,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Ivar Stenberg",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": -170,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJISTENBERG41-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-170/+163",
+   "resting_usd": [
+    126,
+    50
+   ],
+   "top_ev_pct": -0.8,
+   "fair_pct": 62.47,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-170/+163",
+     "ev": -0.0078,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +156",
+     "quote": "-170/+156",
+     "ev": -0.016,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +150",
+     "quote": "-170/+150",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -178",
+     "quote": "-178/+163",
+     "ev": 0.0007,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -186",
+     "quote": "-186/+163",
+     "ev": 0.0088,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Macklin Celebrini",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 100,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-SJMCELEBRINI71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-100/-104",
+   "resting_usd": [
+    3571,
+    60
+   ],
+   "top_ev_pct": -1.0,
+   "fair_pct": 49.51,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-100/-104",
+     "ev": -0.0098,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-100/-108",
+     "ev": -0.0192,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-100/-113",
+     "ev": -0.0305,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-104",
+     "ev": 0.0,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": 0.0094,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Kiefer Sherwood",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 380,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-SJKSHERWOOD44-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+376/-400",
+   "resting_usd": [
+    3036,
+    137
+   ],
+   "top_ev_pct": -1.6,
+   "fair_pct": 20.5,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+376/-400",
+     "ev": -0.016,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -426",
+     "quote": "+376/-426",
+     "ev": -0.0402,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -456",
+     "quote": "+376/-456",
+     "ev": -0.0659,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +355",
+     "quote": "+355/-400",
+     "ev": 0.0068,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +335",
+     "quote": "+335/-400",
+     "ev": 0.0303,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Will Smith",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 142,
+   "ticker": "KXNHLAST-26DEC19SJVAN-SJWSMITH2-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    485,
+    176
+   ],
+   "top_ev_pct": -2.0,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.0201,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0315,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0442,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0077,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": 0.0032,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Collin Graf",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": 180,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJCGRAF51-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+178/-194",
+   "resting_usd": [
+    320,
+    93
+   ],
+   "top_ev_pct": -2.0,
+   "fair_pct": 34.99,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+178/-194",
+     "ev": -0.0204,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -203",
+     "quote": "+178/-203",
+     "ev": -0.0347,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -212",
+     "quote": "+178/-212",
+     "ev": -0.0483,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +170",
+     "quote": "+170/-194",
+     "ev": -0.0056,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +163",
+     "quote": "+163/-194",
+     "ev": 0.008,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Brendan Gallagher",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 625,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-VANBGALLAGHER7-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+614/-669",
+   "resting_usd": [
+    4475,
+    49
+   ],
+   "top_ev_pct": -2.1,
+   "fair_pct": 13.5,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+614/-669",
+     "ev": -0.0214,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -733",
+     "quote": "+614/-733",
+     "ev": -0.0591,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -809",
+     "quote": "+614/-809",
+     "ev": -0.0981,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +567",
+     "quote": "+567/-669",
+     "ev": 0.0131,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +525",
+     "quote": "+525/-669",
+     "ev": 0.0476,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Marco Rossi",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 130,
+   "ticker": "KXNHLAST-26DEC19SJVAN-VANMROSSI23-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+133/-138",
+   "resting_usd": [
+    7,
+    147
+   ],
+   "top_ev_pct": -2.3,
+   "fair_pct": 42.47,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+133/-138",
+     "ev": -0.0233,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+133/-144",
+     "ev": -0.0352,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+133/-150",
+     "ev": -0.0466,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-138",
+     "ev": -0.0103,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-138",
+     "ev": 0.0011,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Dmitry Orlov",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "draftkings",
+   "price": 205,
+   "ticker": "KXNHLAST-26DEC19SJVAN-SJDORLOV9-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+203/-223",
+   "resting_usd": [
+    782,
+    10
+   ],
+   "top_ev_pct": -2.5,
+   "fair_pct": 31.97,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+203/-223",
+     "ev": -0.0248,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -233",
+     "quote": "+203/-233",
+     "ev": -0.0392,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+203/-245",
+     "ev": -0.0555,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +194",
+     "quote": "+194/-223",
+     "ev": -0.0096,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +186",
+     "quote": "+186/-223",
+     "ev": 0.0046,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Macklin Celebrini",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -400,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJMCELEBRINI71-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-376/+335",
+   "resting_usd": [
+    0,
+    235
+   ],
+   "top_ev_pct": -2.5,
+   "fair_pct": 78.01,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-376/+335",
+     "ev": -0.0248,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +317",
+     "quote": "-376/+317",
+     "ev": -0.0308,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +300",
+     "quote": "-376/+300",
+     "ev": -0.0369,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -400",
+     "quote": "-400/+335",
+     "ev": -0.0183,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -426",
+     "quote": "-426/+335",
+     "ev": -0.0118,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Will Smith",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -165,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJWSMITH2-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-156/+150",
+   "resting_usd": [
+    8,
+    104
+   ],
+   "top_ev_pct": -2.9,
+   "fair_pct": 60.47,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-156/+150",
+     "ev": -0.0288,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +144",
+     "quote": "-156/+144",
+     "ev": -0.0367,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +138",
+     "quote": "-156/+138",
+     "ev": -0.0449,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -163",
+     "quote": "-163/+150",
+     "ev": -0.0204,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -170",
+     "quote": "-170/+150",
+     "ev": -0.0124,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Drew Oconnor",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 350,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-VANDOCONNOR18-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+355/-376",
+   "resting_usd": [
+    6162,
+    69
+   ],
+   "top_ev_pct": -3.3,
+   "fair_pct": 21.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+355/-376",
+     "ev": -0.0329,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -400",
+     "quote": "+355/-400",
+     "ev": -0.0561,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -426",
+     "quote": "+355/-426",
+     "ev": -0.0792,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +335",
+     "quote": "+335/-376",
+     "ev": -0.0106,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +317",
+     "quote": "+317/-376",
+     "ev": 0.011,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Marco Rossi",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -160,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-VANMROSSI23-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-150/+144",
+   "resting_usd": [
+    130,
+    41
+   ],
+   "top_ev_pct": -3.3,
+   "fair_pct": 59.51,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-150/+144",
+     "ev": -0.033,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +138",
+     "quote": "-150/+138",
+     "ev": -0.0413,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +133",
+     "quote": "-150/+133",
+     "ev": -0.0486,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -156",
+     "quote": "-156/+144",
+     "ev": -0.0253,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -163",
+     "quote": "-163/+144",
+     "ev": -0.0168,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Filip Hronek",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -135,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-VANFHRONEK17-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-127/+122",
+   "resting_usd": [
+    2,
+    37
+   ],
+   "top_ev_pct": -3.5,
+   "fair_pct": 55.45,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-127/+122",
+     "ev": -0.0347,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-127/+117",
+     "ev": -0.0437,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +113",
+     "quote": "-127/+113",
+     "ev": -0.0513,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -133",
+     "quote": "-133/+122",
+     "ev": -0.0248,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -138",
+     "quote": "-138/+122",
+     "ev": -0.0169,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Brock Boeser",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": -190,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-VANBBOESER6-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-178/+163",
+   "resting_usd": [
+    188,
+    471
+   ],
+   "top_ev_pct": -3.8,
+   "fair_pct": 63.01,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-178/+163",
+     "ev": -0.0383,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +156",
+     "quote": "-178/+156",
+     "ev": -0.0462,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +150",
+     "quote": "-178/+150",
+     "ev": -0.0532,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -186",
+     "quote": "-186/+163",
+     "ev": -0.0305,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -194",
+     "quote": "-194/+163",
+     "ev": -0.0231,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Liam Ohgren",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 220,
+   "ticker": "KXNHLAST-26DEC19SJVAN-VANLOHGREN92-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+223/-245",
+   "resting_usd": [
+    345,
+    266
+   ],
+   "top_ev_pct": -4.1,
+   "fair_pct": 29.97,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+223/-245",
+     "ev": -0.0411,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -257",
+     "quote": "+223/-257",
+     "ev": -0.057,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -270",
+     "quote": "+223/-270",
+     "ev": -0.0732,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +213",
+     "quote": "+213/-245",
+     "ev": -0.0256,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-245",
+     "ev": -0.0091,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Ivar Stenberg",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 136,
+   "ticker": "KXNHLAST-26DEC19SJVAN-SJISTENBERG41-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    87,
+    266
+   ],
+   "top_ev_pct": -4.4,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.0444,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0555,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0679,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0323,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0217,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Drew Oconnor",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": 135,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-VANDOCONNOR18-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    5,
+    27
+   ],
+   "top_ev_pct": -4.8,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.0485,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0595,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0719,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0364,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0258,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Liam Ohgren",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "betmgm",
+   "price": 100,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-VANLOHGREN92-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-113",
+   "resting_usd": [
+    11,
+    298
+   ],
+   "top_ev_pct": -5.0,
+   "fair_pct": 47.51,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-113",
+     "ev": -0.0498,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+108/-117",
+     "ev": -0.0584,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.0688,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-113",
+     "ev": -0.0403,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-113",
+     "ev": -0.0305,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Jonathan Lekkerimaki",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 175,
+   "ticker": "KXNHLAST-26DEC19SJVAN-VANJLEKKERIMKI88-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+186/-194",
+   "resting_usd": [
+    21,
+    19
+   ],
+   "top_ev_pct": -5.2,
+   "fair_pct": 34.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+186/-194",
+     "ev": -0.0516,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -203",
+     "quote": "+186/-203",
+     "ev": -0.0656,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -212",
+     "quote": "+186/-212",
+     "ev": -0.0789,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +178",
+     "quote": "+178/-194",
+     "ev": -0.0378,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +170",
+     "quote": "+170/-194",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Marco Rossi",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "fanduel",
+   "price": 210,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-VANMROSSI23-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+223/-233",
+   "resting_usd": [
+    1873,
+    141
+   ],
+   "top_ev_pct": -5.5,
+   "fair_pct": 30.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+223/-233",
+     "ev": -0.0547,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+223/-245",
+     "ev": -0.0711,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -257",
+     "quote": "+223/-257",
+     "ev": -0.0865,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +213",
+     "quote": "+213/-233",
+     "ev": -0.0395,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-233",
+     "ev": -0.0234,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Filip Hronek",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "espnbet",
+   "price": -110,
+   "ticker": "KXNHLAST-26DEC19SJVAN-VANFHRONEK17-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-100/-104",
+   "resting_usd": [
+    1,
+    37
+   ],
+   "top_ev_pct": -5.5,
+   "fair_pct": 49.51,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-100/-104",
+     "ev": -0.0548,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-100/-108",
+     "ev": -0.0638,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-100/-113",
+     "ev": -0.0746,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-104",
+     "ev": -0.0455,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": -0.0365,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Kiefer Sherwood",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": 130,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJKSHERWOOD44-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+138/-150",
+   "resting_usd": [
+    771,
+    242
+   ],
+   "top_ev_pct": -5.7,
+   "fair_pct": 41.01,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+138/-150",
+     "ev": -0.0569,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+138/-156",
+     "ev": -0.0677,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+138/-163",
+     "ev": -0.0798,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0466,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-150",
+     "ev": -0.0336,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Alexander Wennberg",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "caesars",
+   "price": -127,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJAWENNBERG21-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-113/+108",
+   "resting_usd": [
+    296,
+    35
+   ],
+   "top_ev_pct": -6.2,
+   "fair_pct": 52.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-113/+108",
+     "ev": -0.0618,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-113/+104",
+     "ev": -0.0703,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -100",
+     "quote": "-113/-100",
+     "ev": -0.079,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -117",
+     "quote": "-117/+108",
+     "ev": -0.0541,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -122",
+     "quote": "-122/+108",
+     "ev": -0.0448,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Brock Boeser",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "betmgm",
+   "price": 105,
+   "ticker": "KXNHLAST-26DEC19SJVAN-VANBBOESER6-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-122",
+   "resting_usd": [
+    2,
+    286
+   ],
+   "top_ev_pct": -6.6,
+   "fair_pct": 45.56,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-122",
+     "ev": -0.0659,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+117/-127",
+     "ev": -0.0761,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": -0.0878,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-122",
+     "ev": -0.0571,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-122",
+     "ev": -0.0456,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Michael Misa",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": 125,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJMMISA77-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+138/-144",
+   "resting_usd": [
+    65,
+    234
+   ],
+   "top_ev_pct": -6.6,
+   "fair_pct": 41.5,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+138/-144",
+     "ev": -0.0663,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+138/-150",
+     "ev": -0.0774,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+138/-156",
+     "ev": -0.088,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-144",
+     "ev": -0.0562,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-144",
+     "ev": -0.0435,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Dmitry Orlov",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": 155,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJDORLOV9-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+170/-178",
+   "resting_usd": [
+    45,
+    2
+   ],
+   "top_ev_pct": -6.9,
+   "fair_pct": 36.5,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+170/-178",
+     "ev": -0.0692,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -186",
+     "quote": "+170/-186",
+     "ev": -0.0821,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -194",
+     "quote": "+170/-194",
+     "ev": -0.0944,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +163",
+     "quote": "+163/-178",
+     "ev": -0.0567,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +156",
+     "quote": "+156/-178",
+     "ev": -0.0436,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Mason Marchment",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "espnbet",
+   "price": -110,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJMMARCHMENT27-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    23,
+    289
+   ],
+   "top_ev_pct": -7.3,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.0732,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.084,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0922,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": -0.0638,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": -0.0545,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Michael Misa",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "draftkings",
+   "price": 225,
+   "ticker": "KXNHLAST-26DEC19SJVAN-SJMMISA77-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+245/-257",
+   "resting_usd": [
+    16,
+    462
+   ],
+   "top_ev_pct": -7.4,
+   "fair_pct": 28.5,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+245/-257",
+     "ev": -0.0739,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -270",
+     "quote": "+245/-270",
+     "ev": -0.0901,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -285",
+     "quote": "+245/-285",
+     "ev": -0.1076,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +233",
+     "quote": "+233/-257",
+     "ev": -0.0571,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +223",
+     "quote": "+223/-257",
+     "ev": -0.0423,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Collin Graf",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "draftkings",
+   "price": 330,
+   "ticker": "KXNHLAST-26DEC19SJVAN-SJCGRAF51-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+355/-376",
+   "resting_usd": [
+    1,
+    105
+   ],
+   "top_ev_pct": -7.6,
+   "fair_pct": 21.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+355/-376",
+     "ev": -0.0759,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -400",
+     "quote": "+355/-400",
+     "ev": -0.0981,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -426",
+     "quote": "+355/-426",
+     "ev": -0.1201,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +335",
+     "quote": "+335/-376",
+     "ev": -0.0546,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +317",
+     "quote": "+317/-376",
+     "ev": -0.0339,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Alexander Wennberg",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 340,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-SJAWENNBERG21-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+355/-400",
+   "resting_usd": [
+    457,
+    30
+   ],
+   "top_ev_pct": -7.7,
+   "fair_pct": 20.98,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+355/-400",
+     "ev": -0.0771,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -426",
+     "quote": "+355/-426",
+     "ev": -0.0996,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -456",
+     "quote": "+355/-456",
+     "ev": -0.1234,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +335",
+     "quote": "+335/-400",
+     "ev": -0.0556,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +317",
+     "quote": "+317/-400",
+     "ev": -0.0347,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Luca Cagnoni",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "caesars",
+   "price": 112,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJLCAGNONI42-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+127/-133",
+   "resting_usd": [
+    215,
+    48
+   ],
+   "top_ev_pct": -7.8,
+   "fair_pct": 43.48,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-133",
+     "ev": -0.0781,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+127/-138",
+     "ev": -0.0877,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.0987,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-133",
+     "ev": -0.0676,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-133",
+     "ev": -0.0567,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Luca Cagnoni",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 700,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-SJLCAGNONI42-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+733/-809",
+   "resting_usd": [
+    669,
+    10
+   ],
+   "top_ev_pct": -8.0,
+   "fair_pct": 11.5,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+733/-809",
+     "ev": -0.0804,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -900",
+     "quote": "+733/-900",
+     "ev": -0.1224,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -1011",
+     "quote": "+733/-1011",
+     "ev": -0.166,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +669",
+     "quote": "+669/-809",
+     "ev": -0.0422,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +614",
+     "quote": "+614/-809",
+     "ev": -0.0048,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Michael Misa",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "draftkings",
+   "price": 370,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-SJMMISA77-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+400/-426",
+   "resting_usd": [
+    2098,
+    27
+   ],
+   "top_ev_pct": -8.3,
+   "fair_pct": 19.5,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+400/-426",
+     "ev": -0.0834,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -456",
+     "quote": "+400/-456",
+     "ev": -0.1081,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -488",
+     "quote": "+400/-488",
+     "ev": -0.1321,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +376",
+     "quote": "+376/-426",
+     "ev": -0.0602,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +355",
+     "quote": "+355/-426",
+     "ev": -0.0383,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Tyler Toffoli",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any point (G+A)",
+   "line": null,
+   "book": "draftkings",
+   "price": -110,
+   "ticker": "KXNHLPTS-26DEC19SJVAN-SJTTOFFOLI73-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-113",
+   "resting_usd": [
+    107,
+    237
+   ],
+   "top_ev_pct": -8.4,
+   "fair_pct": 47.98,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-113",
+     "ev": -0.084,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0922,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+104/-122",
+     "ev": -0.1022,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-113",
+     "ev": -0.0746,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-113",
+     "ev": -0.0653,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Brock Boeser",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Anytime goal",
+   "line": null,
+   "book": "betmgm",
+   "price": 200,
+   "ticker": "KXNHLGOAL-26DEC19SJVAN-VANBBOESER6-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+223/-233",
+   "resting_usd": [
+    556,
+    160
+   ],
+   "top_ev_pct": -8.5,
+   "fair_pct": 30.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+223/-233",
+     "ev": -0.0852,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+223/-245",
+     "ev": -0.101,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -257",
+     "quote": "+223/-257",
+     "ev": -0.1159,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +213",
+     "quote": "+213/-233",
+     "ev": -0.0705,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-233",
+     "ev": -0.0549,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  },
+  {
+   "sport": "nhl",
+   "player": "Tyler Toffoli",
+   "game": "SJ@VAN",
+   "starts_at": "2026-12-20T03:00:00.000Z",
+   "market": "Any assist",
+   "line": null,
+   "book": "fanduel",
+   "price": 200,
+   "ticker": "KXNHLAST-26DEC19SJVAN-SJTTOFFOLI73-1",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+223/-233",
+   "resting_usd": [
+    10,
+    5
+   ],
+   "top_ev_pct": -8.5,
+   "fair_pct": 30.49,
+   "fetched_utc": "2026-12-20T01:15:24.854140+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+223/-233",
+     "ev": -0.0852,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -245",
+     "quote": "+223/-245",
+     "ev": -0.101,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -257",
+     "quote": "+223/-257",
+     "ev": -0.1159,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +213",
+     "quote": "+213/-233",
+     "ev": -0.0705,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +203",
+     "quote": "+203/-233",
+     "ev": -0.0549,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": null,
+   "result": "void",
+   "profit": 0.0
+  }
+ ]
+}
