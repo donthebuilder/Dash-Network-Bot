@@ -1,0 +1,603 @@
+{
+ "sport": "nba",
+ "fetched_utc": "2026-12-20T0115Z",
+ "date_et": "2026-12-19",
+ "props": 28,
+ "matched": 11,
+ "rows": [
+  {
+   "sport": "nba",
+   "player": "Quentin Grimes",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Assists",
+   "line": "3.5",
+   "book": "espnbet",
+   "price": -125,
+   "ticker": "KXNBAAST-26DEC19LALDEN-LALQGRIMES5-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-117/+113",
+   "resting_usd": [
+    2024,
+    58
+   ],
+   "top_ev_pct": -3.7,
+   "fair_pct": 53.48,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-117/+113",
+     "ev": -0.0373,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +108",
+     "quote": "-117/+108",
+     "ev": -0.0474,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +104",
+     "quote": "-117/+104",
+     "ev": -0.0559,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -122",
+     "quote": "-122/+113",
+     "ev": -0.0279,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -127",
+     "quote": "-127/+113",
+     "ev": -0.019,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Ziaire Williams",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "draftkings",
+   "price": 106,
+   "ticker": "KXNBAAST-26DEC19LALDEN-LALZWILLIAMS11-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+113/-117",
+   "resting_usd": [
+    332,
+    55
+   ],
+   "top_ev_pct": -4.2,
+   "fair_pct": 46.52,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+113/-117",
+     "ev": -0.0418,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+113/-122",
+     "ev": -0.0525,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+113/-127",
+     "ev": -0.0627,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-117",
+     "ev": -0.0302,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.0205,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Nikola Jokic",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Assists",
+   "line": "9.5",
+   "book": "espnbet",
+   "price": 110,
+   "ticker": "KXNBAAST-26DEC19LALDEN-DENNJOKIC15-10",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-122",
+   "resting_usd": [
+    461,
+    28
+   ],
+   "top_ev_pct": -4.3,
+   "fair_pct": 45.56,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-122",
+     "ev": -0.0432,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+117/-127",
+     "ev": -0.0536,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": -0.0656,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-122",
+     "ev": -0.0341,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-122",
+     "ev": -0.0223,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Ziaire Williams",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "betmgm",
+   "price": 120,
+   "ticker": "KXNBAREB-26DEC19LALDEN-LALZWILLIAMS11-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+127/-133",
+   "resting_usd": [
+    624,
+    687
+   ],
+   "top_ev_pct": -4.3,
+   "fair_pct": 43.48,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-133",
+     "ev": -0.0433,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+127/-138",
+     "ev": -0.0533,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.0647,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-133",
+     "ev": -0.0324,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-133",
+     "ev": -0.0211,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Walker Kessler",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Rebounds",
+   "line": "11.5",
+   "book": "draftkings",
+   "price": -108,
+   "ticker": "KXNBAREB-26DEC19LALDEN-LALWKESSLER14-12",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-100/-104",
+   "resting_usd": [
+    1730,
+    29
+   ],
+   "top_ev_pct": -4.6,
+   "fair_pct": 49.51,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-100/-104",
+     "ev": -0.0465,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-100/-108",
+     "ev": -0.0556,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-100/-113",
+     "ev": -0.0664,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-104",
+     "ev": -0.037,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": -0.028,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Collin Sexton",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Assists",
+   "line": "3.5",
+   "book": "fanduel",
+   "price": 128,
+   "ticker": "KXNBAAST-26DEC19LALDEN-LALCSEXTON10-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+138/-144",
+   "resting_usd": [
+    206,
+    655
+   ],
+   "top_ev_pct": -5.4,
+   "fair_pct": 41.5,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+138/-144",
+     "ev": -0.0538,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+138/-150",
+     "ev": -0.0651,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+138/-156",
+     "ev": -0.0758,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-144",
+     "ev": -0.0436,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-144",
+     "ev": -0.0307,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Austin Reaves",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Assists",
+   "line": "7.5",
+   "book": "caesars",
+   "price": 114,
+   "ticker": "KXNBAAST-26DEC19LALDEN-LALAREAVES15-8",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 2,
+   "kalshi_yes_no": "+127/-133",
+   "resting_usd": [
+    5133,
+    1361
+   ],
+   "top_ev_pct": -6.9,
+   "fair_pct": 43.48,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-133",
+     "ev": -0.0694,
+     "flag": "RED"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+127/-138",
+     "ev": -0.0791,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.0902,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-133",
+     "ev": -0.0588,
+     "flag": "RED"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-133",
+     "ev": -0.0478,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Nikola Jokic",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Rebounds",
+   "line": "11.5",
+   "book": "betmgm",
+   "price": 100,
+   "ticker": "KXNBAREB-26DEC19LALDEN-DENNJOKIC15-12",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+113/-117",
+   "resting_usd": [
+    369,
+    145
+   ],
+   "top_ev_pct": -7.0,
+   "fair_pct": 46.52,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+113/-117",
+     "ev": -0.0697,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+113/-122",
+     "ev": -0.0801,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+113/-127",
+     "ev": -0.09,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-117",
+     "ev": -0.0584,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Rui Hachimura",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "fanduel",
+   "price": 112,
+   "ticker": "KXNBAAST-26DEC19LALDEN-DENRHACHIMURA28-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+133/-138",
+   "resting_usd": [
+    1029,
+    61
+   ],
+   "top_ev_pct": -10.0,
+   "fair_pct": 42.47,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+133/-138",
+     "ev": -0.0997,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+133/-144",
+     "ev": -0.1107,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -150",
+     "quote": "+133/-150",
+     "ev": -0.1212,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-138",
+     "ev": -0.0877,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-138",
+     "ev": -0.0772,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Derrick Jones Jr",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "fanduel",
+   "price": 122,
+   "ticker": "KXNBAREB-26DEC19LALDEN-DENDJONES5-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    947,
+    356
+   ],
+   "top_ev_pct": -10.1,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.1011,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.1116,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.1232,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0897,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0797,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Cameron Johnson",
+   "game": "LAL@DEN",
+   "starts_at": "2026-12-20T02:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "draftkings",
+   "price": 132,
+   "ticker": "KXNBAREB-26DEC19LALDEN-DENCJOHNSON23-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+156/-163",
+   "resting_usd": [
+    15,
+    701
+   ],
+   "top_ev_pct": -10.6,
+   "fair_pct": 38.54,
+   "fetched_utc": "2026-12-20T01:15:14.954964+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+156/-163",
+     "ev": -0.1058,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+156/-170",
+     "ev": -0.1173,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+156/-178",
+     "ev": -0.1298,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-163",
+     "ev": -0.095,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-163",
+     "ev": -0.0837,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  }
+ ]
+}
