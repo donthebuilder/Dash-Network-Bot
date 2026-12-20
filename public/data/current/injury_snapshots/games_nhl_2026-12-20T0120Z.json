@@ -1,0 +1,173 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401891811",
+  "start_utc": "2026-12-20T13:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "OTT",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "CHI",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "OTT -265",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892970",
+  "start_utc": "2026-12-20T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BOS",
+    "probable_goalie": "Jeremy Swayman"
+   },
+   "away": {
+    "team": "PHI",
+    "probable_goalie": "Joseph Woll"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BOS -105",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892971",
+  "start_utc": "2026-12-20T22:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "DET",
+    "probable_goalie": "John Gibson"
+   },
+   "away": {
+    "team": "TB",
+    "probable_goalie": "Mads Sogaard"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TB -122",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892973",
+  "start_utc": "2026-12-20T22:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "WPG",
+    "probable_goalie": "Nico Daws"
+   },
+   "away": {
+    "team": "DAL",
+    "probable_goalie": "Casey DeSmith"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DAL -135",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892972",
+  "start_utc": "2026-12-20T23:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BUF",
+    "probable_goalie": "Ukko-Pekka Luukkonen"
+   },
+   "away": {
+    "team": "LA",
+    "probable_goalie": "Carter George"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BUF -162",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892974",
+  "start_utc": "2026-12-21T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NJ",
+    "probable_goalie": "Connor Hellebuyck"
+   },
+   "away": {
+    "team": "NSH",
+    "probable_goalie": "Juuse Saros"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NJ -155",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892975",
+  "start_utc": "2026-12-21T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYI",
+    "probable_goalie": "Ilya Sorokin"
+   },
+   "away": {
+    "team": "NYR",
+    "probable_goalie": "Joonas Korpisalo"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NYI -125",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892976",
+  "start_utc": "2026-12-21T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "EDM",
+    "probable_goalie": "Devon Levi"
+   },
+   "away": {
+    "team": "ANA",
+    "probable_goalie": "Lukas Dostal"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "EDM -142",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401892977",
+  "start_utc": "2026-12-21T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "COL",
+    "probable_goalie": "Ilya Nabokov"
+   },
+   "away": {
+    "team": "SEA",
+    "probable_goalie": "Philipp Grubauer"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "COL -325",
+  "total": 6.5
+ }
+]
