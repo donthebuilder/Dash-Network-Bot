@@ -1,0 +1,691 @@
+{
+ "sport": "nba",
+ "fetched_utc": "2026-12-21T0125Z",
+ "date_et": "2026-12-20",
+ "rows": [
+  {
+   "sport": "nba",
+   "player": "Keaton Wagler",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "draftkings",
+   "price": 105,
+   "ticker": "KXNBAREB-26DEC20INDLAC-LACKWAGLER1-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    1075,
+    62
+   ],
+   "top_ev_pct": -0.5,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.0048,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.0163,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0252,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": 0.0053,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": 0.0153,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 3,
+   "result": "loss",
+   "profit": -1.0
+  },
+  {
+   "sport": "nba",
+   "player": "Ivica Zubac",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Rebounds",
+   "line": "11.5",
+   "book": "betmgm",
+   "price": -105,
+   "ticker": "KXNBAREB-26DEC20INDLAC-INDIZUBAC40-12",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+104/-108",
+   "resting_usd": [
+    887,
+    10
+   ],
+   "top_ev_pct": -5.2,
+   "fair_pct": 48.55,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+104/-108",
+     "ev": -0.0522,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "+104/-113",
+     "ev": -0.0632,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+104/-117",
+     "ev": -0.0717,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-108",
+     "ev": -0.0426,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-108",
+     "ev": -0.033,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 13,
+   "result": "win",
+   "profit": 0.9524
+  },
+  {
+   "sport": "nba",
+   "player": "Pascal Siakam",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Assists",
+   "line": "3.5",
+   "book": "fanduel",
+   "price": 116,
+   "ticker": "KXNBAAST-26DEC20INDLAC-INDPSIAKAM43-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+127/-133",
+   "resting_usd": [
+    750,
+    4
+   ],
+   "top_ev_pct": -6.1,
+   "fair_pct": 43.48,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+127/-133",
+     "ev": -0.0607,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+127/-138",
+     "ev": -0.0705,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -144",
+     "quote": "+127/-144",
+     "ev": -0.0817,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-133",
+     "ev": -0.05,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-133",
+     "ev": -0.0389,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 3,
+   "result": "loss",
+   "profit": -1.0
+  },
+  {
+   "sport": "nba",
+   "player": "Ivica Zubac",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Points",
+   "line": "14.5",
+   "book": "draftkings",
+   "price": 100,
+   "ticker": "KXNBAPTS-26DEC20INDLAC-INDIZUBAC40-15",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+113/-117",
+   "resting_usd": [
+    5631,
+    161
+   ],
+   "top_ev_pct": -7.0,
+   "fair_pct": 46.52,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+113/-117",
+     "ev": -0.0697,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+113/-122",
+     "ev": -0.0801,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+113/-127",
+     "ev": -0.09,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-117",
+     "ev": -0.0584,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.049,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 16,
+   "result": "win",
+   "profit": 1.0
+  },
+  {
+   "sport": "nba",
+   "player": "Brandon Ingram",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Rebounds",
+   "line": "5.5",
+   "book": "fanduel",
+   "price": -104,
+   "ticker": "KXNBAREB-26DEC20INDLAC-LACBINGRAM7-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-117",
+   "resting_usd": [
+    218,
+    47
+   ],
+   "top_ev_pct": -7.7,
+   "fair_pct": 47.08,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-117",
+     "ev": -0.0765,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.0867,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+108/-127",
+     "ev": -0.0965,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-117",
+     "ev": -0.0673,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-117",
+     "ev": -0.0577,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 3,
+   "result": "loss",
+   "profit": -1.0
+  },
+  {
+   "sport": "nba",
+   "player": "Kobe Sanders",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "fanduel",
+   "price": 126,
+   "ticker": "KXNBAREB-26DEC20INDLAC-LACKSANDERS4-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    198,
+    40
+   ],
+   "top_ev_pct": -8.5,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.0849,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0955,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.1074,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0733,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0632,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
+  },
+  {
+   "sport": "nba",
+   "player": "Pascal Siakam",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Rebounds",
+   "line": "5.5",
+   "book": "espnbet",
+   "price": -110,
+   "ticker": "KXNBAREB-26DEC20INDLAC-INDPSIAKAM43-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+108/-113",
+   "resting_usd": [
+    84,
+    31
+   ],
+   "top_ev_pct": -9.3,
+   "fair_pct": 47.51,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+108/-113",
+     "ev": -0.0929,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+108/-117",
+     "ev": -0.1012,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+108/-122",
+     "ev": -0.1112,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +104",
+     "quote": "+104/-113",
+     "ev": -0.084,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-113",
+     "ev": -0.0746,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 5,
+   "result": "loss",
+   "profit": -1.0
+  },
+  {
+   "sport": "nba",
+   "player": "Aaron Nesmith",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Points",
+   "line": "14.5",
+   "book": "draftkings",
+   "price": 100,
+   "ticker": "KXNBAPTS-26DEC20INDLAC-INDANESMITH23-15",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+122/-127",
+   "resting_usd": [
+    4904,
+    84
+   ],
+   "top_ev_pct": -10.9,
+   "fair_pct": 44.55,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+122/-127",
+     "ev": -0.109,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+122/-133",
+     "ev": -0.1204,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+122/-138",
+     "ev": -0.1295,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-127",
+     "ev": -0.0987,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": -0.09,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 16,
+   "result": "win",
+   "profit": 1.0
+  },
+  {
+   "sport": "nba",
+   "player": "Andrew Nembhard",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "espnbet",
+   "price": 130,
+   "ticker": "KXNBAREB-26DEC20INDLAC-INDANEMBHARD2-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+156/-163",
+   "resting_usd": [
+    1454,
+    10
+   ],
+   "top_ev_pct": -11.4,
+   "fair_pct": 38.54,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+156/-163",
+     "ev": -0.1135,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+156/-170",
+     "ev": -0.1249,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+156/-178",
+     "ev": -0.1373,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-163",
+     "ev": -0.1028,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-163",
+     "ev": -0.0916,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 5,
+   "result": "win",
+   "profit": 1.3
+  },
+  {
+   "sport": "nba",
+   "player": "Tj Mcconnell",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Assists",
+   "line": "5.5",
+   "book": "betmgm",
+   "price": 115,
+   "ticker": "KXNBAAST-26DEC20INDLAC-INDTMCCONNELL9-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    1,
+    105
+   ],
+   "top_ev_pct": -12.9,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.1294,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.1396,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.1508,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.1088,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-150",
+     "ev": -0.0967,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 6,
+   "result": "win",
+   "profit": 1.15
+  },
+  {
+   "sport": "nba",
+   "player": "Darius Garland",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Points",
+   "line": "19.5",
+   "book": "betmgm",
+   "price": -105,
+   "ticker": "KXNBAPTS-26DEC20INDLAC-LACDGARLAND10-20",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+122/-127",
+   "resting_usd": [
+    165,
+    1
+   ],
+   "top_ev_pct": -13.0,
+   "fair_pct": 44.55,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+122/-127",
+     "ev": -0.1302,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+122/-133",
+     "ev": -0.1414,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+122/-138",
+     "ev": -0.1502,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-127",
+     "ev": -0.1201,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": -0.1117,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 18,
+   "result": "loss",
+   "profit": -1.0
+  },
+  {
+   "sport": "nba",
+   "player": "Max Strus",
+   "game": "IND@LAC",
+   "starts_at": "2026-12-21T03:00:00.000Z",
+   "market": "Points",
+   "line": "9.5",
+   "book": "caesars",
+   "price": 105,
+   "ticker": "KXNBAPTS-26DEC20INDLAC-LACMSTRUSSF-10",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+133/-150",
+   "resting_usd": [
+    85,
+    8
+   ],
+   "top_ev_pct": -15.0,
+   "fair_pct": 41.45,
+   "fetched_utc": "2026-12-21T01:25:44.107149+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+133/-150",
+     "ev": -0.1502,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+133/-156",
+     "ev": -0.1599,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+133/-163",
+     "ev": -0.1707,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +127",
+     "quote": "+127/-150",
+     "ev": -0.1387,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +122",
+     "quote": "+122/-150",
+     "ev": -0.1286,
+     "flag": "IGNORED (thin)"
+    }
+   ],
+   "actual": 25,
+   "result": "win",
+   "profit": 1.05
+  }
+ ]
+}
