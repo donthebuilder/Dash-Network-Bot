@@ -1,0 +1,21 @@
+[
+ {
+  "sport": "nfl",
+  "game_id": "401873139",
+  "start_utc": "2026-12-22T01:15Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "KC",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "NE",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "KC -10.5",
+  "total": 36.5
+ }
+]
