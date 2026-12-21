@@ -1,0 +1,105 @@
+{
+ "day": "2026-12-21",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401892978",
+   "start_utc": "2026-12-21T19:00Z",
+   "team": "TOR",
+   "what": "goalie",
+   "value": "Anthony Stolarz",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 789
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892978",
+   "start_utc": "2026-12-21T19:00Z",
+   "team": "WSH",
+   "what": "goalie",
+   "value": "Logan Thompson",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 789
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892979",
+   "start_utc": "2026-12-22T00:00Z",
+   "team": "FLA",
+   "what": "goalie",
+   "value": "Jacob Markstrom",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 1089
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892979",
+   "start_utc": "2026-12-22T00:00Z",
+   "team": "STL",
+   "what": "goalie",
+   "value": "Joel Hofer",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 1089
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892980",
+   "start_utc": "2026-12-22T00:00Z",
+   "team": "PHI",
+   "what": "goalie",
+   "value": "Joseph Woll",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 1089
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892980",
+   "start_utc": "2026-12-22T00:00Z",
+   "team": "CBJ",
+   "what": "goalie",
+   "value": "Cam Talbot",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 1089
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892981",
+   "start_utc": "2026-12-22T02:00Z",
+   "team": "VAN",
+   "what": "goalie",
+   "value": "Leevi Merilainen",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 1209
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892981",
+   "start_utc": "2026-12-22T02:00Z",
+   "team": "UTA",
+   "what": "goalie",
+   "value": "Karel Vejmelka",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 1209
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892982",
+   "start_utc": "2026-12-22T03:00Z",
+   "team": "VGK",
+   "what": "goalie",
+   "value": "Carter Hart",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 1269
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892982",
+   "start_utc": "2026-12-22T03:00Z",
+   "team": "CAR",
+   "what": "goalie",
+   "value": "Pyotr Kochetkov",
+   "first_seen_utc": "2026-12-21T05:51:02Z",
+   "mins_before_start": 1269
+  }
+ ]
+}
