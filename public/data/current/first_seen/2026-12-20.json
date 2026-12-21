@@ -420,6 +420,46 @@
    "value": "Expected:Brandon Ingram|Kobe Sanders|Darius Garland|Isaiah Jackson|Brook Lopez",
    "first_seen_utc": "2026-12-20T21:38:26Z",
    "mins_before_start": 322
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910156",
+   "start_utc": "2026-12-21T01:00Z",
+   "team": "BOS",
+   "what": "starters",
+   "value": "Confirmed:Jordan Walsh|Paul George|Derrick White|Jayson Tatum|Luka Garza",
+   "first_seen_utc": "2026-12-21T01:17:31Z",
+   "mins_before_start": -18
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910156",
+   "start_utc": "2026-12-21T01:00Z",
+   "team": "DET",
+   "what": "starters",
+   "value": "Confirmed:Isaiah Joe|Ausar Thompson|Daniss Jenkins|Duncan Robinson|John Collins",
+   "first_seen_utc": "2026-12-21T01:17:31Z",
+   "mins_before_start": -18
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910157",
+   "start_utc": "2026-12-21T01:00Z",
+   "team": "MIL",
+   "what": "starters",
+   "value": "Confirmed:Ryan Rollins|AJ Green|Brayden Burries|Kyle Kuzma|Kel'el Ware",
+   "first_seen_utc": "2026-12-21T01:17:31Z",
+   "mins_before_start": -18
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910157",
+   "start_utc": "2026-12-21T01:00Z",
+   "team": "GS",
+   "what": "starters",
+   "value": "Confirmed:Brandin Podziemski|Gui Santos|Stephen Curry|Yaxel Lendeborg|Charles Bassey",
+   "first_seen_utc": "2026-12-21T01:17:31Z",
+   "mins_before_start": -18
   }
  ]
 }
