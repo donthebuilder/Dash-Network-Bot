@@ -12,9 +12,10 @@ name: Bot tests
 on:
   push:
     branches: [main]
-    paths: ["bots/**", "tests/**", ".github/workflows/tests.yml"]
+    # .github/** and scripts/** (2026-12-22): several tests guard the publish and seal scripts and the workflows; a change there used to skip them
+    paths: ["bots/**", "tests/**", "scripts/**", ".github/**", "docs/HARNESS.md"]
   pull_request:
-    paths: ["bots/**", "tests/**"]
+    paths: ["bots/**", "tests/**", "scripts/**", ".github/**", "docs/HARNESS.md"]
 
 concurrency:
   group: bot-tests-${{ github.ref }}
@@ -37,26 +38,7 @@ jobs:
           # model_registry / trajectory / savant_feeds / config_fingerprint failed to import and the tests
           # passed with those features switched off (2026-10-20).
           PYTHONPATH: .:bots
+          PYTHON: python
           KNOWN_BROKEN: ""
-        run: |
-          set -u
-          failed=""; passed=0
-          for t in tests/test_*.py; do
-            n=$(basename "$t")
-            # run as a local run would: GitHub's run id makes every run_id in this
-            # job identical, and two tests check that separate runs differ
-            # A pytest-style file (def test_..., no __main__ runner) run as a plain script only DEFINES its
-            # tests and exits 0: 21 of 114 files passed that way without one assertion running, which hid two
-            # failing registry tests and a stale prediction-log shape test (2026-11-19). Those run under pytest.
-            run="python"
-            if grep -q "^def test_" "$t" && ! grep -q "__main__" "$t"; then run="python -m pytest -q -p no:cacheprovider"; fi
-            if timeout 180 env -u GITHUB_RUN_ID -u GITHUB_RUN_ATTEMPT -u GITHUB_ACTIONS $run "$t" > "/tmp/$n.log" 2>&1; then
-              passed=$((passed+1))
-            elif [[ " $KNOWN_BROKEN " == *" $n "* ]]; then
-              echo "::warning::$n is on KNOWN_BROKEN (still failing)"
-            else
-              echo "::error::$n failed"; tail -20 "/tmp/$n.log"; failed="$failed $n"
-            fi
-          done
-          echo "passed: $passed"
-          [ -z "$failed" ] || { echo "FAILED:$failed"; exit 1; }
+        # ONE runner for CI and a laptop (2026-12-22): scripts/run_tests.sh holds the loop that used to be typed here.
+        run: bash scripts/run_tests.sh

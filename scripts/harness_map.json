@@ -1,0 +1,110 @@
+{
+  "_about": "THE BOT'S HARNESS MAP (2026-12-22). Every tests/test_*.py lives in exactly ONE area, every workflow is named with what it is for. scripts/harness.py reads this and writes docs/HARNESS.md; tests/test_harness_map.py fails when a test or a workflow is not placed or the doc is out of date. The site's side of the map is docs/HARNESS.md in the site repo.",
+  "areas": {
+    "mlb": {
+      "title": "MLB (MOONSHOT): the board, the model, the lock, grading",
+      "what": "The home run model and its lanes, the daily board, the pregame lock and the graded record. Off for the offseason: its workflows' schedules are commented out until spring training.",
+      "truth": ["bots/mlb_dashboard.py", "bots/pick_lock.py", "bots/model_registry.py", "bots/make_slim.py", "bots/live_results_tracker.py", "docs/MODELS.md"],
+      "tests": ["backfill_bbe_history", "bbe_pitch_capture", "blank_profile", "board_slots", "capture_completeness", "comeback_board", "config_fingerprint", "crushed_homer_label", "due_study", "eval_report", "freeze_pregame_rows", "hr_gate_label", "hr_label_shadow", "hr_pace_flag", "hr_tiers", "hr_v3_shadow", "lineup_confirm_player_level", "lock_uses_real_lineup", "locked_feature_join", "meatball_hand_split", "missed_signals", "mlb_hits_data", "mlb_not_scored", "mlb_prior_shrink", "model_foundation", "moneyball", "moneyline_bot", "pick_lock_failed_read", "pick_lock_por_rows", "pick_lock_pregame_record", "pick_lock_slate_date", "pick_lock_tickets", "pick_map_alignment_and_bom", "pinched_restore", "pitch_match_term", "pitch_usage_scaling", "pitcher_bb9", "pitcher_xhr_registration", "playable_games", "playoff_odds", "precision_study", "prediction_of_record", "probable_pitcher_precedence", "regrade_stale", "running_game", "savant_feeds", "shadow_picks", "shrinkage_and_coverage", "situational_splits", "slate_eval", "snapshot_and_sb", "spray_archive", "spring_training", "statcast_profile_cache", "tracker_designation_join", "tracker_grading_fixes", "tracker_locked_holder", "v3_signal_convergence"]
+    },
+    "nfl": {
+      "title": "NFL (TUDDY): the week file, the pick card, the game calls, grading",
+      "what": "Builds the week's board and pick card, locks it at each kickoff, grades it, and writes the touchdown log. Live in season.",
+      "truth": ["bots/nfl/nfl_bot.py", "bots/nfl/nfl_picks.py", "bots/nfl/nfl_game_calls.py", "bots/nfl/nfl_pick_lock.py", "bots/nfl/nfl_results.py", "bots/nfl/nfl_td_log.py", "bots/nfl/SCORING.md"],
+      "tests": ["nfl_audit_fixes", "nfl_config_fingerprint", "nfl_def_stops", "nfl_disruption", "nfl_espn_rest_weather", "nfl_failed_reads", "nfl_field_plays", "nfl_game_calls", "nfl_gamelog_context", "nfl_keeps_stat", "nfl_leak_safety", "nfl_matchup_week", "nfl_odds_fetch", "nfl_offense_value", "nfl_pass_td_lines", "nfl_pbp", "nfl_pick_lock_dupes", "nfl_pick_lock_own_kickoff", "nfl_playtime_shadow", "nfl_prediction_log", "nfl_registry", "nfl_results_grade_position_eligibility", "nfl_results_lines_filter", "nfl_returning_starter", "nfl_scoring_cutoff", "nfl_season_has_ended", "nfl_td_log_pending", "nfl_td_one", "nfl_td_reweight", "nfl_td_v3_shadow", "nfl_thin_logs"]
+    },
+    "fantasy": {
+      "title": "FRANCHISE: the fantasy stats file",
+      "what": "One script: the week's box-score lines the site's fantasy league scores from.",
+      "truth": ["bots/nfl/nfl_fantasy_stats.py"],
+      "tests": ["nfl_fantasy_stats"]
+    },
+    "nhl_nba": {
+      "title": "NHL and NBA: odds fetch and shadow logs",
+      "what": "The hockey and basketball models and boards live in the SITE. Here: the odds fetchers (off), the shadow logs and the residual scan.",
+      "truth": ["bots/nhl/nhl_odds_fetch.py", "bots/nba/nba_odds_fetch.py", "bots/shadow_log.py", "bots/nhl_residual_scan.py"],
+      "tests": ["nhl_odds_fetch", "nhl_residual_scan", "nba_odds_fetch", "model_harness"]
+    },
+    "picks": {
+      "title": "Called picks: the one picker, availability, the baseball tiers",
+      "what": "The rules shared with the site: who may be called (availability), one pick a team a lane (the picker), the baseball tiers. Each runs the same case table the site runs.",
+      "truth": ["bots/called_picker.py", "bots/availability.py", "bots/mlb_tiers.py", "bots/mlb_tier_inputs.py", "bots/headline_lane.py"],
+      "tests": ["called_picker", "mlb_tiers", "mlb_tier_daily", "mlb_tier_inputs", "mlb_tier_role_map", "headline_lane", "availability", "board_availability", "mlb_role_availability"]
+    },
+    "paid": {
+      "title": "Paid picks stay paid: the seal",
+      "what": "Every published file is sealed, sealed while live, or plain by a reviewed list; a file on no list is sealed by default.",
+      "truth": [".github/scripts/seal_data.sh", "bots/sealed_data.py", "tests/fixtures/seal_cases.json"],
+      "tests": ["seal_cases", "seal_data", "seal_move3", "public_log", "leak_scan", "discord_members_no_leak"]
+    },
+    "data": {
+      "title": "Data plumbing: publishing, the data branch, history, odds",
+      "what": "How files reach the data branch and the history branch, the fetch and retry guards, the staleness watch, the shared odds snapshots, pairs and pools.",
+      "truth": [".github/scripts/publish_data.sh", ".github/scripts/fetch_data_branch.sh", "bots/staleness_watch.py", "bots/odds_fetch.py"],
+      "tests": ["fetch_data_branch", "fetch_retry", "publish_fetch_guard", "today_verify_fetch", "detail_manifest", "make_slim_short_slate", "staleness_windows", "bbe_sparse_clone", "v3_commit_staging", "workflow_deps", "live_jobs_l4", "lineup_first_seen", "odds_movement", "odds_slate_cap", "odds_snapshot_freeze", "pair_history_v2", "pair_pool_probability", "pools_6man_legacy", "harness_map"]
+    },
+    "discord": {
+      "title": "Bot-side Discord (MLB only, off with MLB)",
+      "what": "The MLB slate board, live digest and bullpen-door posts. Every other post is the site's. These come back when the MLB workflows are switched on in spring, if the webhooks are still set.",
+      "truth": ["bots/discord_post.py", "bots/pen_door_watch.py", "bots/copy_pendoor.py"],
+      "tests": ["discord_digest_fixes", "pen_door_copy", "pen_door_fold", "pen_door_sweep"]
+    }
+  },
+  "workflows": {
+    "nfl.yml": ["nfl", "the NFL slate: roster, board, odds, lock, results, TD log, publish"],
+    "nfl-fantasy-stats.yml": ["fantasy", "FRANCHISE box-score lines during and after games"],
+    "shadow-nfl.yml": ["nfl", "NFL shadow models and team lines, to the history branch"],
+    "shadow-nba.yml": ["nhl_nba", "NBA shadow log, team lines, game sim"],
+    "shadow-nhl.yml": ["nhl_nba", "NHL shadow log, team lines, game sim"],
+    "live-markets.yml": ["data", "live prices and live edges, to the history branch"],
+    "ev-scan.yml": ["data", "the EV log: snapshot, grade, report"],
+    "injury-snapshot.yml": ["picks", "injury snapshots, lineups, the numerology log"],
+    "first-seen.yml": ["data", "when a lineup, goalie or starter was first seen"],
+    "odds-log.yml": ["data", "copies dated odds files to the history branch"],
+    "archive-accumulating.yml": ["data", "archives files the keep caps will drop"],
+    "staleness.yml": ["data", "turns red when a published board is stale (GitHub emails the owner)"],
+    "writeup-shots.yml": ["nfl", "screenshots of called-player pages for the site's write-ups"],
+    "today.yml": ["mlb", "the MLB day: board, lock, odds, slim files, tier picks"],
+    "results.yml": ["mlb", "MLB grading and the live results tracker"],
+    "pen-door.yml": ["discord", "MLB pitching changes to Discord"],
+    "mlb-nightly-caches.yml": ["mlb", "pair history, companion, spray and context caches"],
+    "hr-v3-shadow.yml": ["mlb", "the HR v3 shadow model: harvest, score, grade"],
+    "shadow-mlb.yml": ["mlb", "MLB lanes and the shadow log"],
+    "mlb-tier-state.yml": ["picks", "the baseball tier state (needs MLB_TIER_PICKS=on to be read)"],
+    "boards.yml": ["nhl_nba", "cross-sport boards the site never read (off since 2026-11-23)"],
+    "nba-odds.yml": ["nhl_nba", "NBA odds fetch"],
+    "nhl-odds.yml": ["nhl_nba", "NHL odds fetch"],
+    "model-harness.yml": ["nhl_nba", "the private cross-sport model scoreboard"],
+    "my-picks.yml": ["data", "his own picks report"],
+    "accountability.yml": ["mlb", "season memory and the weekly autopsy"],
+    "archive-health.yml": ["mlb", "leak scan and the due study on the archive"],
+    "precision-study.yml": ["mlb", "the monthly precision study"],
+    "mlb-record-repair.yml": ["mlb", "repair the MLB record (by hand)"],
+    "nfl-regrade.yml": ["nfl", "regrade an NFL week (by hand)"],
+    "nfl-odds-probe.yml": ["nfl", "probe the NFL odds providers, writes nothing (by hand)"],
+    "pairhist-v2.yml": ["data", "rebuild pair history v2 (by hand)"],
+    "twitter-replies.yml": ["discord", "the old X reply bot (by hand; schedule deleted 2026-10-20)"],
+    "tests.yml": ["data", "CI: every test file on each push and pull request"]
+  },
+  "shared": [
+    ["tests/fixtures/availability_cases.json", "scripts/fixtures/availability-cases.json", "tests/test_availability.py"],
+    ["tests/fixtures/seal_cases.json", "scripts/fixtures/seal-cases.json", "tests/test_seal_cases.py"],
+    ["tests/fixtures/picker_cases.json", "scripts/fixtures/picker-cases.json", "tests/test_called_picker.py"],
+    ["tests/fixtures/mlb_tier_cases.json", "scripts/fixtures/mlb-tier-cases.json", "tests/test_mlb_tiers.py"]
+  ],
+  "rules": [
+    "The bot posts nothing to X or Threads and, outside MLB, nothing to Discord. It builds files and publishes them; the site does the rest.",
+    "A table shared with the site changes in BOTH repos in the same sitting, and the SITE SHIPS FIRST. Each shared table's sha256 is pinned in its test here and in its check there.",
+    "A seal-list change touches three places: .github/scripts/seal_data.sh, bots/sealed_data.py, and the site's lib/data/sealed.js, with seal_cases.json as the shared table.",
+    "A model change is a new version (docs/MODELS.md, bots/model_registry.py). Graded rows are never rewritten. Nothing pregame is written at or after the start.",
+    "Jobs run on GitHub, never on a laptop. A new workflow gets a line in scripts/harness_map.json or tests/test_harness_map.py fails.",
+    "A new test file goes in ONE area in scripts/harness_map.json, then: python3 scripts/harness.py --write.",
+    "Spring restart is by hand: uncomment the MLB workflows' schedules, seed the tier state, then regenerate this page (the workflow table shows each one's state from its file)."
+  ],
+  "thin": [
+    "Run by a live schedule with no test at all: nfl_roster, export_report, nfl_signal_audit, nfl_preplay_pools (nfl.yml); nfl_shadow (shadow-nfl); team_live (the three shadow workflows).",
+    "Run by a live schedule, touched only by a folder or text check: ev_log, shadow_log, numerology_log, lineups.",
+    "Back with MLB in spring, no test: player_splits, roster_cache, odds_history, fetch_site_odds, backtest_report, build_pick_matrix, context_pack, hr_companion_cache, pair_history_cache, spray_cache, mlb_lanes.",
+    "No test for the EV and de-vig code (devig, devig_sgo, devig_board, devig_check, ev_process) or the team models (team_models, team_live, team_clv, game_lines, live_spread)."
+  ]
+}
