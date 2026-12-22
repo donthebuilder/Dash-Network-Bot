@@ -28,7 +28,7 @@ It builds the baseball and football models and every sport's data files, seals t
 - A table shared with the site changes in BOTH repos in the same sitting, and the SITE SHIPS FIRST. Each shared table's sha256 is pinned in its test here and in its check there.
 - A seal-list change touches three places: .github/scripts/seal_data.sh, bots/sealed_data.py, and the site's lib/data/sealed.js, with seal_cases.json as the shared table.
 - A model change is a new version (docs/MODELS.md, bots/model_registry.py). Graded rows are never rewritten. Nothing pregame is written at or after the start.
-- Jobs run on GitHub, never on a laptop. A new workflow gets a line in scripts/harness_map.json or tests/test_harness_map.py fails.
+- Jobs run on GitHub, never on a laptop. The one exception is by hand, in an outage: `python3 scripts/run_local.py` lists every workflow and `--run <workflow>` prints its commands (it runs nothing). A new workflow gets a line in scripts/harness_map.json or tests/test_harness_map.py fails.
 - A new test file goes in ONE area in scripts/harness_map.json, then: python3 scripts/harness.py --write.
 - Spring restart is by hand: uncomment the MLB workflows' schedules, seed the tier state, then regenerate this page (the workflow table shows each one's state from its file).
 
@@ -44,7 +44,7 @@ Every test file lives in exactly one.
 | `nhl_nba` | NHL and NBA: odds fetch and shadow logs | 4 | 6 |
 | `picks` | Called picks: the one picker, availability, the baseball tiers | 9 | 2 |
 | `paid` | Paid picks stay paid: the seal | 6 | 0 |
-| `data` | Data plumbing: publishing, the data branch, history, odds | 19 | 9 |
+| `data` | Data plumbing: publishing, the data branch, history, odds | 20 | 9 |
 | `discord` | Bot-side Discord (MLB only, off with MLB) | 4 | 2 |
 
 ### MLB (MOONSHOT): the board, the model, the lock, grading
@@ -99,9 +99,9 @@ Tests (6): `discord_members_no_leak`, `leak_scan`, `public_log`, `seal_cases`, `
 
 Area key: `data`. How files reach the data branch and the history branch, the fetch and retry guards, the staleness watch, the shared odds snapshots, pairs and pools.
 
-Files of record: `.github/scripts/publish_data.sh`, `.github/scripts/fetch_data_branch.sh`, `bots/staleness_watch.py`, `bots/odds_fetch.py`.
+Files of record: `.github/scripts/publish_data.sh`, `.github/scripts/fetch_data_branch.sh`, `bots/staleness_watch.py`, `bots/odds_fetch.py`, `scripts/run_local.py`.
 
-Tests (19): `bbe_sparse_clone`, `detail_manifest`, `fetch_data_branch`, `fetch_retry`, `harness_map`, `lineup_first_seen`, `live_jobs_l4`, `make_slim_short_slate`, `odds_movement`, `odds_slate_cap`, `odds_snapshot_freeze`, `pair_history_v2`, `pair_pool_probability`, `pools_6man_legacy`, `publish_fetch_guard`, `staleness_windows`, `today_verify_fetch`, `v3_commit_staging`, `workflow_deps`.
+Tests (20): `bbe_sparse_clone`, `detail_manifest`, `fetch_data_branch`, `fetch_retry`, `harness_map`, `lineup_first_seen`, `live_jobs_l4`, `make_slim_short_slate`, `odds_movement`, `odds_slate_cap`, `odds_snapshot_freeze`, `pair_history_v2`, `pair_pool_probability`, `pools_6man_legacy`, `publish_fetch_guard`, `run_local`, `staleness_windows`, `today_verify_fetch`, `v3_commit_staging`, `workflow_deps`.
 
 ### Bot-side Discord (MLB only, off with MLB)
 
