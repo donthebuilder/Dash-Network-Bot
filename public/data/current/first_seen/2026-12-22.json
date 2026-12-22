@@ -220,6 +220,86 @@
    "value": "Alex Nedeljkovic",
    "first_seen_utc": "2026-12-22T06:49:50Z",
    "mins_before_start": 1190
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892983",
+   "start_utc": "2026-12-23T00:00Z",
+   "team": "TB",
+   "what": "goalie",
+   "value": "Andrei Vasilevskiy",
+   "first_seen_utc": "2026-12-22T19:21:35Z",
+   "mins_before_start": 278
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892986",
+   "start_utc": "2026-12-23T00:00Z",
+   "team": "BUF",
+   "what": "goalie",
+   "value": "Colten Ellis",
+   "first_seen_utc": "2026-12-22T19:21:35Z",
+   "mins_before_start": 278
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910169",
+   "start_utc": "2026-12-23T00:00Z",
+   "team": "WSH",
+   "what": "starters",
+   "value": "Expected:Kyshawn George|AJ Dybantsa|Trae Young|Anthony Davis|Alex Sarr",
+   "first_seen_utc": "2026-12-22T19:21:35Z",
+   "mins_before_start": 278
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910169",
+   "start_utc": "2026-12-23T00:00Z",
+   "team": "TOR",
+   "what": "starters",
+   "value": "Expected:Jamal Shead|RJ Barrett|Immanuel Quickley|Allen Graves|Jakob Poeltl",
+   "first_seen_utc": "2026-12-22T19:21:35Z",
+   "mins_before_start": 278
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910170",
+   "start_utc": "2026-12-23T01:00Z",
+   "team": "OKC",
+   "what": "starters",
+   "value": "Expected:Jared McCain|Bennett Stirtz|Shai Gilgeous-Alexander|Kenrich Williams|Isaiah Hartenstein",
+   "first_seen_utc": "2026-12-22T19:21:35Z",
+   "mins_before_start": 338
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910170",
+   "start_utc": "2026-12-23T01:00Z",
+   "team": "DET",
+   "what": "starters",
+   "value": "Expected:Isaiah Joe|Duncan Robinson|Daniss Jenkins|Ausar Thompson|John Collins",
+   "first_seen_utc": "2026-12-22T19:21:35Z",
+   "mins_before_start": 338
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910171",
+   "start_utc": "2026-12-23T03:30Z",
+   "team": "GS",
+   "what": "starters",
+   "value": "Expected:Brandin Podziemski|Gui Santos|Stephen Curry|Yaxel Lendeborg|Draymond Green",
+   "first_seen_utc": "2026-12-22T19:21:35Z",
+   "mins_before_start": 488
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910171",
+   "start_utc": "2026-12-23T03:30Z",
+   "team": "DAL",
+   "what": "starters",
+   "value": "Expected:Caleb Martin|Zaccharie Risacher|Cooper Flagg|Morez Johnson Jr.|Daniel Gafford",
+   "first_seen_utc": "2026-12-22T19:21:35Z",
+   "mins_before_start": 488
   }
  ]
 }
