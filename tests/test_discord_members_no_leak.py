@@ -65,6 +65,7 @@ class Net:
 def set_env(**kw):
     for k in BOT_KEYS:
         os.environ.pop(k, None)
+    os.environ["BOT_DISCORD_POSTS"] = "on"   # the leak check is about WHERE a send goes, so sends are switched on
     os.environ.update(kw)
 
 

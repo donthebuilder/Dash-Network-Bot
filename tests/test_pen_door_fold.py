@@ -18,6 +18,7 @@ from bots import pen_door_watch as pdw
 # copy, and patches on it would never reach the watcher (2026-10-20).
 words = pdw.words
 fold = pdw.fold
+os.environ["BOT_DISCORD_POSTS"] = "on"   # this file tests what is sent; the switch itself is tests/test_discord_gate.py
 
 HOOK = "https://discord.com/api/webhooks/111/TEST-TOKEN"
 OWN = "https://discord.com/api/webhooks/222/TEST-OWN"

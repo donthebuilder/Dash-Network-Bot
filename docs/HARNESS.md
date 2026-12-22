@@ -24,7 +24,7 @@ It builds the baseball and football models and every sport's data files, seals t
 
 ## The rules
 
-- The bot posts nothing to X or Threads and, outside MLB, nothing to Discord. It builds files and publishes them; the site does the rest.
+- The bot posts nothing to X or Threads, and nothing to Discord unless BOT_DISCORD_POSTS is on (MLB posts only, bots/discord_gate.py). It builds files and publishes them; the site does the rest.
 - A table shared with the site changes in BOTH repos in the same sitting, and the SITE SHIPS FIRST. Each shared table's sha256 is pinned in its test here and in its check there.
 - A seal-list change touches three places: .github/scripts/seal_data.sh, bots/sealed_data.py, and the site's lib/data/sealed.js, with seal_cases.json as the shared table.
 - A model change is a new version (docs/MODELS.md, bots/model_registry.py). Graded rows are never rewritten. Nothing pregame is written at or after the start.
@@ -45,7 +45,7 @@ Every test file lives in exactly one.
 | `picks` | Called picks: the one picker, availability, the baseball tiers | 9 | 2 |
 | `paid` | Paid picks stay paid: the seal | 6 | 0 |
 | `data` | Data plumbing: publishing, the data branch, history, odds | 20 | 9 |
-| `discord` | Bot-side Discord (MLB only, off with MLB) | 4 | 2 |
+| `discord` | Bot-side Discord (MLB only, off by default) | 5 | 2 |
 
 ### MLB (MOONSHOT): the board, the model, the lock, grading
 
@@ -103,13 +103,13 @@ Files of record: `.github/scripts/publish_data.sh`, `.github/scripts/fetch_data_
 
 Tests (20): `bbe_sparse_clone`, `detail_manifest`, `fetch_data_branch`, `fetch_retry`, `harness_map`, `lineup_first_seen`, `live_jobs_l4`, `make_slim_short_slate`, `odds_movement`, `odds_slate_cap`, `odds_snapshot_freeze`, `pair_history_v2`, `pair_pool_probability`, `pools_6man_legacy`, `publish_fetch_guard`, `run_local`, `staleness_windows`, `today_verify_fetch`, `v3_commit_staging`, `workflow_deps`.
 
-### Bot-side Discord (MLB only, off with MLB)
+### Bot-side Discord (MLB only, off by default)
 
-Area key: `discord`. The MLB slate board, live digest and bullpen-door posts. Every other post is the site's. These come back when the MLB workflows are switched on in spring, if the webhooks are still set.
+Area key: `discord`. The MLB slate board, live digest and bullpen-door posts. Every other post is the site's. The website is the one voice on Discord, so these are off unless BOT_DISCORD_POSTS is on (add `BOT_DISCORD_POSTS: on` to a workflow's env to turn them back on).
 
-Files of record: `bots/discord_post.py`, `bots/pen_door_watch.py`, `bots/copy_pendoor.py`.
+Files of record: `bots/discord_gate.py`, `bots/discord_post.py`, `bots/pen_door_watch.py`, `bots/copy_pendoor.py`.
 
-Tests (4): `discord_digest_fixes`, `pen_door_copy`, `pen_door_fold`, `pen_door_sweep`.
+Tests (5): `discord_digest_fixes`, `discord_gate`, `pen_door_copy`, `pen_door_fold`, `pen_door_sweep`.
 
 ## The workflows
 

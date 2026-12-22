@@ -20,6 +20,7 @@ import urllib.request
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bots"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
+os.environ["BOT_DISCORD_POSTS"] = "on"   # this file tests what is sent; the switch itself is tests/test_discord_gate.py
 import discord_post  # noqa: E402
 import digest_budget  # noqa: E402
 import live_results_tracker as t  # noqa: E402

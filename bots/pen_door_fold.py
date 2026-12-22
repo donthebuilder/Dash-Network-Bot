@@ -21,8 +21,9 @@ import urllib.request
 
 try:
     import discord_post
+    import discord_gate
 except ImportError:
-    from bots import discord_post
+    from bots import discord_post, discord_gate
 
 MAX_LINES = 8          # a game's status keeps its newest lines
 KEEP_DAYS = 3          # game-status state older than this is dropped
@@ -187,6 +188,8 @@ def upsert_message(url: str, payload: dict, msg_id: str | None, opener=None, sle
 def publish_game_status(st: dict, pk, day: str, title: str, new_lines: list[str], footer: str, urls: list[str],
                         opener=None, sleep=None) -> tuple[int, int]:
     """Add the lines to the game's one status message and send it (edit if it exists). Returns (delivered, failed)."""
+    if not discord_gate.posts_allowed("game status"):
+        return 0, 0
     rec = add_lines(st, pk, day, new_lines)
     payload = game_status_payload(title, rec["lines"], footer)
     ok = bad = 0
@@ -203,6 +206,8 @@ def publish_game_status(st: dict, pk, day: str, title: str, new_lines: list[str]
 
 def send_plain(urls: list[str], payload: dict, opener=None, sleep=None) -> tuple[int, int]:
     """One new message per hook (own webhook posts are never edited). Returns (delivered, failed)."""
+    if not discord_gate.posts_allowed("own-server post"):
+        return 0, 0
     ok = bad = 0
     for url in urls:
         try:

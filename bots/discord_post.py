@@ -19,6 +19,11 @@ import time
 import urllib.error
 import urllib.request
 
+try:
+    import discord_gate
+except ImportError:
+    from bots import discord_gate
+
 USER_AGENT = "moonshot-bot"
 MAX_RETRIES = 3          # extra tries after the first, only ever for a 429
 MAX_WAIT_SECONDS = 30.0  # never sleep longer than this for one Retry-After
@@ -82,6 +87,8 @@ def post(raw_secret: str, payload: dict, timeout: int = 15,
          opener=None, sleep=None) -> tuple[int, int]:
     """POST payload to every URL in the secret. Returns (delivered, failed).
     A failure on one URL never blocks the rest, and is printed to stderr."""
+    if not discord_gate.posts_allowed("post"):
+        return 0, 0
     body = json.dumps(payload).encode("utf-8")
     ok = bad = 0
     for url in webhook_urls(raw_secret):

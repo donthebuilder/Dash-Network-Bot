@@ -287,7 +287,11 @@ def main() -> int:
 
     if not a.quiet:
         hook = os.environ.get("DISCORD_WEBHOOK", "")
-        if hook:
+        try:
+            import discord_gate
+        except ImportError:
+            from bots import discord_gate
+        if hook and discord_gate.posts_allowed("weekly autopsy"):
             L = [f"**🔬 Weekly autopsy** — {dates[0]} → {dates[-1]}",
                  "_Where the model was wrong, and what it was looking at when it was._", ""]
             if report["worst_misses"]:

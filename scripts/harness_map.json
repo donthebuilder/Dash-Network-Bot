@@ -44,10 +44,10 @@
       "tests": ["fetch_data_branch", "fetch_retry", "publish_fetch_guard", "today_verify_fetch", "detail_manifest", "make_slim_short_slate", "staleness_windows", "bbe_sparse_clone", "v3_commit_staging", "workflow_deps", "live_jobs_l4", "lineup_first_seen", "odds_movement", "odds_slate_cap", "odds_snapshot_freeze", "pair_history_v2", "pair_pool_probability", "pools_6man_legacy", "harness_map", "run_local"]
     },
     "discord": {
-      "title": "Bot-side Discord (MLB only, off with MLB)",
-      "what": "The MLB slate board, live digest and bullpen-door posts. Every other post is the site's. These come back when the MLB workflows are switched on in spring, if the webhooks are still set.",
-      "truth": ["bots/discord_post.py", "bots/pen_door_watch.py", "bots/copy_pendoor.py"],
-      "tests": ["discord_digest_fixes", "pen_door_copy", "pen_door_fold", "pen_door_sweep"]
+      "title": "Bot-side Discord (MLB only, off by default)",
+      "what": "The MLB slate board, live digest and bullpen-door posts. Every other post is the site's. The website is the one voice on Discord, so these are off unless BOT_DISCORD_POSTS is on (add `BOT_DISCORD_POSTS: on` to a workflow's env to turn them back on).",
+      "truth": ["bots/discord_gate.py", "bots/discord_post.py", "bots/pen_door_watch.py", "bots/copy_pendoor.py"],
+      "tests": ["discord_digest_fixes", "discord_gate", "pen_door_copy", "pen_door_fold", "pen_door_sweep"]
     }
   },
   "workflows": {
@@ -93,7 +93,7 @@
     ["tests/fixtures/mlb_tier_cases.json", "scripts/fixtures/mlb-tier-cases.json", "tests/test_mlb_tiers.py"]
   ],
   "rules": [
-    "The bot posts nothing to X or Threads and, outside MLB, nothing to Discord. It builds files and publishes them; the site does the rest.",
+    "The bot posts nothing to X or Threads, and nothing to Discord unless BOT_DISCORD_POSTS is on (MLB posts only, bots/discord_gate.py). It builds files and publishes them; the site does the rest.",
     "A table shared with the site changes in BOTH repos in the same sitting, and the SITE SHIPS FIRST. Each shared table's sha256 is pinned in its test here and in its check there.",
     "A seal-list change touches three places: .github/scripts/seal_data.sh, bots/sealed_data.py, and the site's lib/data/sealed.js, with seal_cases.json as the shared table.",
     "A model change is a new version (docs/MODELS.md, bots/model_registry.py). Graded rows are never rewritten. Nothing pregame is written at or after the start.",

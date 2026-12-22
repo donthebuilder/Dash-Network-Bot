@@ -66,10 +66,12 @@ try:
     import discord_post
     import copy_pendoor as words
     import pen_door_fold as fold
+    import discord_gate
 except ImportError:
     from bots import discord_post
     from bots import copy_pendoor as words
     from bots import pen_door_fold as fold
+    from bots import discord_gate
 
 API = "https://statsapi.mlb.com/api/v1"
 FEED_FIELDS = ("gameData,teams,home,away,abbreviation,liveData,plays,allPlays,"
@@ -143,6 +145,8 @@ def _deliver(payload: dict) -> tuple[int, int]:
     run (see the tail of main). post() and post_embed() below both route
     through this so the guarantee is the same regardless of shape.
     """
+    if not discord_gate.posts_allowed("pen door alert"):
+        return 0, 0
     urls = discord_urls()
     if not urls:
         print("DISCORD_WEBHOOK is unset or holds no http(s) URL — nothing can be delivered",
@@ -713,6 +717,10 @@ def live_sweep(st: dict, fold_mode: bool = False) -> tuple[int, int]:
 
 
 def main() -> int:
+    # Switch off: nothing is read and no alert is marked seen. No backlog can build: everything this posts is windowed (yesterday
+    # and today, 70 minutes for a pitching change), so the first run after switching on sends at most what is current then.
+    if not discord_gate.posts_allowed("pen door run"):
+        return 0
     if fold.fold_on():
         return main_fold()
     now = dt.datetime.now(dt.UTC)

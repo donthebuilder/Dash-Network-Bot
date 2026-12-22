@@ -2,10 +2,12 @@
 postponed = void (not a miss), doubleheader keys, board posts once / never after
 first pitch, shared Discord helper. Run: PYTHONPATH=. python3 tests/test_tracker_grading_fixes.py"""
 import datetime as dt
+import os
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "bots"))
+os.environ["BOT_DISCORD_POSTS"] = "on"   # this file tests what is sent; the switch itself is tests/test_discord_gate.py
 import live_results_tracker as t  # noqa: E402
 import discord_post  # noqa: E402
 import mlb_record_repair as rr  # noqa: E402
