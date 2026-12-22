@@ -15,8 +15,9 @@ import requests
 try:
     import discord_post   # bots/ on sys.path (scripts, CI)
     import digest_budget
+    import discord_gate
 except ImportError:       # imported as bots.live_results_tracker
-    from bots import discord_post, digest_budget
+    from bots import discord_post, digest_budget, discord_gate
 from reportlab.lib.pagesizes import letter
 from reportlab.pdfbase.pdfmetrics import stringWidth
 from reportlab.pdfgen import canvas
@@ -528,6 +529,8 @@ def _post_discord_payload(payload: dict) -> tuple:
     urls = _discord_urls()
     if not urls:
         return 0, 0
+    if not discord_gate.posts_allowed("digest post"):
+        return 0, 0
     ok = bad = 0
     body = json.dumps(payload).encode("utf-8")
     for i, url in enumerate(urls, 1):
@@ -589,6 +592,8 @@ def _post_discord(msg: str) -> tuple:
     workflow env; without it this is a counted no-op, not a silent one."""
     urls = _discord_urls()
     if not urls:
+        return 0, 0
+    if not discord_gate.posts_allowed("alert"):
         return 0, 0
     ok = bad = 0
     body = json.dumps({"content": msg[:1900]}).encode("utf-8")
@@ -663,6 +668,8 @@ def _post_discord_file(png: bytes, filename: str, content: str) -> tuple:
     exactly the one most likely to go unnoticed if it silently stopped."""
     urls = _discord_urls()
     if not urls:
+        return 0, 0
+    if not discord_gate.posts_allowed("receipts image"):
         return 0, 0
     ok = bad = 0
     import uuid
@@ -918,6 +925,8 @@ def post_pregame_board(graded_slots, date_str: str, prior_posted=None, now=None)
     if _board_started(graded_slots, now):
         print(f"pregame board skipped for {date_str}: a game has already started")
         return prior_posted
+    if not discord_gate.posts_allowed("pregame board"):
+        return prior_posted          # not marked as posted; after first pitch it is never posted anyway
     try:
         yesterday = (dt.date.fromisoformat(date_str) - dt.timedelta(days=1)).isoformat()
     except Exception:
@@ -1078,6 +1087,8 @@ def _webhook_transitions(old_payload, new_payload, date_str: str = "") -> None:
     final. Transitions only — a state already announced never repeats — and
     everything batches into a single message so "a lot of stuff" arrives as
     one hourly digest instead of a pager meltdown."""
+    if not discord_gate.posts_allowed("live digest"):
+        return                       # a transition missed while off is not replayed later
     try:
         def slots_of(p):
             out = {}

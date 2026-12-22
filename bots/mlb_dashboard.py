@@ -16023,12 +16023,17 @@ Use ALT LOOKS as quality variance, not primary plays.
         # last post. Identical republishes stay silent (signature check in the
         # cache), so hourly runs don't spam the same board — and once games
         # start, the pick lock means changes stop on their own. Silent no-op
-        # without the DISCORD_WEBHOOK env. ──
+        # without the DISCORD_WEBHOOK env, and OFF unless BOT_DISCORD_POSTS=on
+        # (bots/discord_gate.py, 2026-12-22). ──
         try:
             # Multi-room (2026-08-08): the secret may carry SEVERAL webhook
             # URLs separated by commas/whitespace — the board posts to all.
             _dws = [u.strip() for u in os.environ.get("DISCORD_WEBHOOK", "").replace(",", "\n").split() if u.strip().startswith("http")]
-            if _dws:
+            try:
+                import discord_gate
+            except ImportError:
+                from bots import discord_gate
+            if _dws and discord_gate.posts_allowed("MLB slate board"):
                 import hashlib as _hl
                 import urllib.request as _ur
                 _CAT_SC = {

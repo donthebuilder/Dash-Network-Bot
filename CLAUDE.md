@@ -14,7 +14,8 @@ room or a social account sees. The hockey (LAMP) and basketball (BUCKETS) models
 - Never invent data: no made-up stats, scores, odds or results. Test data is labelled as test data.
 - Model records are never rewritten. A new model is a new version with new rows. Nothing pregame is written at or after the start.
 - Fix a problem where it starts, not downstream.
-- The bot posts nothing to X or Threads. Its only Discord posts are the MLB ones, off with the MLB workflows.
+- The bot posts nothing to X or Threads. Its own Discord posts (MLB) are OFF by default behind one switch, `BOT_DISCORD_POSTS` (`bots/discord_gate.py`):
+  the website is the one voice on Discord. To turn them back on, add `BOT_DISCORD_POSTS: on` to a workflow's env. A new sender asks the gate.
 - Jobs run on GitHub Actions, never on a laptop. In an outage, by hand: `python3 scripts/run_local.py` lists every workflow, `--run <workflow>` prints
   its commands. It runs nothing itself.
 - Never print or commit a secret. Workflows name secrets; nothing else does.
