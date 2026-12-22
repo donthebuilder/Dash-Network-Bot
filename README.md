@@ -1,3 +1,5 @@
+> **2026-12-22:** this page describes the first version (a Streamlit MLB dashboard). Today this repo is the DASH Network bot for four sports. The current map of what it does, its workflows and its tests is [docs/HARNESS.md](docs/HARNESS.md); the rules for working in it are [CLAUDE.md](CLAUDE.md).
+
 # MLB HR Dashboard
 
 A self-running MLB home run prediction dashboard. Python bots generate the

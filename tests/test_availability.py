@@ -31,9 +31,10 @@ def test_every_shared_case():
 
 
 def test_the_table_is_the_one_the_site_holds():
-    # the site's check prints and asserts the same digest; if you edit the table, update BOTH repos
+    # the site's check (scripts/check-availability-cases.mjs) pins the same digest; if you edit the table, update BOTH repos and BOTH pins, the site first.
+    # Pinned here too since 2026-12-22: this test only printed the digest, so an edit to the bot's copy alone did not fail.
     assert len(DOC["cases"]) >= 40
-    print("availability_cases sha256:", hashlib.sha256(FIX.read_bytes()).hexdigest())
+    assert hashlib.sha256(FIX.read_bytes()).hexdigest() == "acf15ed161779680ca5f85b9948b479552dba72c95081f6237336483b7e08523", "availability_cases.json changed: change the site's copy and both pins together"
 
 
 def test_started_teams():
