@@ -1,0 +1,1 @@
+{"date": "2026-12-21", "sport": "nfl", "games": {"NE@KC": {"espn_id": "401873139", "home": "KC", "away": "NE", "start": "2026-12-21 20:15", "status": "Scheduled", "model_spread_home": -3.8, "model_p_home": 0.6171, "book_spread_home": -10.5, "book_total": 36.5, "gap_pts": 6.7, "history_games": 64, "model_version": "nfl_team_v1"}}}
