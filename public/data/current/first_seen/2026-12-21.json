@@ -330,6 +330,36 @@
    "value": "Expected:Christian Braun|Cameron Johnson|Jamal Murray|Rui Hachimura|Nikola Joki\u0107",
    "first_seen_utc": "2026-12-21T21:04:39Z",
    "mins_before_start": 385
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910167",
+   "start_utc": "2026-12-22T03:00Z",
+   "team": "LAL",
+   "what": "starters",
+   "value": "Confirmed:Austin Reaves|Matisse Thybulle|Luka Don\u010di\u0107|Jake LaRavia|Walker Kessler",
+   "first_seen_utc": "2026-12-22T02:40:52Z",
+   "mins_before_start": 19
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910167",
+   "start_utc": "2026-12-22T03:00Z",
+   "team": "IND",
+   "what": "starters",
+   "value": "Confirmed:Aaron Nesmith|Jalen Slawson|Andrew Nembhard|Pascal Siakam|Ivica Zubac",
+   "first_seen_utc": "2026-12-22T02:40:52Z",
+   "mins_before_start": 19
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910168",
+   "start_utc": "2026-12-22T03:30Z",
+   "team": "LAC",
+   "what": "starters",
+   "value": "Confirmed:Brandon Ingram|Kobe Sanders|Keaton Wagler|Aaron Gordon|Brook Lopez",
+   "first_seen_utc": "2026-12-22T02:40:52Z",
+   "mins_before_start": 49
   }
  ]
 }
