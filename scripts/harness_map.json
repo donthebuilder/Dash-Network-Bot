@@ -40,8 +40,8 @@
     "data": {
       "title": "Data plumbing: publishing, the data branch, history, odds",
       "what": "How files reach the data branch and the history branch, the fetch and retry guards, the staleness watch, the shared odds snapshots, pairs and pools.",
-      "truth": [".github/scripts/publish_data.sh", ".github/scripts/fetch_data_branch.sh", "bots/staleness_watch.py", "bots/odds_fetch.py"],
-      "tests": ["fetch_data_branch", "fetch_retry", "publish_fetch_guard", "today_verify_fetch", "detail_manifest", "make_slim_short_slate", "staleness_windows", "bbe_sparse_clone", "v3_commit_staging", "workflow_deps", "live_jobs_l4", "lineup_first_seen", "odds_movement", "odds_slate_cap", "odds_snapshot_freeze", "pair_history_v2", "pair_pool_probability", "pools_6man_legacy", "harness_map"]
+      "truth": [".github/scripts/publish_data.sh", ".github/scripts/fetch_data_branch.sh", "bots/staleness_watch.py", "bots/odds_fetch.py", "scripts/run_local.py"],
+      "tests": ["fetch_data_branch", "fetch_retry", "publish_fetch_guard", "today_verify_fetch", "detail_manifest", "make_slim_short_slate", "staleness_windows", "bbe_sparse_clone", "v3_commit_staging", "workflow_deps", "live_jobs_l4", "lineup_first_seen", "odds_movement", "odds_slate_cap", "odds_snapshot_freeze", "pair_history_v2", "pair_pool_probability", "pools_6man_legacy", "harness_map", "run_local"]
     },
     "discord": {
       "title": "Bot-side Discord (MLB only, off with MLB)",
@@ -97,7 +97,7 @@
     "A table shared with the site changes in BOTH repos in the same sitting, and the SITE SHIPS FIRST. Each shared table's sha256 is pinned in its test here and in its check there.",
     "A seal-list change touches three places: .github/scripts/seal_data.sh, bots/sealed_data.py, and the site's lib/data/sealed.js, with seal_cases.json as the shared table.",
     "A model change is a new version (docs/MODELS.md, bots/model_registry.py). Graded rows are never rewritten. Nothing pregame is written at or after the start.",
-    "Jobs run on GitHub, never on a laptop. A new workflow gets a line in scripts/harness_map.json or tests/test_harness_map.py fails.",
+    "Jobs run on GitHub, never on a laptop. The one exception is by hand, in an outage: `python3 scripts/run_local.py` lists every workflow and `--run <workflow>` prints its commands (it runs nothing). A new workflow gets a line in scripts/harness_map.json or tests/test_harness_map.py fails.",
     "A new test file goes in ONE area in scripts/harness_map.json, then: python3 scripts/harness.py --write.",
     "Spring restart is by hand: uncomment the MLB workflows' schedules, seed the tier state, then regenerate this page (the workflow table shows each one's state from its file)."
   ],

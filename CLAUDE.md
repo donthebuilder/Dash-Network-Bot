@@ -15,7 +15,8 @@ room or a social account sees. The hockey (LAMP) and basketball (BUCKETS) models
 - Model records are never rewritten. A new model is a new version with new rows. Nothing pregame is written at or after the start.
 - Fix a problem where it starts, not downstream.
 - The bot posts nothing to X or Threads. Its only Discord posts are the MLB ones, off with the MLB workflows.
-- Jobs run on GitHub Actions, never on a laptop.
+- Jobs run on GitHub Actions, never on a laptop. In an outage, by hand: `python3 scripts/run_local.py` lists every workflow, `--run <workflow>` prints
+  its commands. It runs nothing itself.
 - Never print or commit a secret. Workflows name secrets; nothing else does.
 
 ## One voice with the site
