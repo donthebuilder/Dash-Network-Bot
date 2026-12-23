@@ -1,0 +1,603 @@
+{
+ "sport": "nba",
+ "fetched_utc": "2026-12-23T0240Z",
+ "date_et": "2026-12-22",
+ "props": 42,
+ "matched": 11,
+ "rows": [
+  {
+   "sport": "nba",
+   "player": "Brandon Williams",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Assists",
+   "line": "3.5",
+   "book": "draftkings",
+   "price": 124,
+   "ticker": "KXNBAAST-26DEC22DALGSW-GSWBWILLIAMS10-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+122/-127",
+   "resting_usd": [
+    975,
+    162
+   ],
+   "top_ev_pct": -0.2,
+   "fair_pct": 44.55,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+122/-127",
+     "ev": -0.0021,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+122/-133",
+     "ev": -0.0149,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+122/-138",
+     "ev": -0.025,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-127",
+     "ev": 0.0095,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": 0.0191,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Zaccharie Risacher",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "draftkings",
+   "price": 157,
+   "ticker": "KXNBAAST-26DEC22DALGSW-DALZRISACHER10-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+156/-163",
+   "resting_usd": [
+    266,
+    5
+   ],
+   "top_ev_pct": -0.9,
+   "fair_pct": 38.54,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+156/-163",
+     "ev": -0.0095,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -170",
+     "quote": "+156/-170",
+     "ev": -0.0222,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -178",
+     "quote": "+156/-178",
+     "ev": -0.0361,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +150",
+     "quote": "+150/-163",
+     "ev": 0.0025,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +144",
+     "quote": "+144/-163",
+     "ev": 0.015,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Daniel Gafford",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "betmgm",
+   "price": -140,
+   "ticker": "KXNBAAST-26DEC22DALGSW-DALDGAFFORD21-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-127/+122",
+   "resting_usd": [
+    756,
+    32
+   ],
+   "top_ev_pct": -4.9,
+   "fair_pct": 55.45,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-127/+122",
+     "ev": -0.0494,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +117",
+     "quote": "-127/+117",
+     "ev": -0.0583,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +113",
+     "quote": "-127/+113",
+     "ev": -0.0657,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -133",
+     "quote": "-133/+122",
+     "ev": -0.0396,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -138",
+     "quote": "-138/+122",
+     "ev": -0.0319,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Caleb Martin",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Rebounds",
+   "line": "3.5",
+   "book": "fanduel",
+   "price": -111,
+   "ticker": "KXNBAREB-26DEC22DALGSW-DALCMARTIN16-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-100/-104",
+   "resting_usd": [
+    1280,
+    34
+   ],
+   "top_ev_pct": -5.9,
+   "fair_pct": 49.51,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-100/-104",
+     "ev": -0.0589,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -108",
+     "quote": "-100/-108",
+     "ev": -0.0678,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -113",
+     "quote": "-100/-113",
+     "ev": -0.0786,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-104",
+     "ev": -0.0495,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -108",
+     "quote": "-108/-104",
+     "ev": -0.0406,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Yaxel Lendeborg",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Rebounds",
+   "line": "7.5",
+   "book": "fanduel",
+   "price": 106,
+   "ticker": "KXNBAREB-26DEC22DALGSW-GSWYLENDEBORG1-8",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-122",
+   "resting_usd": [
+    480,
+    4
+   ],
+   "top_ev_pct": -6.1,
+   "fair_pct": 45.56,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-122",
+     "ev": -0.0614,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+117/-127",
+     "ev": -0.0716,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": -0.0834,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-122",
+     "ev": -0.0525,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-122",
+     "ev": -0.0409,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Brandin Podziemski",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Rebounds",
+   "line": "5.5",
+   "book": "fanduel",
+   "price": 110,
+   "ticker": "KXNBAREB-26DEC22DALGSW-GSWBPODZIEMSKI2-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+122/-127",
+   "resting_usd": [
+    1504,
+    9
+   ],
+   "top_ev_pct": -6.4,
+   "fair_pct": 44.55,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+122/-127",
+     "ev": -0.0645,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+122/-133",
+     "ev": -0.0764,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -138",
+     "quote": "+122/-138",
+     "ev": -0.086,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +117",
+     "quote": "+117/-127",
+     "ev": -0.0536,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-127",
+     "ev": -0.0445,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Brandin Podziemski",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Assists",
+   "line": "5.5",
+   "book": "fanduel",
+   "price": 130,
+   "ticker": "KXNBAAST-26DEC22DALGSW-GSWBPODZIEMSKI2-6",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    117,
+    22
+   ],
+   "top_ev_pct": -6.9,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.0687,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0795,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0916,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0569,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0466,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Gui Santos",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Assists",
+   "line": "3.5",
+   "book": "bovada",
+   "price": 130,
+   "ticker": "KXNBAAST-26DEC22DALGSW-GSWGSANTOS15-4",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+144/-150",
+   "resting_usd": [
+    82,
+    8
+   ],
+   "top_ev_pct": -6.9,
+   "fair_pct": 40.49,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+144/-150",
+     "ev": -0.0687,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -156",
+     "quote": "+144/-156",
+     "ev": -0.0795,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -163",
+     "quote": "+144/-163",
+     "ev": -0.0916,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +138",
+     "quote": "+138/-150",
+     "ev": -0.0569,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +133",
+     "quote": "+133/-150",
+     "ev": -0.0466,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Charles Bassey",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "Assists",
+   "line": "1.5",
+   "book": "espnbet",
+   "price": -165,
+   "ticker": "KXNBAAST-26DEC22DALGSW-GSWCBASSEY28-2",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "-138/+133",
+   "resting_usd": [
+    335,
+    91
+   ],
+   "top_ev_pct": -7.6,
+   "fair_pct": 57.53,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "-138/+133",
+     "ev": -0.076,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +127",
+     "quote": "-138/+127",
+     "ev": -0.0851,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side +122",
+     "quote": "-138/+122",
+     "ev": -0.093,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -144",
+     "quote": "-144/+133",
+     "ev": -0.0677,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -150",
+     "quote": "-150/+133",
+     "ev": -0.0597,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Caleb Martin",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "PRA",
+   "line": "14.5",
+   "book": "bovada",
+   "price": 100,
+   "ticker": "KXNBAPRA-26DEC22DALGSW-DALCMARTIN16-15",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-122",
+   "resting_usd": [
+    535,
+    35
+   ],
+   "top_ev_pct": -8.9,
+   "fair_pct": 45.56,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-122",
+     "ev": -0.0887,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -127",
+     "quote": "+117/-127",
+     "ev": -0.0987,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -133",
+     "quote": "+117/-133",
+     "ev": -0.1101,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +113",
+     "quote": "+113/-122",
+     "ev": -0.0801,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side +108",
+     "quote": "+108/-122",
+     "ev": -0.0688,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  },
+  {
+   "sport": "nba",
+   "player": "Gui Santos",
+   "game": "DAL@GSW",
+   "starts_at": "2026-12-23T03:30:00.000Z",
+   "market": "PRA",
+   "line": "19.5",
+   "book": "draftkings",
+   "price": -103,
+   "ticker": "KXNBAPRA-26DEC22DALGSW-GSWGSANTOS15-20",
+   "verdict": "PASS",
+   "green": 0,
+   "red": 0,
+   "kalshi_yes_no": "+117/-122",
+   "resting_usd": [
+    101,
+    27
+   ],
+   "top_ev_pct": -10.2,
+   "fair_pct": 45.56,
+   "fetched_utc": "2026-12-23T02:40:53.128046+00:00",
+   "flags": [
+    {
+     "source": "Kalshi top of book",
+     "quote": "+117/-122",
+     "ev": -0.102,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -117",
+     "quote": "+117/-117",
+     "ev": -0.0918,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi no-side -122",
+     "quote": "+117/-122",
+     "ev": -0.102,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -100",
+     "quote": "-100/-122",
+     "ev": -0.0635,
+     "flag": "IGNORED (thin)"
+    },
+    {
+     "source": "Kalshi yes-side -104",
+     "quote": "-104/-122",
+     "ev": -0.0538,
+     "flag": "IGNORED (thin)"
+    }
+   ]
+  }
+ ]
+}
