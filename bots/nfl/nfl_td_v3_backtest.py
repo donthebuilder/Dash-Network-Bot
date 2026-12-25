@@ -32,7 +32,7 @@ import sys
 import polars as pl
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from nfl_scoring import MODELS, SHADOW_MODELS, OUTCOME, derive, _pctile  # noqa: E402
+from nfl_scoring import MODELS, RETIRED_SHADOW_MODELS, OUTCOME, derive, _pctile  # noqa: E402
 
 RZ = ("f_rz_opp", "f_xtd", "f_gl_opp")
 V2 = MODELS["TD"]["w"]
@@ -40,7 +40,7 @@ _kept = {k: v for k, v in V2.items() if k not in RZ}
 _den = sum(_kept.values()) + V2["f_rz_opp"]
 VARIANTS = {
     "v2 (published)": V2,
-    "v3 xTD only (shadow)": SHADOW_MODELS["TD"]["w"],
+    "v3 xTD only (shadow)": RETIRED_SHADOW_MODELS["TD"]["w"],
     "v3 mean of trio": {**{k: v / _den for k, v in _kept.items()}, "_rz_mean": V2["f_rz_opp"] / _den},
 }
 

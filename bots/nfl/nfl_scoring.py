@@ -171,7 +171,12 @@ MODELS = {
 # top-5). It never touches `scores`, the card, week.json or anything the site
 # reads, and it is NOT in nfl_registry.MODEL_VERSIONS -- that registry is the
 # version OF RECORD per market. Promoting it is a separate, deliberate change.
-SHADOW_MODELS = {
+# 2026-12-25: nfl_td_v3 IS SWITCHED OFF. It was not ahead of the live model, so
+# it is no longer scored or logged; what was already logged stays. Its weights are
+# kept in RETIRED_SHADOW_MODELS because nfl_td_v3_backtest.py (and, through it,
+# other scripts) reads them. To turn it back on, move the "TD" entry back into
+# SHADOW_MODELS and restore the reader changes from git history.
+RETIRED_SHADOW_MODELS = {
     "TD": {
         "model_version": "nfl_td_v3",
         "label": "Anytime TD (shadow v3)", "pos": ["RB", "WR", "TE"], "bar": 1,
@@ -182,6 +187,9 @@ SHADOW_MODELS = {
             "f_snap_pct":     0.1887,   # .1307 / .6928
         },
     },
+}
+
+SHADOW_MODELS = {
     # ── PLAYING TIME (2026-10-03, BATCH-MODEL-V2 M2) ──────────────────────────
     # Only TD carried playing time. nfl_playtime_lab.py adds the trailing snap
     # share (f_snap_pct, the TD model's own 4-game roll) to the receiving and

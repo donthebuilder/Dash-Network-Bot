@@ -7,7 +7,7 @@ Covers:
   * each shadow is the live weights x (1 - s) plus f_snap_pct at s
     (nfl_playtime_lab.with_snap), sums to 1, same positions and bar as live
   * neither shadow version is a version of record
-  * score_shadow() scores TD v3, REC and RUSH_ATT together and leaves the
+  * score_shadow() scores REC and RUSH_ATT (not TD, off 2026-12-25) and leaves the
     published scores untouched
   * a shadow composite through score_all(models=...) is sum(w * pctile)
 
@@ -88,13 +88,13 @@ def test_rec_shadow_composite_is_weighted_percentiles():
     assert set(out["dropped"]) == set()
 
 
-def test_score_shadow_scores_all_three_and_published_untouched():
+def test_score_shadow_scores_both_and_published_untouched():
     tbl = _fake_slate()
     before = {m: nb.score_all(tbl, True, None)[m]["df"]["score"].to_list() for m in ("REC", "RUSH_ATT")}
     sh = nb.score_shadow(tbl, True, None)
     after = {m: nb.score_all(tbl, True, None)[m]["df"]["score"].to_list() for m in ("REC", "RUSH_ATT")}
     assert before == after
-    assert {"TD", "REC", "RUSH_ATT"} <= set(sh)
+    assert set(sh) == {"REC", "RUSH_ATT"}
     assert sh["REC"]["model_version"] == "nfl_rec_snap_v1"
     assert sh["RUSH_ATT"]["model_version"] == "nfl_rushatt_snap_v2"   # v2 2026-12-15: live role defence = build()'s
     # RUSH_ATT is RB only

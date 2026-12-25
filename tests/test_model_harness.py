@@ -67,7 +67,8 @@ def test_nfl_adapter_joins_locked_run_to_graded_lines(tmp_path):
     by = {r["id"]: r for r in rows}
     assert set(by) == {"P1", "P2"}                       # other game, other market and ungraded players are out
     assert by["P1"]["y"] == 0 and by["P2"]["y"] == 1     # 2 TDs counts as a hit
-    assert by["P2"]["s"]["td_v3"] == 95 and by["P1"]["s"]["f_touches"] == 10
+    assert "td_v3" not in by["P2"]["s"] and "td_fit" not in by["P2"]["s"]      # off 2026-12-25
+    assert by["P1"]["s"]["f_touches"] == 10
     assert by["P1"]["night"] == "2026-w09" and by["P1"]["version"] == "nfl_td_v2"
 
 
