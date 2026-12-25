@@ -8,9 +8,9 @@ This logs the first time each fact was seen, so the time can be measured from ou
     python bots/lineup_first_seen.py observe <store_dir> [YYYY-MM-DD]
 
 One file per day, <store_dir>/<day>.json, APPEND ONLY: an event is never rewritten. A new value (a goalie swap, a
-changed batting order, "Expected" turning "Confirmed") is a NEW event. mins_before_start is first_seen vs the game's start.
+changed batting order) is a NEW event. mins_before_start is first_seen vs the game's start.
   MLB  the batting order, once 9 are posted (statsapi)      NHL  ESPN's probable goalie
-  NBA  the starting five and its Expected / Confirmed flag    NFL  no feed we can reach (inactives): not logged
+  NBA  the starting five, once ESPN confirms it (our own estimate is not an announcement: not logged)    NFL  no feed we can reach (inactives): not logged
 A dead feed costs only its own sport. Reads nothing the board reads; writes nothing a pick or score reads.
 """
 import hashlib
@@ -51,7 +51,7 @@ def observe(day: str, store_dir: str, now: Optional[datetime] = None, fetch: Opt
     """Log what is new since the last look. Returns the new events (empty when nothing changed). `fetch` is the test seam."""
     now = now or datetime.now(timezone.utc)
     f = fetch or {"mlb": lambda d: lineups.mlb(d), "nhl": lambda d: lineups.espn("nhl", d), "nba": lambda d: lineups.espn("nba", d),
-                  "nba_starters": lambda d: lineups.nba_starters(d)}
+                  "nba_starters": lambda d: lineups.nba_confirmed(d)}
     path = Path(store_dir) / f"{day}.json"
     have = json.loads(path.read_text()) if path.exists() else {"day": day, "events": []}
     seen = {(e["sport"], e["game_id"], e["team"], e["what"], e["value"]) for e in have["events"]}

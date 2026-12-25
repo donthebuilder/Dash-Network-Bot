@@ -41,7 +41,7 @@ Every test file lives in exactly one.
 | `mlb` | MLB (MOONSHOT): the board, the model, the lock, grading | 59 | 9 |
 | `nfl` | NFL (TUDDY): the week file, the pick card, the game calls, grading | 34 | 5 |
 | `fantasy` | FRANCHISE: the fantasy stats file | 1 | 1 |
-| `nhl_nba` | NHL and NBA: odds fetch and shadow logs | 4 | 6 |
+| `nhl_nba` | NHL and NBA: odds fetch and shadow logs | 5 | 6 |
 | `picks` | Called picks: the one picker, availability, the baseball tiers | 9 | 2 |
 | `paid` | Paid picks stay paid: the seal | 6 | 0 |
 | `data` | Data plumbing: publishing, the data branch, history, odds | 21 | 9 |
@@ -75,9 +75,9 @@ Tests (1): `nfl_fantasy_stats`.
 
 Area key: `nhl_nba`. The hockey and basketball models and boards live in the SITE. Here: the odds fetchers (off), the shadow logs and the residual scan.
 
-Files of record: `bots/nhl/nhl_odds_fetch.py`, `bots/nba/nba_odds_fetch.py`, `bots/shadow_log.py`, `bots/nhl_residual_scan.py`.
+Files of record: `bots/nhl/nhl_odds_fetch.py`, `bots/nba/nba_odds_fetch.py`, `bots/shadow_log.py`, `bots/lineups.py`, `bots/nhl_residual_scan.py`.
 
-Tests (4): `model_harness`, `nba_odds_fetch`, `nhl_odds_fetch`, `nhl_residual_scan`.
+Tests (5): `model_harness`, `nba_odds_fetch`, `nba_starters`, `nhl_odds_fetch`, `nhl_residual_scan`.
 
 ### Called picks: the one picker, availability, the baseball tiers
 

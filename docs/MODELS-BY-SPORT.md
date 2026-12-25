@@ -17,7 +17,7 @@ and read by main's scoreboard (`bots/model_harness.py`, promotion rule: +3.0 poi
 | Points 25+ | `nba_pts_v2` | best per game 54.2% vs 52.5% plain |
 | Rebounds 10+ / Assists 8+ / 3PM 4+ / PRA 35+ | `nba_{reb,ast,3pm,pra}_v1` | 49.2 / 41.7 / 35.7 / 60.1% vs plain 48.5 / 40.9 / 36.5 / 59.9% |
 | Double-double | `nba_dd_v1` | 44.7% vs plain 46.3% — plain is better; probability lane only |
-| First basket (starters) | `nba_first_v1` | top pick 14.8% (usage 13.9%, points 13.6%); top 3 per game 40.0%; real starters from NBA daily lineups |
+| First basket (starters) | `nba_first_v1` | top pick 14.8% (usage 13.9%, points 13.6%); top 3 per game 40.0%; real starters from ESPN once confirmed, expected from the last 5 games before |
 | Moneyline / spread | `nba_team_v1` | win accuracy 69.2%; spread error 11.34 vs closing 10.90; when it disagrees with the book it covers 48.4% |
 ## NFL (TUDDY)
 | Market | Model | Result |

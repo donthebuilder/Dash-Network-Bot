@@ -1,7 +1,7 @@
 name: Model boards (NHL, NBA, NFL lanes, team lines, simulations)
 
 # Writes the fitted-model boards to the `data` branch for the site: every NHL skater and NBA rotation player with calibrated lane probabilities, the NBA first-basket board
-# (real starters from NBA's daily lineups once posted), the moneyline / spread model beside the book, the joint game simulations, and the NFL lane probabilities.
+# (real starters from ESPN once confirmed), the moneyline / spread model beside the book, the joint game simulations, and the NFL lane probabilities.
 # Own schedule, own concurrency group. NHL/NBA: 16:05 UTC (morning lines), 21:05 and 22:35 UTC (starters confirmed before the 7 pm ET drops). NFL: Thursday night,
 # Sunday morning and Monday night. Nothing here changes a pick or a score the site already shows; these are new files.
 on:
