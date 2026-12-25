@@ -1,7 +1,9 @@
 """L4 bot jobs cleanup (2026-11-09): the live runner's stop check, the live-price report's play times, game_sim's 4th positional.
-Nothing here touches the network: curl is replaced by fixtures.
+Nothing here touches the network: curl is replaced by fixtures, and so is team_live.board (2026-12-25: the game in progress has no book line, so
+live_edge.pre_margin asked our team model for one, and on a runner with no cache that downloaded four NBA seasons and ran into the 3-minute cap).
+Any request is recorded and refused, and the last line fails if there was one.
 Run: PYTHONPATH=.:bots python3 tests/test_live_jobs_l4.py"""
-import json, sys, tempfile
+import json, socket, subprocess, sys, tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -9,6 +11,14 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "bots"))
 import live_edge as LE              # noqa: E402
 import live_price_log as LP         # noqa: E402
+import team_live as TL              # noqa: E402
+
+NETWORK = []                        # every try to leave the machine; pre_margin swallows errors, so refusing alone would not show
+def refuse(*a, **k):
+    NETWORK.append(str(a[:1])); raise OSError("TEST: no network in this file")
+subprocess.run = subprocess.Popen = socket.create_connection = socket.getaddrinfo = socket.socket.connect = refuse
+MODEL_ASKED = []
+TL.board = lambda sport, day: MODEL_ASKED.append(sport) or []        # our model has no line for a made-up game
 
 # ---- 1. live_edge: the stop check -------------------------------------------------------------------------------
 def ev(state, start):
@@ -79,4 +89,6 @@ sys.argv = ["game_sim.py", "snapshot", "nhl", "2026-11-09"]
 GS.main()
 assert seen[-1] == ("nhl", "2026-11-09", "."), seen
 
+assert MODEL_ASKED == ["nba"], MODEL_ASKED        # the game in progress, and nothing else, asks the model for a line
+assert not NETWORK, NETWORK
 print("test_live_jobs_l4: ok")

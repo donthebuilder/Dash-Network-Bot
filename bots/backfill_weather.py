@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
 """
+NOT FOR THE LIVE PRODUCT (2026-12-25). Open-Meteo's free service, the archive below included, is for non-commercial use only.
+Nothing scheduled may call or import this file (tests/test_weather_nws.py fails if something does), and it should not be run
+by hand for the product either. If a backfill is ever needed, rewrite the source first: NOAA's Integrated Surface Database
+(https://www.ncei.noaa.gov/products/land-based-station/integrated-surface-database) is free, public and hourly, by airport
+station. The live forecast is bots/weather_nws.py.
+
 BACKFILL REAL WEATHER onto the graded archive (2026-08-11).
 
 WHY THIS EXISTS. weather_hr_effect_pct sits on 2,369 archived rows and is ZERO

@@ -208,6 +208,12 @@ Worth naming: the base rate here is ~48%. This bar is close to a coin flip by co
 
 ---
 
+## Wind on receiving yards and receptions (2026-12-25, `nfl_recyds_v5` / `nfl_rec_v4`)
+
+On top of their components, both take a wind term off the forecast stored before kickoff (`nfl_scoring.wind_points`): nothing up to 10 mph, then -7.5 and -6.3 points per extra 10 mph, at most 5, zero indoors or with no forecast. Passing yards and touchdowns were tried and left without one. The replay is in `docs/MODELS.md`.
+
+---
+
 ## 7. Kicking points — bar: 6 (FG×3 + PAT) · K
 
 | Component | Weight | What it is |
@@ -216,7 +222,7 @@ Worth naming: the base rate here is ~48%. This bar is close to a coin flip by co
 | `f_tm_fg_drive_rate` | **25%** | …and then stall |
 | `f_tm_rz_td_rate` *(inverted)* | 15% | Teams that DON'T punch it in kick more |
 | `f_fg_att` | 10% | Trailing attempts |
-| `kick_env` | 8% | Indoors bonus, wind penalty |
+| `kick_env` | 8% | Indoors bonus, wind penalty. Since `nfl_kickpts_v3` (2026-12-25) the wind is a forecast read before kickoff (`nfl_weather.py`); before that it was 0 on every live week. No forecast = a typical open-air wind (8.5 mph). A retractable roof not announced yet counts as closed |
 | `f_tm_drives` | 7% | Pace |
 
 **The surprise of the build.** Trailing form for kickers was worth +0.3 points — statistically nothing. This model is worth **+4.6 out of sample**, the largest edge of any of the seven.

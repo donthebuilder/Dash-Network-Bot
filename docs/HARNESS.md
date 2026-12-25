@@ -38,13 +38,13 @@ Every test file lives in exactly one.
 
 | Area | What it is | Tests | Workflows |
 | --- | --- | --- | --- |
-| `mlb` | MLB (MOONSHOT): the board, the model, the lock, grading | 58 | 9 |
-| `nfl` | NFL (TUDDY): the week file, the pick card, the game calls, grading | 32 | 5 |
+| `mlb` | MLB (MOONSHOT): the board, the model, the lock, grading | 59 | 9 |
+| `nfl` | NFL (TUDDY): the week file, the pick card, the game calls, grading | 33 | 5 |
 | `fantasy` | FRANCHISE: the fantasy stats file | 1 | 1 |
 | `nhl_nba` | NHL and NBA: odds fetch and shadow logs | 4 | 6 |
 | `picks` | Called picks: the one picker, availability, the baseball tiers | 9 | 2 |
 | `paid` | Paid picks stay paid: the seal | 6 | 0 |
-| `data` | Data plumbing: publishing, the data branch, history, odds | 20 | 9 |
+| `data` | Data plumbing: publishing, the data branch, history, odds | 21 | 9 |
 | `discord` | Bot-side Discord (MLB only, off by default) | 5 | 2 |
 
 ### MLB (MOONSHOT): the board, the model, the lock, grading
@@ -53,7 +53,7 @@ Area key: `mlb`. The home run model and its lanes, the daily board, the pregame 
 
 Files of record: `bots/mlb_dashboard.py`, `bots/pick_lock.py`, `bots/model_registry.py`, `bots/make_slim.py`, `bots/live_results_tracker.py`, `docs/MODELS.md`.
 
-Tests (58): `backfill_bbe_history`, `bbe_pitch_capture`, `blank_profile`, `board_slots`, `capture_completeness`, `comeback_board`, `config_fingerprint`, `crushed_homer_label`, `due_study`, `eval_report`, `freeze_pregame_rows`, `hr_gate_label`, `hr_label_shadow`, `hr_pace_flag`, `hr_tiers`, `hr_v3_shadow`, `lineup_confirm_player_level`, `lock_uses_real_lineup`, `locked_feature_join`, `meatball_hand_split`, `missed_signals`, `mlb_hits_data`, `mlb_not_scored`, `mlb_prior_shrink`, `model_foundation`, `moneyball`, `moneyline_bot`, `pick_lock_failed_read`, `pick_lock_por_rows`, `pick_lock_pregame_record`, `pick_lock_slate_date`, `pick_lock_tickets`, `pick_map_alignment_and_bom`, `pinched_restore`, `pitch_match_term`, `pitch_usage_scaling`, `pitcher_bb9`, `pitcher_xhr_registration`, `playable_games`, `playoff_odds`, `precision_study`, `prediction_of_record`, `probable_pitcher_precedence`, `regrade_stale`, `running_game`, `savant_feeds`, `shadow_picks`, `shrinkage_and_coverage`, `situational_splits`, `slate_eval`, `snapshot_and_sb`, `spray_archive`, `spring_training`, `statcast_profile_cache`, `tracker_designation_join`, `tracker_grading_fixes`, `tracker_locked_holder`, `v3_signal_convergence`.
+Tests (59): `backfill_bbe_history`, `bbe_pitch_capture`, `blank_profile`, `board_slots`, `capture_completeness`, `comeback_board`, `config_fingerprint`, `crushed_homer_label`, `due_study`, `eval_report`, `freeze_pregame_rows`, `hr_gate_label`, `hr_label_shadow`, `hr_pace_flag`, `hr_tiers`, `hr_v3_shadow`, `lineup_confirm_player_level`, `lock_uses_real_lineup`, `locked_feature_join`, `meatball_hand_split`, `missed_signals`, `mlb_hits_data`, `mlb_not_scored`, `mlb_park_bearings`, `mlb_prior_shrink`, `model_foundation`, `moneyball`, `moneyline_bot`, `pick_lock_failed_read`, `pick_lock_por_rows`, `pick_lock_pregame_record`, `pick_lock_slate_date`, `pick_lock_tickets`, `pick_map_alignment_and_bom`, `pinched_restore`, `pitch_match_term`, `pitch_usage_scaling`, `pitcher_bb9`, `pitcher_xhr_registration`, `playable_games`, `playoff_odds`, `precision_study`, `prediction_of_record`, `probable_pitcher_precedence`, `regrade_stale`, `running_game`, `savant_feeds`, `shadow_picks`, `shrinkage_and_coverage`, `situational_splits`, `slate_eval`, `snapshot_and_sb`, `spray_archive`, `spring_training`, `statcast_profile_cache`, `tracker_designation_join`, `tracker_grading_fixes`, `tracker_locked_holder`, `v3_signal_convergence`.
 
 ### NFL (TUDDY): the week file, the pick card, the game calls, grading
 
@@ -61,7 +61,7 @@ Area key: `nfl`. Builds the week's board and pick card, locks it at each kickoff
 
 Files of record: `bots/nfl/nfl_bot.py`, `bots/nfl/nfl_picks.py`, `bots/nfl/nfl_game_calls.py`, `bots/nfl/nfl_pick_lock.py`, `bots/nfl/nfl_results.py`, `bots/nfl/nfl_td_log.py`, `bots/nfl/SCORING.md`.
 
-Tests (32): `nfl_audit_fixes`, `nfl_config_fingerprint`, `nfl_def_stops`, `nfl_disruption`, `nfl_espn_rest_weather`, `nfl_failed_reads`, `nfl_field_plays`, `nfl_game_calls`, `nfl_gamelog_context`, `nfl_keeps_stat`, `nfl_leak_safety`, `nfl_matchup_week`, `nfl_odds_fetch`, `nfl_offense_value`, `nfl_opening_drive`, `nfl_pass_td_lines`, `nfl_pbp`, `nfl_pick_lock_dupes`, `nfl_pick_lock_own_kickoff`, `nfl_playtime_shadow`, `nfl_prediction_log`, `nfl_registry`, `nfl_results_grade_position_eligibility`, `nfl_results_lines_filter`, `nfl_returning_starter`, `nfl_scoring_cutoff`, `nfl_season_has_ended`, `nfl_td_log_pending`, `nfl_td_one`, `nfl_td_reweight`, `nfl_td_v3_shadow`, `nfl_thin_logs`.
+Tests (33): `nfl_audit_fixes`, `nfl_config_fingerprint`, `nfl_def_stops`, `nfl_disruption`, `nfl_espn_rest_weather`, `nfl_failed_reads`, `nfl_field_plays`, `nfl_game_calls`, `nfl_gamelog_context`, `nfl_keeps_stat`, `nfl_leak_safety`, `nfl_matchup_week`, `nfl_odds_fetch`, `nfl_offense_value`, `nfl_opening_drive`, `nfl_pass_td_lines`, `nfl_pbp`, `nfl_pick_lock_dupes`, `nfl_pick_lock_own_kickoff`, `nfl_playtime_shadow`, `nfl_prediction_log`, `nfl_registry`, `nfl_results_grade_position_eligibility`, `nfl_results_lines_filter`, `nfl_returning_starter`, `nfl_scoring_cutoff`, `nfl_season_has_ended`, `nfl_td_log_pending`, `nfl_td_one`, `nfl_td_reweight`, `nfl_td_v3_shadow`, `nfl_thin_logs`, `nfl_weather`.
 
 ### FRANCHISE: the fantasy stats file
 
@@ -101,7 +101,7 @@ Area key: `data`. How files reach the data branch and the history branch, the fe
 
 Files of record: `.github/scripts/publish_data.sh`, `.github/scripts/fetch_data_branch.sh`, `bots/staleness_watch.py`, `bots/odds_fetch.py`, `scripts/run_local.py`.
 
-Tests (20): `bbe_sparse_clone`, `detail_manifest`, `fetch_data_branch`, `fetch_retry`, `harness_map`, `lineup_first_seen`, `live_jobs_l4`, `make_slim_short_slate`, `odds_movement`, `odds_slate_cap`, `odds_snapshot_freeze`, `pair_history_v2`, `pair_pool_probability`, `pools_6man_legacy`, `publish_fetch_guard`, `run_local`, `staleness_windows`, `today_verify_fetch`, `v3_commit_staging`, `workflow_deps`.
+Tests (21): `bbe_sparse_clone`, `detail_manifest`, `fetch_data_branch`, `fetch_retry`, `harness_map`, `lineup_first_seen`, `live_jobs_l4`, `make_slim_short_slate`, `odds_movement`, `odds_slate_cap`, `odds_snapshot_freeze`, `pair_history_v2`, `pair_pool_probability`, `pools_6man_legacy`, `publish_fetch_guard`, `run_local`, `staleness_windows`, `today_verify_fetch`, `v3_commit_staging`, `weather_nws`, `workflow_deps`.
 
 ### Bot-side Discord (MLB only, off by default)
 

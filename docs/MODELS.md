@@ -16,22 +16,22 @@ The registry module is the thing the bot actually imports.
 
 ---
 
-## Current model versions (as of 2026-12-15)
+## Current model versions (as of 2026-12-25)
 
 | Market | Version | What it represents |
 |---|---|---|
-| `hr` | `mlb_hr_v6` | The home-run score (`hr_score`) — the blend in `MODEL_WEIGHTS["hr_blend"]` plus the HR gate, caps, and recency multiplier. The flagship score; every other market's version below is versioned independently of it. |
+| `hr` | `mlb_hr_v7` | The home-run score (`hr_score`) — the blend in `MODEL_WEIGHTS["hr_blend"]` plus the HR gate, caps, and recency multiplier. The flagship score; every other market's version below is versioned independently of it. |
 | `hr_shadow` | `mlb_hr_v1_recency` | The recency-first HR variant kept alongside the production HR score for comparison (`hr_score_shadow`) — an older blend, not a candidate replacement. |
 | `hit` | `mlb_hit_v2` | The 1+ hit score (`hit_score`). |
 | `hrr` | `mlb_hrr_v2` | The hits+runs+RBI production score (`hrr_score`). |
 | `contact` | `mlb_contact_v2` | The contact/total-bases score (`contact_score`). |
-| `overall` | `mlb_overall_v2` | The blended top-pick score (`overall_score`) — HR + HRR + HIT. |
-| `top_board` | `mlb_top_v2` | The Top Board ranking score (`top_board_score_v2`). |
+| `overall` | `mlb_overall_v3` | The blended top-pick score (`overall_score`) — HR + HRR + HIT. |
+| `top_board` | `mlb_top_v3` | The Top Board ranking score (`top_board_score_v2`). |
 | `hrw` | `mlb_hrw_v1` | Home Run Window — today's HR-timing score (`hrw_score`). |
 | `multi_hit` | `mlb_multihit_v1` | The multi-hit score (`multi_hit_score`). |
 | `picks` | `mlb_pickmap_v4` | The designation/selection logic (`build_game_pick_role_map()`; a second map, `build_team_lane_role_map()`, labelled `mlb_pickmap_v5_tiers`, is built and OFF behind `MLB_TIER_PICKS=on`) that decides who gets called TOP / HR / HIT / HRR / CONTACT on a given slate. This is versioned too, separately from any score, because it is itself a model: it determines who gets evaluated as "the pick," and changing the selection logic (e.g. the 2026-08 double-up redesign) can move results without any score formula changing at all. |
 
-`SCHEMA_VERSION = 2` — the *shape* of a published/archived prediction
+`SCHEMA_VERSION = 3` — the *shape* of a published/archived prediction
 record (field names and types). See "Model version vs schema version"
 below.
 
@@ -344,6 +344,93 @@ Replay (board leg only; the hr_score changes need the full pipeline): the 26
 pregame logs on the data branch (09-27 to 10-28, 55 graded games, 2025 priors
 batch-read): TOP 12 -> 12 homers, HR slot 5 -> 9, 22 of 110 picks changed.
 Thin; judge on 2027 nights.
+
+## The weather snapshot, both sports — 2026-12-25
+
+One reader, `bots/weather_nws.py`, one source (the National Weather Service, public data, no key) and one shape. Each game's
+forecast is read before it starts, stored with the board, and is what scored. Every key is always there; None = not known.
+
+| Key | What it is |
+|---|---|
+| `taken_at`, `source` | when it was read (UTC) and `"nws"`; both None when there is no forecast |
+| `temp_f`, `feels_like_f`, `humidity_pct` | averages over the hours |
+| `wind_mph`, `wind_deg`, `gust_mph` | steady wind, the direction it blows FROM (0 = north), gusts when given |
+| `rain_chance` | percent, the highest over the hours, when given |
+| `rain_mm`, `snow_cm` | amounts over the hours |
+| `hours` | hours covered from the start: football 4, baseball 1 (first pitch) |
+| `indoors`, `roof` | dome or closed roof, and how that was decided |
+| `none` | why there is no forecast ("indoors", "too far out", "no forecast: outside the service's area" ...), else None |
+
+| Sport | On the board | Kept per run |
+|---|---|---|
+| Football | `nfl_week.json` and `nfl_next_week.json`: `games[].forecast` | the prediction log's first line and `nfl_meta.json` `run_meta`: `game_forecasts` by game id |
+| Baseball | `today_run_meta.json` and `tomorrow_run_meta.json`: `game_forecasts` by game_pk; the scores' inputs stay on each row as `weather_*` | the prediction log's first line: `game_forecasts` |
+
+A game outside the United States, Toronto's home games included, has no forecast and no adjustment. A snapshot under an hour
+old is used again. Baseball read Open-Meteo until now (its free service is for non-commercial use) with OpenWeatherMap behind
+it; both are gone. The `weather_*` fields keep their names, units and first-pitch hour, with two shifts to know when comparing
+rows across the change: `weather_precip_chance` was an hourly figure and is now the service's own, which covers a longer block
+of hours; and Toronto's weather is now empty. `weather_source` says which one a row used.
+
+## nfl_recyds_v5 + nfl_rec_v4 — 2026-12-25
+
+A wind term on receiving yards and receptions, off the forecast stored before kickoff: nothing up to 10 mph, then -7.5 and
+-6.3 points of the composite per extra 10 mph, at most 5 points, zero indoors or with no forecast. Fitted on 2023-25 with the
+day-before forecast, checked on 2026 weeks 1-15. The 2025 row uses a term fitted on 2023-24 only. Top picks a week that hit:
+
+| Lane | Season | Top 1 | Top 5 | Top 10 | Top 10 in 10+ mph | Top 10, calm open air | Shipped |
+|---|---|---|---|---|---|---|---|
+| Receiving yards 100+ | 2025 | 6 -> 7 of 18 | 20 -> 22 of 90 | 34 -> 34 of 180 | 4 of 30 -> 2 of 16 | 15 of 72 -> 16 of 82 | yes |
+| | 2026 | 9 -> 9 of 15 | 25 -> 24 of 75 | 46 -> 48 of 150 | 6 of 29 -> 4 of 20 | 19 of 51 -> 20 of 55 | |
+| Receptions 4+ | 2025 | 14 -> 16 of 18 | 70 -> 74 of 90 | 139 -> 138 of 180 | 21 of 33 -> 16 of 26 | 50 of 67 -> 52 of 70 | yes |
+| | 2026 | 14 -> 14 of 15 | 61 -> 61 of 75 | 116 -> 119 of 150 | 18 of 31 -> 13 of 20 | 39 of 50 -> 42 of 54 | |
+| Passing yards 300+ | 2025 | 5 -> 5 of 18 | 22 -> 22 of 90 | 35 -> 35 of 180 | 4 of 33 -> 3 of 28 | 15 of 73 -> 16 of 76 | no |
+| | 2026 | 9 -> 9 of 15 | 23 -> 23 of 75 | 35 -> 34 of 150 | 2 of 30 -> 1 of 27 | 15 of 52 -> 15 of 54 | |
+| Touchdowns, wind and rain | 2025 | 15 -> 14 of 18 | 53 -> 52 of 90 | 96 -> 94 of 180 | 14 of 27 -> 11 of 24 | 38 of 68 -> 39 of 71 | no |
+| | 2026 | 12 -> 12 of 15 | 56 -> 56 of 75 | 105 -> 106 of 150 | 15 of 23 -> 12 of 18 | 39 of 51 -> 41 of 54 | |
+
+Small gains, and luck can make them: with the same term dealt to random open-air games, 2026 receiving yards does as well 61%
+of the time and receptions 25%. The effect on the stat is firm in the fit; the gain in picks is not proven. Hockey and
+basketball are indoors: nothing to add.
+
+## nfl_kickpts_v3 — 2026-12-25
+
+`kick_env` (8% of the kicking score) is indoors minus wind. The schedule file writes wind after a game, so every live week
+was scored with 0 mph, and a retractable roof not announced yet read as outdoors. Now `bots/nfl/nfl_weather.py` reads a
+forecast from the National Weather Service before each kickoff, stores it on the game row and in the run's prediction log,
+and scores from what it stored. No forecast = a typical open-air wind (8.5 mph), never 0. A retractable roof goes by its
+announced state, else closed (279 of 325 games since 2019).
+
+Replay, as it ran (wind 0) against the day-before forecast (National Blend of Models archive), kickers reaching 6+ points:
+
+| Season | Top 1 | Top 5 | Top 10 |
+|---|---|---|---|
+| 2025 | 11 -> 13 of 18 | 68 -> 66 of 90 | 127 -> 125 of 180 |
+| 2026 weeks 1-15 | 11 -> 12 of 15 | 51 -> 51 of 75 | 101 -> 103 of 150 |
+
+A repaired input, not a proven gain.
+
+## mlb_hr_v7 + mlb_top_v3 + mlb_overall_v3 — 2026-12-25
+
+`PARK_CF_BEARING` (which way each park faces) was a hand-made table, more than 45 degrees off at 18 of 27 parks. It is now the
+league's own venue record. On 2026 games with 8+ mph wind it names the direction as the park reported it 620 times of 867, up
+from 397. No weight moved: weather is still about 3% of the home run score.
+
+Replay on the 2026 graded boards, the same day-before forecast under the old and the new directions, picks that homered:
+April to July top 1 / 5 / 10 went 14 -> 11 of 48, 53 -> 50 of 240, 105 -> 104 of 480; August and September 19 -> 18 of 58,
+80 -> 78 of 290, 136 -> 136 of 580. The directions are right; the picks did not get better for it.
+
+**Refitted weather terms: tried, not shipped.** Fitted on games to July 31 (home runs +11% per 10 degrees and +7% per 10 mph
+blowing out; total bases +4% and +2%), checked on August and September:
+
+| Term | Top 1 | Top 5 | Top 10 |
+|---|---|---|---|
+| Home runs, temperature and wind, at most 4 points | 19 -> 17 of 58 | 80 -> 82 of 290 | 136 -> 135 of 580 |
+| Home runs, wind only, temperature left as it is | 19 -> 20 | 80 -> 78 | 136 -> 135 |
+| Total bases, temperature and wind | 30 -> 30 | 137 -> 133 | 274 -> 272 |
+
+The spring temperature effect was gone in August and September (+0.3% per 10 degrees), and those months hold no cold games, so
+a cold-weather term could not be checked at all. Refit after April and May 2027.
 
 ## mlb_pickmap_v5_tiers — 2026-12-19 (BUILT, OFF: MLB_TIER_PICKS=on turns it on)
 supersedes: nothing yet (mlb_pickmap_v4 is what runs; this is a second pick map beside it)

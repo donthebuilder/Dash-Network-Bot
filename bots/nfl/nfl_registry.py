@@ -101,12 +101,12 @@ MODEL_FAMILY = "moonshot-nfl"
 # RUSH_YDS and RUSH_ATT (and the RUSH_ATT snap shadow, nfl_scoring.SHADOW_MODELS, nfl_rushatt_snap_v2).
 MODEL_VERSIONS: Dict[str, str] = {
     "TD":       "nfl_td_v6",   # v6 2026-12-15: fresh men on their own last 4 games; v5 2026-12-15: returning starter (games-played form + fill-in drop); v2 2026-09-14: candidate C weights (see nfl_scoring.py)
-    "REC_YDS":  "nfl_recyds_v4",   # v4 2026-12-15: fresh men's games window; v3 2026-12-15: returning starter; v2 2026-10-17: bar 40 -> 100
-    "REC":      "nfl_rec_v3",      # v3 2026-12-15: fresh men's games window; v2 2026-12-15: returning starter
+    "REC_YDS":  "nfl_recyds_v5",   # v5 2026-12-25: wind term off the stored forecast (nfl_scoring.wind_points); v4 2026-12-15: fresh men's games window; v3 2026-12-15: returning starter; v2 2026-10-17: bar 40 -> 100
+    "REC":      "nfl_rec_v4",      # v4 2026-12-25: wind term off the stored forecast; v3 2026-12-15: fresh men's games window; v2 2026-12-15: returning starter
     "RUSH_YDS": "nfl_rushyds_v5",  # v5 2026-12-15: live role defence = build's (roles were by player id) + fresh men's games window; v4 2026-12-15: returning starter; v3 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input); v2 2026-10-17: bar 50 -> 100, + oppr_rush_soft .15
     "RUSH_ATT": "nfl_rushatt_v4",  # v4 2026-12-15: live role defence = build's + fresh men's games window; v3 2026-12-15: returning starter; v2 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input)
     "PASS_YDS": "nfl_passyds_v4",  # v4 2026-12-15: fresh men's games window; v3 2026-12-15: returning starter; v2 2026-10-17: bar 225 -> 300
-    "KICK_PTS": "nfl_kickpts_v2",  # v2 2026-12-15: returning starter (the audit's fixes cannot reach a kicker: unchanged)
+    "KICK_PTS": "nfl_kickpts_v3",  # v3 2026-12-25: kick_env reads a forecast wind (it was 0 on every live week) and an unannounced retractable roof as closed (nfl_weather.py); v2 2026-12-15: returning starter (the audit's fixes cannot reach a kicker: unchanged)
 }
 # NOT HERE ON PURPOSE (2026-11-19): shadow models. This registry is the version OF RECORD per market that
 # nfl_scoring.MODELS scores (nfl_scoring.py SHADOW_MODELS says the same). The usage-trend x lane model,
@@ -117,7 +117,7 @@ MODEL_VERSIONS: Dict[str, str] = {
 # structure itself changes (a field added/renamed/dropped in the NFL
 # prediction-log or run-meta contract) -- never for a scoring/weight
 # change.
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2   # 2, 2026-12-25: the run's `game_forecasts` (bots/weather_nws.py)
 
 # "{market}_v{N}" with an optional trailing qualifier -- the load-bearing
 # part is that a version number is present as its own underscore-delimited

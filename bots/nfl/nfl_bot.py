@@ -51,10 +51,11 @@ import nfl_disruption
 import nfl_offense_value
 import nfl_picks
 import nfl_snaps
+import nfl_weather
 from nfl_features import (build, season_baseline, upcoming_rows, stats_season_for,
                           current_roster, newcomer_rows, played_weeks, season_per_game,
                           schedule_weeks, PLAYER_FORM, USAGE_FORM)
-from nfl_scoring import MODELS, OUTCOME, score, derive, _pctile, V1_MODELS, score_def_td, SHADOW_MODELS
+from nfl_scoring import MODELS, OUTCOME, score, derive, _pctile, V1_MODELS, score_def_td, SHADOW_MODELS, wind_points
 
 # MODEL FOUNDATION (2026-08-24) -- the NFL side of the same provenance work
 # bots/model_registry.py / bots/config_fingerprint.py did for MLB on
@@ -420,7 +421,9 @@ def score_all(tbl: pl.DataFrame, context_ok: bool, ref: pl.DataFrame | None = No
         # must be materialised BEFORE those columns are rescaled to 0-100 --
         # otherwise it resolves against the already-scaled values and the score
         # comes out x10000 (98.88 shipping as 9888).
-        d = d.with_columns(tot.alias("_raw"))
+        # THE WIND TERM goes on the slate's composite only, never on the league ruler it is measured against, so a man in a
+        # windy game scores lower outright (nfl_scoring.wind_points; zero in calm air, indoors, or with no forecast).
+        d = d.with_columns((tot + wind_points(m, d.columns) / 100.0).alias("_raw"))
 
         # ── PUT IT ON THE MLB SCALE ──────────────────────────────────────────
         # A weighted average of percentiles is not uniform: averaging k of them
@@ -664,7 +667,7 @@ def _regular_season_is_near(season: int, today: dt.date | None = None) -> bool:
     return (first - today).days <= LEAD_DAYS
 
 
-def build_payload(mode: str, season: int, week: int | None, out_dir: Path) -> dict:
+def build_payload(mode: str, season: int, week: int | None, out_dir: Path, prefix: str = "") -> dict:
     now = dt.datetime.now(PHX)
     bye_tbl = pl.DataFrame()   # week mode only; preseason has no bye weeks
     new_tbl = pl.DataFrame()   # rostered men with no history to price
@@ -760,6 +763,13 @@ def build_payload(mode: str, season: int, week: int | None, out_dir: Path) -> di
         # reference are the same frame in week mode -- see the note at the end
         # of nfl_features.upcoming_rows for why that is the honest population.
         slate, league, bye_tbl = upcoming_rows(season, week)
+        # THE FORECAST (nfl_weather.py, 2026-12-25). The schedule's wind is written after the game, so the kicking term read
+        # 0 mph on every live week. Each open-air game gets a forecast before its kickoff; a started game keeps the one it had.
+        # What is stored on the game row is what scores, so a replay can use what was known at this run.
+        upcoming = nfl_weather.attach(
+            upcoming, prior=nfl_weather.prior_forecasts(out_dir, prefix, season, week),
+            roofs=nfl_weather.announced_roofs(slate))
+        slate, league = nfl_weather.apply(slate, upcoming), nfl_weather.apply(league, upcoming)
         # Rostered men with no NFL history to price -- rookies, mostly. See
         # nfl_features.newcomer_rows: 127 active skill players had no 2025
         # baseline on the Week 1 roster and existed nowhere in the payload, so
@@ -1582,7 +1592,7 @@ def main() -> int:
                       f"leaving the published card and grades as they stand")
                 return 0
         a.week = nfl_espn.resolve_week(a.season, a.week)
-    payload = build_payload(a.mode, a.season, a.week, out)
+    payload = build_payload(a.mode, a.season, a.week, out, a.prefix)
 
     # MODEL FOUNDATION (2026-08-24). One run identity per execution, and a
     # durable per-run prediction log -- see build_nfl_run_meta() /
@@ -1595,6 +1605,10 @@ def main() -> int:
     # they would be without it.
     shadow = payload.pop("_shadow", None) or {}
     run_meta = build_nfl_run_meta(a.mode, a.season, a.week, a)
+    # the forecasts this run scored with, in the log that is kept per run (the week file is overwritten)
+    _fcs = {str(g.get("game_id")): g["forecast"] for g in payload.get("games", []) if g.get("forecast")}
+    if _fcs:
+        run_meta["game_forecasts"] = _fcs
     pred_log_path = write_nfl_prediction_log(run_meta, payload.get("players", []), out, a.prefix,
                                              shadow=shadow)
     if pred_log_path is not None:
