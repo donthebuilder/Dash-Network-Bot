@@ -2256,38 +2256,42 @@ def get_venue_coords(venue_blob: Dict[str, Any]) -> Tuple[Optional[float], Optio
 # The compass bearing (degrees) that points FROM home plate TOWARD center field.
 # Wind blowing FROM the opposite direction (toward CF) = blowing OUT = HR boost.
 # Wind blowing FROM CF direction = blowing IN = HR penalty.
-# Source: ballpark surveys + Google Maps verification.
+# SOURCE: the league's own venue record, location.azimuthAngle, rounded to a degree. Read 2026-12-25 from
+#   https://statsapi.mlb.com/api/v1/venues?venueIds=<id>&hydrate=location
+# The table before it was hand-made and more than 45 degrees off at 18 of 27 parks: wind of 8+ mph was named (out / in /
+# across) the way the park reported it in 397 of 867 games of 2026, against 620 of 867 with these.
+# tests/test_mlb_park_bearings.py pins every one. A club that moves gets its new park's number, there and here.
 PARK_CF_BEARING: Dict[str, float] = {
-    "ARI": 315,  # Chase Field — CF toward NW
-    "ATL": 15,   # Truist Park — CF toward NNE
-    "BAL": 80,   # Camden Yards — CF toward E
-    "BOS": 95,   # Fenway — CF toward ESE
-    "CHC": 25,   # Wrigley — CF toward NNE
-    "CIN": 340,  # Great American — CF toward NNW
-    "CLE": 55,   # Progressive — CF toward NE
-    "COL": 335,  # Coors — CF toward NNW
-    "CWS": 5,    # Guaranteed Rate — CF toward N
-    "DET": 35,   # Comerica — CF toward NNE
-    "HOU": 10,   # Minute Maid — CF toward N
-    "KC":  355,  # Kauffman — CF toward N
-    "LAA": 5,    # Angel Stadium — CF toward N
-    "LAD": 330,  # Dodger Stadium — CF toward NNW
-    "MIA": 60,   # loanDepot — CF toward NE
-    "MIL": 10,   # American Family — CF toward N
-    "MIN": 350,  # Target Field — CF toward N
-    "NYM": 345,  # Citi Field — CF toward NNW
-    "NYY": 10,   # Yankee Stadium — CF toward N
-    "ATH": 330,  # Oakland Coliseum — CF toward NNW
-    "PHI": 5,    # Citizens Bank — CF toward N
-    "PIT": 45,   # PNC Park — CF toward NE
-    "SD":  320,  # Petco — CF toward NW
-    "SF":  10,   # Oracle — CF toward N
-    "SEA": 350,  # T-Mobile — CF toward N
-    "STL": 15,   # Busch — CF toward NNE
-    "TB":  350,  # Tropicana — CF toward N (dome)
-    "TEX": 15,   # Globe Life — CF toward NNE
-    "TOR": 5,    # Rogers Centre — CF toward N (retractable)
-    "WSH": 345,  # Nationals Park — CF toward NNW
+    "ARI":   0,  # Chase Field (retractable)
+    "ATL": 145,  # Truist Park
+    "BAL":  31,  # Oriole Park at Camden Yards
+    "BOS":  45,  # Fenway Park
+    "CHC":  37,  # Wrigley Field
+    "CIN": 122,  # Great American Ball Park
+    "CLE":   0,  # Progressive Field
+    "COL":   4,  # Coors Field
+    "CWS": 127,  # Rate Field
+    "DET": 150,  # Comerica Park
+    "HOU": 343,  # Daikin Park (retractable)
+    "KC":   46,  # Kauffman Stadium
+    "LAA":  44,  # Angel Stadium
+    "LAD":  26,  # Dodger Stadium
+    "MIA": 128,  # loanDepot park (retractable)
+    "MIL": 129,  # American Family Field (retractable)
+    "MIN": 129,  # Target Field
+    "NYM":  13,  # Citi Field
+    "NYY":  75,  # Yankee Stadium
+    "ATH":  46,  # Sutter Health Park, Sacramento
+    "PHI":   9,  # Citizens Bank Park
+    "PIT": 116,  # PNC Park
+    "SD":    0,  # Petco Park
+    "SF":   85,  # Oracle Park
+    "SEA":  49,  # T-Mobile Park (retractable)
+    "STL":  62,  # Busch Stadium
+    "TB":  359,  # Tropicana Field (dome)
+    "TEX":  30,  # Globe Life Field (retractable)
+    "TOR": 345,  # Rogers Centre (retractable)
+    "WSH":  28,  # Nationals Park
 }
 
 
@@ -7473,7 +7477,7 @@ def _hr2_best_bet_and_label_core(rec: "HitterRecord", score: float, pitch_fit: f
 # every live field stay byte-identical (tests/test_hr_label_shadow.py).
 # mlb_hr_v6 (2026-12-15): the shadow re-runs the label on the live inputs, and
 # those moved with the live model, so it takes a new string (never the old one).
-HR_LABEL_SHADOW_VERSION = "mlb_hr_v6+gate_power_order_1"
+HR_LABEL_SHADOW_VERSION = "mlb_hr_v7+gate_power_order_1"
 _HR_LABEL_SHADOW_PENDING: Dict[int, Tuple[Any, Any, Tuple[Any, ...], Tuple[str, str]]] = {}
 
 

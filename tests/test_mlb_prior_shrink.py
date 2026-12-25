@@ -295,7 +295,7 @@ def test_overlay_power_reads_shrunk_iso():
 
 
 def test_versions_bumped():
-    check(MODEL_VERSIONS["hr"] == "mlb_hr_v6", "hr -> mlb_hr_v6 (v5 is hr_matchup's)")
+    check(MODEL_VERSIONS["hr"] == "mlb_hr_v7", "hr is mlb_hr_v7 (v6 was this audit's; v7 is the 2026-12-25 park directions)")
     check(MODEL_VERSIONS["picks"] == "mlb_pickmap_v4", "picks -> mlb_pickmap_v4")
     check(MODEL_VERSIONS["hr_matchup"] == "mlb_hr_v5", "hr_matchup untouched")
 

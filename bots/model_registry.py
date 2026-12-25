@@ -99,7 +99,11 @@ MODEL_VERSIONS: Dict[str, str] = {
     # before); pitcher_damage reads HR/9, FIP and wOBA against shrunk by
     # INNINGS toward his prior season (else league); the BvP window is the
     # 730 days it always said instead of this season only. See docs/MODELS.md.
-    "hr":        "mlb_hr_v6",
+    # v6 -> v7 (2026-12-25): PARK_CF_BEARING is the league's own field directions,
+    # so the wind part of park_weather names out / in / across correctly. No
+    # weight moved. "top_board" reads park_weather itself and "overall" blends
+    # hr_score, so both move with it.
+    "hr":        "mlb_hr_v7",
     # Batter score x matchup multiplier (bots/moonshot_v4_scorer.py). A second,
     # separate model beside "hr" -- it takes the next free number, not "hr"'s.
     "hr_matchup": "mlb_hr_v5",
@@ -107,8 +111,8 @@ MODEL_VERSIONS: Dict[str, str] = {
     "hit":       "mlb_hit_v2",
     "hrr":       "mlb_hrr_v2",
     "contact":   "mlb_contact_v2",
-    "overall":   "mlb_overall_v2",
-    "top_board": "mlb_top_v2",
+    "overall":   "mlb_overall_v3",
+    "top_board": "mlb_top_v3",
     "hrw":       "mlb_hrw_v1",
     "multi_hit": "mlb_multihit_v1",
     # v3 -> v4 (2026-12-15): the board's HR leg is his HR per PA shrunk toward

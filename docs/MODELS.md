@@ -16,17 +16,17 @@ The registry module is the thing the bot actually imports.
 
 ---
 
-## Current model versions (as of 2026-12-15)
+## Current model versions (as of 2026-12-25)
 
 | Market | Version | What it represents |
 |---|---|---|
-| `hr` | `mlb_hr_v6` | The home-run score (`hr_score`) — the blend in `MODEL_WEIGHTS["hr_blend"]` plus the HR gate, caps, and recency multiplier. The flagship score; every other market's version below is versioned independently of it. |
+| `hr` | `mlb_hr_v7` | The home-run score (`hr_score`) — the blend in `MODEL_WEIGHTS["hr_blend"]` plus the HR gate, caps, and recency multiplier. The flagship score; every other market's version below is versioned independently of it. |
 | `hr_shadow` | `mlb_hr_v1_recency` | The recency-first HR variant kept alongside the production HR score for comparison (`hr_score_shadow`) — an older blend, not a candidate replacement. |
 | `hit` | `mlb_hit_v2` | The 1+ hit score (`hit_score`). |
 | `hrr` | `mlb_hrr_v2` | The hits+runs+RBI production score (`hrr_score`). |
 | `contact` | `mlb_contact_v2` | The contact/total-bases score (`contact_score`). |
-| `overall` | `mlb_overall_v2` | The blended top-pick score (`overall_score`) — HR + HRR + HIT. |
-| `top_board` | `mlb_top_v2` | The Top Board ranking score (`top_board_score_v2`). |
+| `overall` | `mlb_overall_v3` | The blended top-pick score (`overall_score`) — HR + HRR + HIT. |
+| `top_board` | `mlb_top_v3` | The Top Board ranking score (`top_board_score_v2`). |
 | `hrw` | `mlb_hrw_v1` | Home Run Window — today's HR-timing score (`hrw_score`). |
 | `multi_hit` | `mlb_multihit_v1` | The multi-hit score (`multi_hit_score`). |
 | `picks` | `mlb_pickmap_v4` | The designation/selection logic (`build_game_pick_role_map()`; a second map, `build_team_lane_role_map()`, labelled `mlb_pickmap_v5_tiers`, is built and OFF behind `MLB_TIER_PICKS=on`) that decides who gets called TOP / HR / HIT / HRR / CONTACT on a given slate. This is versioned too, separately from any score, because it is itself a model: it determines who gets evaluated as "the pick," and changing the selection logic (e.g. the 2026-08 double-up redesign) can move results without any score formula changing at all. |
@@ -361,6 +361,28 @@ Replay, as it ran (wind 0) against the day-before forecast (National Blend of Mo
 | 2026 weeks 1-15 | 11 -> 12 of 15 | 51 -> 51 of 75 | 101 -> 103 of 150 |
 
 A repaired input, not a proven gain.
+
+## mlb_hr_v7 + mlb_top_v3 + mlb_overall_v3 — 2026-12-25
+
+`PARK_CF_BEARING` (which way each park faces) was a hand-made table, more than 45 degrees off at 18 of 27 parks. It is now the
+league's own venue record. On 2026 games with 8+ mph wind it names the direction as the park reported it 620 times of 867, up
+from 397. No weight moved: weather is still about 3% of the home run score.
+
+Replay on the 2026 graded boards, the same day-before forecast under the old and the new directions, picks that homered:
+April to July top 1 / 5 / 10 went 14 -> 11 of 48, 53 -> 50 of 240, 105 -> 104 of 480; August and September 19 -> 18 of 58,
+80 -> 78 of 290, 136 -> 136 of 580. The directions are right; the picks did not get better for it.
+
+**Refitted weather terms: tried, not shipped.** Fitted on games to July 31 (home runs +11% per 10 degrees and +7% per 10 mph
+blowing out; total bases +4% and +2%), checked on August and September:
+
+| Term | Top 1 | Top 5 | Top 10 |
+|---|---|---|---|
+| Home runs, temperature and wind, at most 4 points | 19 -> 17 of 58 | 80 -> 82 of 290 | 136 -> 135 of 580 |
+| Home runs, wind only, temperature left as it is | 19 -> 20 | 80 -> 78 | 136 -> 135 |
+| Total bases, temperature and wind | 30 -> 30 | 137 -> 133 | 274 -> 272 |
+
+The spring temperature effect was gone in August and September (+0.3% per 10 degrees), and those months hold no cold games, so
+a cold-weather term could not be checked at all. Refit after April and May 2027.
 
 ## mlb_pickmap_v5_tiers — 2026-12-19 (BUILT, OFF: MLB_TIER_PICKS=on turns it on)
 supersedes: nothing yet (mlb_pickmap_v4 is what runs; this is a second pick map beside it)
