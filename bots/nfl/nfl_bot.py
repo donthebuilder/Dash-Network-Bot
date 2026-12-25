@@ -1775,6 +1775,16 @@ def main() -> int:
               f"({sum(len(v['plays']) for v in _fp.values())} targets, "
               f"{sum(len(v['redzone']) for v in _fp.values())} red-zone touches)")
 
+    # THE OPENING DRIVE (see nfl_opening_drive.py): touches on each club's first drive this season, off the play-by-play frame the field files read.
+    # This week's build only. Best-effort: with no play-by-play it writes nothing and the site keeps the last good file.
+    if not a.prefix.endswith("next_"):
+        try:
+            import nfl_opening_drive
+            _od = nfl_opening_drive.write(a.season, out, a.prefix)
+            print(f"  wrote {_od.name}" if _od else "  opening drive: no play-by-play yet, nothing written")
+        except Exception as exc:  # noqa: BLE001
+            print(f"  opening drive failed ({type(exc).__name__}: {exc}) -- slate ships without it")
+
     # ROUTES (2026-10-02, see nfl_field.route_bundle): the charting season's
     # targets with their routes -- the site's 2025 ROUTES view. One file per
     # offence (~35 KB), a who-played-where index (a player who moved finds his

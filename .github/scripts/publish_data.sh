@@ -118,6 +118,8 @@ PUBLISH_FILES=(
   # the orphan-branch force-push and the concurrent-publisher merge below are
   # the parts worth not reimplementing per sport.
   nfl_week.json
+  # touches on each club's first drive, season totals (bots/nfl/nfl_opening_drive.py)
+  nfl_opening_drive.json
   # every roster: active + IR + practice squad, gsis-keyed (2026-09-24)
   nfl_roster.json
   nfl_report_card.json
