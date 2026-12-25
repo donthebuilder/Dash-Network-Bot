@@ -4,7 +4,7 @@ buckets_backtest.py -- BUCKETS v1 against naive baselines on every NBA game in t
 
     python bots/buckets_backtest.py [--cache DIR] [--seasons 2023 2024]
 
-Box scores come from ESPN's public site API (stats.nba.com refuses this machine),
+Box scores come from ESPN's public site API,
 pulled once and cached. A player is scored on his earlier games THIS season
 only (8+), using nothing from the game itself.
 

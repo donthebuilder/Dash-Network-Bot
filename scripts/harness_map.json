@@ -22,8 +22,8 @@
     "nhl_nba": {
       "title": "NHL and NBA: odds fetch and shadow logs",
       "what": "The hockey and basketball models and boards live in the SITE. Here: the odds fetchers (off), the shadow logs and the residual scan.",
-      "truth": ["bots/nhl/nhl_odds_fetch.py", "bots/nba/nba_odds_fetch.py", "bots/shadow_log.py", "bots/nhl_residual_scan.py"],
-      "tests": ["nhl_odds_fetch", "nhl_residual_scan", "nba_odds_fetch", "model_harness"]
+      "truth": ["bots/nhl/nhl_odds_fetch.py", "bots/nba/nba_odds_fetch.py", "bots/shadow_log.py", "bots/lineups.py", "bots/nhl_residual_scan.py"],
+      "tests": ["nhl_odds_fetch", "nhl_residual_scan", "nba_odds_fetch", "nba_starters", "model_harness"]
     },
     "picks": {
       "title": "Called picks: the one picker, availability, the baseball tiers",

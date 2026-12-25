@@ -5,7 +5,7 @@ nba_first_live.py -- tonight's FIRST BASKET board: a probability for each projec
     python bots/nba_first_live.py [YYYY-MM-DD] [--out FILE]
 
 Same features as nba_first_lane.py (models/nba_first_v1.json). Two differences from the backtest, both forced by this being the live path:
-  * STARTERS are projected (the five who started most of the team's last 5 games) until the real ones are on the box score at tip.
+  * STARTERS are expected (the five who started most of the team's last 5 games, without the men ruled out) until ESPN confirms the real ones near tip.
   * Trailing history runs ACROSS the season boundary (last season's games count) because the backtest's 8-game within-season minimum would leave the
     board empty for the first month. Rows with fewer than 8 games of the current season are marked `carried_from_last_season`.
 """
@@ -25,6 +25,7 @@ import nba_first as nf              # noqa: E402
 from nba_live import athlete, parse_spread   # noqa: E402
 
 
+STARTERS_SOURCE = {"Confirmed": "confirmed (ESPN)", "Expected": "expected (last 5 games, injury report)"}
 CALL_MIN_P = 0.15      # a game's top starter is a CALLED pick only at or above this p_first_basket (backtest: top pick hits 14.8% overall)
 
 
@@ -69,7 +70,7 @@ def main():
         inj = injury_status.fetch("nba")
     except Exception as e:                                  # a dead feed removes nobody
         print(f"[availability] nba injuries unread ({e})", file=sys.stderr); inj = None
-    real = lineups.nba_starters(day)                       # NBA's daily lineups: Confirmed near tip, Expected before
+    real = lineups.nba_starters(day)                       # ESPN's five near tip (Confirmed); before that our estimate (Expected: last 5 games, injury report read)
     names = {}
     out_rows = []
     for g in tonight:
@@ -92,12 +93,13 @@ def main():
                     byname.setdefault(injury_status.key(athlete(pid, a.cache)["name"] or ""), pid)
                 got = [(byname.get(injury_status.key(n)), n) for n in real[ab]["players"]]
                 if len(got) >= 4:
-                    cands, src = got, f"{real[ab]['status'].lower()} (NBA daily lineups)"
+                    cands, src = got, STARTERS_SOURCE[real[ab]["status"]]
             to = T[opp]
             # A MAN WHO IS NOT GOING TO PLAY IS NEVER CALLED (2026-11-27, ONE VOICE WITH THE SITE: bots/availability.py). Out of the pool before the shares are
-            # cut, so the next starter is the call. In the announced five (Confirmed / Expected) a day-to-day man stays; OUT / IL / DOUBTFUL never.
+            # cut, so the next starter is the call. In a CONFIRMED five a day-to-day man stays (an Expected five is our own estimate and
+            # keeps nobody); OUT / IL / DOUBTFUL never.
             inj_now = inj if inj is not None else []
-            five = {injury_status.key(n) for n in real[ab]["players"]} if ab in real else set()
+            five = {injury_status.key(n) for n in real[ab]["players"]} if ab in real and real[ab]["status"] == "Confirmed" else set()
             cands = [(pid, nm) for pid, nm in cands
                      if not availability.report_block(nm or athlete(pid, a.cache)["name"], ab, inj_now, started=availability.started_at(g.get("start_utc")),
                                                       lineup_in=injury_status.key(nm or athlete(pid, a.cache)["name"] or "") in five)]
@@ -133,7 +135,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     called = [r for r in out_rows if r.get("called")]
     called_text = (f"NBA first basket calls {day}\n" + "\n".join(f"{r['name']} ({r['team']} vs {r['opponent']}) {100 * r['p_first_basket']:.0f}%" for r in called)) if called else ""
-    out.write_text(json.dumps({"date": day, "called_text": called_text, "model_version": model["model_version"], "starters": "NBA daily lineups (Confirmed/Expected); projected from the last 5 games where the feed has no lineup", "players": out_rows}, indent=1))
+    out.write_text(json.dumps({"date": day, "called_text": called_text, "model_version": model["model_version"], "starters": "ESPN starters once confirmed; before that expected from the club's last 5 games", "players": out_rows}, indent=1))
     print(f"{len(tonight)} games, {len(out_rows)} projected starters -> {out}")
     for r in out_rows[:10]:
         print(f"{(r['name'] or '?')[:22]:<23}{r['team']:<5}vs {r['opponent']:<5}{100 * r['p_first_basket']:5.1f}%  {'top3' if r['top3_in_game'] else ''}{'  (carried from last season)' if r['carried_from_last_season'] else ''}")

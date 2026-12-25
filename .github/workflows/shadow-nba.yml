@@ -1,7 +1,7 @@
 name: Shadow log - NBA lanes and first basket
 
 # Own schedule, own job. Lane probabilities (points, rebounds, assists, 3PM, PRA, double-double) are saved at 22:45 UTC and graded at 11:30 UTC.
-# FIRST BASKET is refreshed every 30 minutes from 22:00 to 02:30 UTC so the real starters (NBA's daily lineups: Expected, then Confirmed near tip) replace the
+# FIRST BASKET is refreshed every 30 minutes from 22:00 to 02:30 UTC so the real starters (ESPN, confirmed near tip) replace the
 # projection; a game is frozen the moment it starts. Graded the next morning. Lives on bbe-history.
 on:
   schedule:

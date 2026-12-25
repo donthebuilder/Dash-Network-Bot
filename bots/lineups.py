@@ -6,7 +6,8 @@ lineups.py -- who is actually in the game tonight, and the lines that go with it
 Per sport, what the public feeds really give us:
   MLB  posted batting orders (statsapi), with the spot, and the probable starters.
   NHL  ESPN's probable starting goalie per team (it is a probable, not a confirmation).
-  NBA  no pregame starting-five feed we can reach; availability comes from injury_status.py.
+  NBA  ESPN's starting five once it is in, close to tip (Confirmed); before that our own estimate from
+       the last five games and the injury report (Expected). nba_starters() below.
   NFL  no pregame inactives feed we can reach; same.
   All  start time, status, and the book's spread / total where ESPN carries it (the input the
        pregame forecast will use).
@@ -24,7 +25,9 @@ LOCK_FLOOR_MIN away, LOCK once it is posted, and LOCK_UNCONFIRMED at the floor (
 import json
 import subprocess
 import sys
-from datetime import date, datetime, timezone
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 
 P_IN_LINEUP = 0.98
@@ -121,7 +124,6 @@ def lock_decision(game: Dict[str, Any], now: Optional[datetime] = None) -> str:
 def snapshot(out_dir: str) -> List[str]:
     """Save today's games with the book's lines, probable goalies and posted lineups, for all four sports.
     Lines cannot be re-fetched after the game, so the night they are not kept is a night of price history lost."""
-    from pathlib import Path
     d = Path(out_dir)
     d.mkdir(parents=True, exist_ok=True)
     stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H%MZ")
@@ -143,6 +145,145 @@ def snapshot(out_dir: str) -> List[str]:
     return written
 
 
+# ── NBA: the starting five ───────────────────────────────────────────────────
+# CONFIRMED = ESPN's game roster flags five starters (it does so once the lineups are in, close to tip; the site reads the same flag).
+# EXPECTED  = OUR OWN estimate before that: the club's most frequent starters over its last five games, without the men the injury report rules out.
+#             It is a guess, not an announcement: only a Confirmed five may keep a day-to-day man on a board (nba_live.py, nba_first_live.py).
+NBA_CORE = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba"
+NBA_ROSTER = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/{}/roster"
+NBA_CACHE = Path.home() / ".cache/dash_nba"
+NBA_LAST_N = 5              # the games an Expected five is counted over
+NBA_MIN_HISTORY = 3         # fewer than this: no entry
+NBA_LOOKBACK_DAYS = 21      # how far back to look for them (covers the All-Star break)
+NBA_GAME_STATUS = {"pre": 1, "in": 2, "post": 3}
+
+
+def _nba_sides(day: str) -> List[Dict[str, Any]]:
+    """The day's clubs: [{game_id, team, team_id, game_status}]. Raises when the scoreboard cannot be read."""
+    d = _get(ESPN.format(LEAGUE["nba"], day.replace("-", "")))
+    if "events" not in d:
+        raise ValueError("no events in the scoreboard")
+    return [{"game_id": str(e["id"]), "team": c["team"]["abbreviation"], "team_id": str(c["team"]["id"]),
+             "game_status": NBA_GAME_STATUS.get(e["status"]["type"].get("state"))}
+            for e in d["events"] for c in e["competitions"][0]["competitors"]]
+
+
+def _nba_flagged(game_id: str, team_id: str) -> List[str]:
+    """Player ids ESPN flags as starting this game; [] before the lineups are in (or when the read fails)."""
+    try:
+        d = _get(f"{NBA_CORE}/events/{game_id}/competitions/{game_id}/competitors/{team_id}/roster")
+        return [str(e["playerId"]) for e in d.get("entries", []) if e.get("starter") is True]
+    except Exception:
+        return []
+
+
+def _nba_names(team_id: str) -> Dict[str, str]:
+    """The club's current roster: {player id: full name}. {} when the read fails."""
+    try:
+        return {str(a["id"]): a["displayName"] for a in _get(NBA_ROSTER.format(team_id)).get("athletes", [])}
+    except Exception:
+        return {}
+
+
+def _nba_name(pid: str) -> Optional[str]:
+    try:
+        return _get(f"{NBA_CORE}/athletes/{pid}").get("displayName")
+    except Exception:
+        return None
+
+
+def _nba_recent_starts(day: str, teams: set) -> Dict[str, List[List[str]]]:
+    """{team: [the five who started, newest game first]} over each club's last NBA_LAST_N games before `day`, this season only.
+    Read through the box-score / play-by-play cache the boards already keep; only a game missing from it is downloaded."""
+    import buckets_backtest as bb          # here, not at the top: baseball and hockey callers do not need them
+    import nba_first as nf
+    NBA_CACHE.mkdir(parents=True, exist_ok=True)
+    d0 = date.fromisoformat(day)
+    season_start = max((a for a, _ in bb.RANGE.values() if a <= day), default=day)
+    out: Dict[str, List[List[str]]] = {t: [] for t in teams}
+    for n in range(1, NBA_LOOKBACK_DAYS + 1):
+        d = (d0 - timedelta(days=n)).isoformat()
+        short = {t for t in teams if len(out[t]) < NBA_LAST_N}
+        if d < season_start or not short:
+            break
+        for gid in bb.day_events(d, NBA_CACHE):
+            if not short & {t["abbr"] for t in bb.box(gid, d, NBA_CACHE)["teams"]}:
+                continue
+            for ab, five in ((nf.one_game(gid, NBA_CACHE) or {}).get("starters") or {}).items():
+                if ab in short and len(five) == 5:
+                    out[ab].append([str(p) for p in five])
+    return out
+
+
+def nba_expected_five(starts: List[List[str]], names: Dict[str, str], team: str, injuries: List[Dict[str, Any]]) -> List[str]:
+    """Names of the most frequent starters over `starts` (newest first; a tie goes to the more recent start). A man the report rules out
+    (out, injured list, doubtful) or who has left the club gives his spot to the next most frequent starter. [] on thin history or no roster."""
+    import availability
+    if len(starts) < NBA_MIN_HISTORY or not names:
+        return []
+    count: Dict[str, int] = {}
+    for five in starts:                    # newest first, so the dict's order is "most recent start first" and the stable sort keeps it on a tie
+        for pid in five:
+            count[pid] = count.get(pid, 0) + 1
+    ranked = sorted(count, key=lambda pid: -count[pid])
+    # started=True asks report_block for the statuses that block at ANY time; a day-to-day man stays in the estimate
+    return [names[p] for p in ranked if p in names and not availability.report_block(names[p], team, injuries, started=True)][:5]
+
+
+def _nba_confirmed(sides: List[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
+    out = {}
+    with ThreadPoolExecutor(8) as ex:
+        flagged = list(ex.map(lambda s: _nba_flagged(s["game_id"], s["team_id"]), sides))
+    for s, five in zip(sides, flagged):
+        if len(five) != 5:
+            continue
+        names = _nba_names(s["team_id"])
+        players = [names.get(p) or _nba_name(p) for p in five]
+        if all(players):
+            out[s["team"]] = {"status": "Confirmed", "players": players, "game_status": s["game_status"]}
+    return out
+
+
+def nba_confirmed(day: str) -> Dict[str, Dict[str, Any]]:
+    """Only the fives ESPN has confirmed, in nba_starters()' shape. {} when ESPN cannot be read. Needs no history and no cache."""
+    try:
+        return _nba_confirmed(_nba_sides(day))
+    except Exception as e:
+        print(f"[lineups] nba starters unread: ESPN scoreboard failed ({e})", file=sys.stderr)
+        return {}
+
+
+def nba_starters(day: str) -> Dict[str, Dict[str, Any]]:
+    """{ESPN team abbrev: {"status": "Confirmed"|"Expected", "players": [names], "game_status": 1 before | 2 live | 3 final}}.
+    Confirmed = ESPN's own starters; Expected = our estimate (see above). A club with neither has no entry. {} when ESPN cannot be read."""
+    try:
+        sides = _nba_sides(day)
+        out = _nba_confirmed(sides)
+    except Exception as e:
+        print(f"[lineups] nba starters unread: ESPN scoreboard failed ({e})", file=sys.stderr)
+        return {}
+    waiting = [s for s in sides if s["team"] not in out]
+    if not waiting:
+        return out
+    try:
+        import injury_status
+        try:
+            injuries = injury_status.fetch("nba")
+        except Exception as e:             # a dead report removes nobody
+            print(f"[lineups] nba injury report unread ({e})", file=sys.stderr)
+            injuries = []
+        starts = _nba_recent_starts(day, {s["team"] for s in waiting})
+        for s in waiting:
+            if len(starts[s["team"]]) < NBA_MIN_HISTORY:
+                continue
+            five = nba_expected_five(starts[s["team"]], _nba_names(s["team_id"]), s["team"], injuries)
+            if five:
+                out[s["team"]] = {"status": "Expected", "players": five, "game_status": s["game_status"]}
+    except Exception as e:                 # the estimate failing must not cost the confirmed fives
+        print(f"[lineups] nba expected starters failed ({e})", file=sys.stderr)
+    return out
+
+
 if __name__ == "__main__":
     if len(sys.argv) > 2 and sys.argv[1] == "snapshot":
         for w in snapshot(sys.argv[2]):
@@ -156,26 +297,3 @@ if __name__ == "__main__":
                                               else f"goalie {v.get('probable_goalie') or '?'}") for v in s.values())
         extra = f"  spread {g.get('spread')}  total {g.get('total')}" if sport != "mlb" else ""
         print(f"{g['status']:<12} {bits}{extra}   -> {lock_decision(g) if g['status'] not in ('Final', 'In Progress') else ''}")
-
-
-NBA_TO_ESPN = {"WAS": "WSH", "SAS": "SA", "NOP": "NO", "GSW": "GS", "NYK": "NY", "UTA": "UTAH"}
-
-
-def nba_starters(day: str) -> Dict[str, Dict[str, Any]]:
-    """NBA's own daily lineups feed: {ESPN team abbrev: {"status": "Confirmed"|"Expected", "players": [names], "game_status": int}}.
-    The five with a listed position are the starters; bench names carry no position. Empty dict if the feed is not up."""
-    raw = subprocess.run(["curl", "-s", "-m", "30", "-A", "Mozilla/5.0", f"https://stats.nba.com/js/data/leaders/00_daily_lineups_{day.replace('-', '')}.json"],
-                         capture_output=True, text=True).stdout
-    try:
-        games = json.loads(raw).get("games", [])
-    except ValueError:
-        return {}
-    out = {}
-    for g in games:
-        for side in ("homeTeam", "awayTeam"):
-            t = g[side]
-            ab = NBA_TO_ESPN.get(t["teamAbbreviation"], t["teamAbbreviation"])
-            ps = [p for p in t.get("players", []) if p.get("position")]
-            if ps:
-                out[ab] = {"status": ps[0].get("lineupStatus"), "players": [p["playerName"] for p in ps][:5], "game_status": g.get("gameStatus")}
-    return out

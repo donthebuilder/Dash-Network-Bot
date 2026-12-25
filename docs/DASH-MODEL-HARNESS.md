@@ -156,7 +156,7 @@ Two of points/rebounds/assists at 10+. Base 8.5% (2025-26). Fit 2023-25, graded 
 ## Graded and tracked, per sport, on their own schedules
 Every lane is logged BEFORE the game and graded after it, and each sport runs as its own workflow (own cron, own concurrency group, all writing to `bbe-history`):
 - `shadow-nhl.yml`: goal / points / assists / shots 3+, saved 22:45 UTC, graded 11:30 UTC.
-- `shadow-nba.yml`: points / rebounds / assists / 3PM / PRA / double-double (saved in the 22:00 hour, graded next morning) and **first basket**, refreshed every 30 minutes 22:00-02:30 UTC. Starters come from NBA's daily lineups (Expected, then Confirmed near tip), falling back to the last-5-games projection; a game freezes the moment it starts.
+- `shadow-nba.yml`: points / rebounds / assists / 3PM / PRA / double-double (saved in the 22:00 hour, graded next morning) and **first basket**, refreshed every 30 minutes 22:00-02:30 UTC. Starters come from ESPN's starters (Expected, then Confirmed near tip), falling back to the last-5-games projection; a game freezes the moment it starts.
 - `shadow-nfl.yml`: anytime-TD (fitted) and first-TD, refreshed Thursday/Sunday/Monday until each team's kickoff (rows freeze at kickoff), graded after the week's last game.
 `bots/shadow_log.py report` and `bots/nfl/nfl_shadow.py report` print predicted-vs-actual by quartile and the pick hit rates beside the backtest numbers.
 

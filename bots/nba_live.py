@@ -85,8 +85,8 @@ def main():
     a = ap.parse_args()
     day = a.day
     tonight = [g for g in lineups.espn("nba", day) if g["status"] not in ("Final",)]
-    try:                                                   # NBA's announced five (Confirmed or Expected) keeps a day-to-day man; a dead feed keeps nobody
-        starters_in = {ab: {injury_status.key(n) for n in v["players"]} for ab, v in lineups.nba_starters(day).items()}
+    try:                                                   # ESPN's CONFIRMED five keeps a day-to-day man (an Expected five is our own estimate and keeps nobody); a dead feed keeps nobody
+        starters_in = {ab: {injury_status.key(n) for n in v["players"]} for ab, v in lineups.nba_confirmed(day).items()}
     except Exception:
         starters_in = {}
     if not tonight:
