@@ -56,7 +56,7 @@
     "shadow-nfl.yml": ["nfl", "NFL shadow models and team lines, to the history branch"],
     "shadow-nba.yml": ["nhl_nba", "NBA shadow log, team lines, game sim"],
     "shadow-nhl.yml": ["nhl_nba", "NHL shadow log, team lines, game sim"],
-    "live-markets.yml": ["data", "live prices and live edges, to the history branch"],
+    "live-markets.yml": ["data", "live edges, to the history branch (the live price log is switched off: nothing reads it)"],
     "ev-scan.yml": ["data", "the EV log: snapshot, grade, report"],
     "injury-snapshot.yml": ["picks", "injury snapshots, lineups, the numerology log"],
     "first-seen.yml": ["data", "when a lineup, goalie or starter was first seen"],
