@@ -63,6 +63,7 @@ def test_versions_are_pinned_deliberately():
     # 2026-12-15, the NFL audit: fresh men's games window (FRESH_GAMES) moves every
     # market a fresh man can hold (not KICK_PTS); the live role defence
     # (ROLE_FORM_BUILD) moves RUSH_YDS and RUSH_ATT again.
+    # 2026-12-25: kick_env reads a forecast wind and a stated roof rule (nfl_weather.py).
     assert R.MODEL_VERSIONS == {
         "TD": "nfl_td_v6",
         "REC_YDS": "nfl_recyds_v4",
@@ -70,7 +71,7 @@ def test_versions_are_pinned_deliberately():
         "RUSH_YDS": "nfl_rushyds_v5",
         "RUSH_ATT": "nfl_rushatt_v4",
         "PASS_YDS": "nfl_passyds_v4",
-        "KICK_PTS": "nfl_kickpts_v2",
+        "KICK_PTS": "nfl_kickpts_v3",
     }
     for market, version in R.MODEL_VERSIONS.items():
         assert re.search(r"_v\d+$", version), f"{market}={version!r} should end in _vN"

@@ -345,6 +345,23 @@ pregame logs on the data branch (09-27 to 10-28, 55 graded games, 2025 priors
 batch-read): TOP 12 -> 12 homers, HR slot 5 -> 9, 22 of 110 picks changed.
 Thin; judge on 2027 nights.
 
+## nfl_kickpts_v3 — 2026-12-25
+
+`kick_env` (8% of the kicking score) is indoors minus wind. The schedule file writes wind after a game, so every live week
+was scored with 0 mph, and a retractable roof not announced yet read as outdoors. Now `bots/nfl/nfl_weather.py` reads a
+forecast from the National Weather Service before each kickoff, stores it on the game row and in the run's prediction log,
+and scores from what it stored. No forecast = a typical open-air wind (8.5 mph), never 0. A retractable roof goes by its
+announced state, else closed (279 of 325 games since 2019).
+
+Replay, as it ran (wind 0) against the day-before forecast (National Blend of Models archive), kickers reaching 6+ points:
+
+| Season | Top 1 | Top 5 | Top 10 |
+|---|---|---|---|
+| 2025 | 11 -> 13 of 18 | 68 -> 66 of 90 | 127 -> 125 of 180 |
+| 2026 weeks 1-15 | 11 -> 12 of 15 | 51 -> 51 of 75 | 101 -> 103 of 150 |
+
+A repaired input, not a proven gain.
+
 ## mlb_pickmap_v5_tiers — 2026-12-19 (BUILT, OFF: MLB_TIER_PICKS=on turns it on)
 supersedes: nothing yet (mlb_pickmap_v4 is what runs; this is a second pick map beside it)
 what is built (the site's claude/BASEBALL-DEEP-DIVE-2026-12-19.md, every starter of all 2,430 games of 2026):

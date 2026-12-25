@@ -39,7 +39,7 @@ Every test file lives in exactly one.
 | Area | What it is | Tests | Workflows |
 | --- | --- | --- | --- |
 | `mlb` | MLB (MOONSHOT): the board, the model, the lock, grading | 58 | 9 |
-| `nfl` | NFL (TUDDY): the week file, the pick card, the game calls, grading | 32 | 5 |
+| `nfl` | NFL (TUDDY): the week file, the pick card, the game calls, grading | 33 | 5 |
 | `fantasy` | FRANCHISE: the fantasy stats file | 1 | 1 |
 | `nhl_nba` | NHL and NBA: odds fetch and shadow logs | 4 | 6 |
 | `picks` | Called picks: the one picker, availability, the baseball tiers | 9 | 2 |
@@ -61,7 +61,7 @@ Area key: `nfl`. Builds the week's board and pick card, locks it at each kickoff
 
 Files of record: `bots/nfl/nfl_bot.py`, `bots/nfl/nfl_picks.py`, `bots/nfl/nfl_game_calls.py`, `bots/nfl/nfl_pick_lock.py`, `bots/nfl/nfl_results.py`, `bots/nfl/nfl_td_log.py`, `bots/nfl/SCORING.md`.
 
-Tests (32): `nfl_audit_fixes`, `nfl_config_fingerprint`, `nfl_def_stops`, `nfl_disruption`, `nfl_espn_rest_weather`, `nfl_failed_reads`, `nfl_field_plays`, `nfl_game_calls`, `nfl_gamelog_context`, `nfl_keeps_stat`, `nfl_leak_safety`, `nfl_matchup_week`, `nfl_odds_fetch`, `nfl_offense_value`, `nfl_opening_drive`, `nfl_pass_td_lines`, `nfl_pbp`, `nfl_pick_lock_dupes`, `nfl_pick_lock_own_kickoff`, `nfl_playtime_shadow`, `nfl_prediction_log`, `nfl_registry`, `nfl_results_grade_position_eligibility`, `nfl_results_lines_filter`, `nfl_returning_starter`, `nfl_scoring_cutoff`, `nfl_season_has_ended`, `nfl_td_log_pending`, `nfl_td_one`, `nfl_td_reweight`, `nfl_td_v3_shadow`, `nfl_thin_logs`.
+Tests (33): `nfl_audit_fixes`, `nfl_config_fingerprint`, `nfl_def_stops`, `nfl_disruption`, `nfl_espn_rest_weather`, `nfl_failed_reads`, `nfl_field_plays`, `nfl_game_calls`, `nfl_gamelog_context`, `nfl_keeps_stat`, `nfl_leak_safety`, `nfl_matchup_week`, `nfl_odds_fetch`, `nfl_offense_value`, `nfl_opening_drive`, `nfl_pass_td_lines`, `nfl_pbp`, `nfl_pick_lock_dupes`, `nfl_pick_lock_own_kickoff`, `nfl_playtime_shadow`, `nfl_prediction_log`, `nfl_registry`, `nfl_results_grade_position_eligibility`, `nfl_results_lines_filter`, `nfl_returning_starter`, `nfl_scoring_cutoff`, `nfl_season_has_ended`, `nfl_td_log_pending`, `nfl_td_one`, `nfl_td_reweight`, `nfl_td_v3_shadow`, `nfl_thin_logs`, `nfl_weather`.
 
 ### FRANCHISE: the fantasy stats file
 

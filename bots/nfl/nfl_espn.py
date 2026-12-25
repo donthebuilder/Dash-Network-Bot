@@ -147,6 +147,7 @@ def fetch(seasontype: int = 1, week: int | None = None,
                 "completed": bool(status.get("completed")),
                 "venue": comp.get("venue", {}).get("fullName"),
                 "indoors": bool(comp.get("venue", {}).get("indoor")),
+                "neutral_site": bool(comp.get("neutralSite")),   # not the home club's own field (nfl_weather.py)
                 "week": (payload.get("week") or {}).get("number"),
                 "season_type": seasontype,
                 "source": "espn",
