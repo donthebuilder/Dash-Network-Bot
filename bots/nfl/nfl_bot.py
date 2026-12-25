@@ -40,6 +40,7 @@ from nfl_splits import splits_for, SPLIT_PAIRS, SPLIT_LABELS
 import nfl_dvp
 import nfl_gamelog
 import nfl_charting
+import nfl_team_sides
 import nfl_tendencies
 import nfl_pass_game
 import nfl_qb_pressure
@@ -1058,6 +1059,9 @@ def build_payload(mode: str, season: int, week: int | None, out_dir: Path, prefi
         ("def_explosive", nfl_explosive.defense_explosive, stat_season),
         ("player_explosive", nfl_explosive.player_explosive, stat_season),
         ("usage", nfl_explosive.team_usage, stat_season),
+        # Every club's offense and what its defense allows, season and last 10 / 5 / 3 games. Carries its own `season`. Written to
+        # matchup_extra.json below, never into matchup.json.
+        ("team_sides", nfl_team_sides.build, stat_season),
         ("field", nfl_field.build, stat_season),
         # Every target and red-zone touch, per offence (The Field). Written to
         # its own nfl_field_{TEAM}.json files below, never into matchup.json.
@@ -1668,11 +1672,14 @@ def main() -> int:
     # branch storage, which is cheap, instead of phone bandwidth, which is
     # not. But an unread file is still #28: if nothing consumes this by the
     # end of the season, cut it rather than carrying it forever.
-    _extra = {k: extras.get(k, {}) for k in ("disruption", "usage", "snap_movers")}
+    #
+    # `team_sides` (nfl_team_sides.py) rides here too: all 32 clubs, not only the slate's, because the site ranks them against each other.
+    # Written without spaces, which pays for most of its size.
+    _extra = {k: extras.get(k, {}) for k in ("disruption", "usage", "snap_movers", "team_sides")}
     if any(_extra.values()):
-        (out / f"{a.prefix}matchup_extra.json").write_text(json.dumps(_extra))
+        (out / f"{a.prefix}matchup_extra.json").write_text(json.dumps(_extra, separators=(",", ":")))
         print(f"  wrote {a.prefix}matchup_extra.json "
-              f"({', '.join(k for k, v in _extra.items() if v)} -- no site reader yet)")
+              f"({', '.join(k for k, v in _extra.items() if v)})")
 
     # THE TOGGLE'S OTHER SIDE. Built and written separately so the default
     # payload does not carry it. A season with no played weeks yet (asking for
