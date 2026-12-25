@@ -1,0 +1,59 @@
+[
+ {
+  "sport": "nfl",
+  "game_id": "401873141",
+  "start_utc": "2026-12-25T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CHI",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "GB",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CHI -3",
+  "total": 48.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873142",
+  "start_utc": "2026-12-25T21:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "DEN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BUF",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BUF -3",
+  "total": 52.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873143",
+  "start_utc": "2026-12-26T01:15Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SEA",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "LAR",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SEA -3.5",
+  "total": 38.5
+ }
+]
