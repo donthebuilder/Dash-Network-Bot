@@ -120,6 +120,35 @@ check("kick_env: dome, then calm, then unknown, then windy", kick[1] > kick[3] >
 none = W.apply(tbl, [game(t, t, forecast={"indoors": False}) for t in tbl["team"]])
 check("no forecasts at all = every open-air kicker level, as before", S.derive(none)["kick_env"].n_unique() == 1)
 
+# ── the lane term (nfl_scoring.wind_points) ──────────────────────────────────
+def pts(market, winds, col="fc_wind"):
+    d = pl.DataFrame({col: winds}, schema={col: pl.Float64})
+    return d.select(S.wind_points(S.MODELS[market], d.columns).alias("p"))["p"].to_list()
+
+
+for mk in ("REC_YDS", "REC"):
+    p = pts(mk, [None, 0.0, 10.0, 14.0, 60.0])
+    check(f"{mk}: nothing indoors, with no forecast, or up to 10 mph", p[:3] == [0.0, 0.0, 0.0])
+    check(f"{mk}: more wind takes more off, never past the cap", 0 > p[3] > p[4] == -S.MODELS[mk]["wind"]["cap"])
+check("the size is the fitted one", abs(pts("REC_YDS", [14.0])[0] + 3.0) < 1e-9)
+check("lanes the held-back games did not back carry no term", not any("wind" in S.MODELS[m] for m in ("TD", "PASS_YDS", "RUSH_YDS", "RUSH_ATT")))
+check("a table with only the in-game wind gets no term", pl.DataFrame({"wind_mph": [30.0]}).select(S.wind_points(S.MODELS["REC"], ["wind_mph"]).alias("p"))["p"].to_list() == [0.0])
+
+# the board and the backtest agree: twenty equal men, one in a windy game
+import nfl_bot as B                 # noqa: E402
+men = pl.DataFrame({"player_id": [f"T{i:02d}" for i in range(24)], "team": ["BUF"] * 12 + ["DET"] * 12, "position": ["WR"] * 24, "week": [8] * 24,
+                    "f_target_share": [i % 12 / 40 for i in range(24)], "f_receptions": [float(i % 12) for i in range(24)], "f_targets": [i % 12 * 1.5 for i in range(24)]})
+windy = W.apply(men, [game("1", "BUF", away="X", forecast={"indoors": False, "wind_mph": 22.0}), game("2", "DET", away="Y", forecast={"indoors": True})])
+calm = W.apply(men, [game("1", "BUF", away="X", forecast={"indoors": False}), game("2", "DET", away="Y", forecast={"indoors": True})])
+one = {"REC": S.MODELS["REC"]}
+sc = lambda t: dict(B.score_all(t, True, t, models=one)["REC"]["df"].select("player_id", "score").iter_rows())
+w, c = sc(windy), sc(calm)
+check("live: a man in the wind drops, his equal indoors does not move", w["T06"] < c["T06"] and all(w[f"T{i}"] == c[f"T{i}"] for i in range(12, 24)))
+check("live: no forecast scores exactly as before the term", c == sc(men))
+b = dict(S.score(windy, "REC").select("player_id", "score").iter_rows())
+check("the backtest's score ranks them the same way", all((b["T06"] > b[k]) == (w["T06"] > w[k]) for k in ("T17", "T18", "T19", "T16")))
+check("the stored forecast scored twice gives the same board", sc(windy) == w)
+
 if FAILED:
     print("\n".join(FAILED)); sys.exit(1)
 print(f"nfl_weather: {N} checks passed (TEST data)")

@@ -101,8 +101,8 @@ MODEL_FAMILY = "moonshot-nfl"
 # RUSH_YDS and RUSH_ATT (and the RUSH_ATT snap shadow, nfl_scoring.SHADOW_MODELS, nfl_rushatt_snap_v2).
 MODEL_VERSIONS: Dict[str, str] = {
     "TD":       "nfl_td_v6",   # v6 2026-12-15: fresh men on their own last 4 games; v5 2026-12-15: returning starter (games-played form + fill-in drop); v2 2026-09-14: candidate C weights (see nfl_scoring.py)
-    "REC_YDS":  "nfl_recyds_v4",   # v4 2026-12-15: fresh men's games window; v3 2026-12-15: returning starter; v2 2026-10-17: bar 40 -> 100
-    "REC":      "nfl_rec_v3",      # v3 2026-12-15: fresh men's games window; v2 2026-12-15: returning starter
+    "REC_YDS":  "nfl_recyds_v5",   # v5 2026-12-25: wind term off the stored forecast (nfl_scoring.wind_points); v4 2026-12-15: fresh men's games window; v3 2026-12-15: returning starter; v2 2026-10-17: bar 40 -> 100
+    "REC":      "nfl_rec_v4",      # v4 2026-12-25: wind term off the stored forecast; v3 2026-12-15: fresh men's games window; v2 2026-12-15: returning starter
     "RUSH_YDS": "nfl_rushyds_v5",  # v5 2026-12-15: live role defence = build's (roles were by player id) + fresh men's games window; v4 2026-12-15: returning starter; v3 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input); v2 2026-10-17: bar 50 -> 100, + oppr_rush_soft .15
     "RUSH_ATT": "nfl_rushatt_v4",  # v4 2026-12-15: live role defence = build's + fresh men's games window; v3 2026-12-15: returning starter; v2 2026-11-19: depth roles break ties in a fixed order (oppr_rush_soft input)
     "PASS_YDS": "nfl_passyds_v4",  # v4 2026-12-15: fresh men's games window; v3 2026-12-15: returning starter; v2 2026-10-17: bar 225 -> 300

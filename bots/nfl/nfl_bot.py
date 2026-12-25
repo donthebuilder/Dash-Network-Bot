@@ -55,7 +55,7 @@ import nfl_weather
 from nfl_features import (build, season_baseline, upcoming_rows, stats_season_for,
                           current_roster, newcomer_rows, played_weeks, season_per_game,
                           schedule_weeks, PLAYER_FORM, USAGE_FORM)
-from nfl_scoring import MODELS, OUTCOME, score, derive, _pctile, V1_MODELS, score_def_td, SHADOW_MODELS
+from nfl_scoring import MODELS, OUTCOME, score, derive, _pctile, V1_MODELS, score_def_td, SHADOW_MODELS, wind_points
 
 # MODEL FOUNDATION (2026-08-24) -- the NFL side of the same provenance work
 # bots/model_registry.py / bots/config_fingerprint.py did for MLB on
@@ -421,7 +421,9 @@ def score_all(tbl: pl.DataFrame, context_ok: bool, ref: pl.DataFrame | None = No
         # must be materialised BEFORE those columns are rescaled to 0-100 --
         # otherwise it resolves against the already-scaled values and the score
         # comes out x10000 (98.88 shipping as 9888).
-        d = d.with_columns(tot.alias("_raw"))
+        # THE WIND TERM goes on the slate's composite only, never on the league ruler it is measured against, so a man in a
+        # windy game scores lower outright (nfl_scoring.wind_points; zero in calm air, indoors, or with no forecast).
+        d = d.with_columns((tot + wind_points(m, d.columns) / 100.0).alias("_raw"))
 
         # ── PUT IT ON THE MLB SCALE ──────────────────────────────────────────
         # A weighted average of percentiles is not uniform: averaging k of them

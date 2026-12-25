@@ -208,6 +208,12 @@ Worth naming: the base rate here is ~48%. This bar is close to a coin flip by co
 
 ---
 
+## Wind on receiving yards and receptions (2026-12-25, `nfl_recyds_v5` / `nfl_rec_v4`)
+
+On top of their components, both take a wind term off the forecast stored before kickoff (`nfl_scoring.wind_points`): nothing up to 10 mph, then -7.5 and -6.3 points per extra 10 mph, at most 5, zero indoors or with no forecast. Passing yards and touchdowns were tried and left without one. The replay is in `docs/MODELS.md`.
+
+---
+
 ## 7. Kicking points — bar: 6 (FG×3 + PAT) · K
 
 | Component | Weight | What it is |

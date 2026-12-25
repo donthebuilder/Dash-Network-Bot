@@ -66,6 +66,7 @@ MODELS = {
             "implied_total":          0.06,
             "opp_pass_soft":          0.04,
         },
+        "wind": {"from": 10.0, "per10": -7.5, "cap": 5.0},   # v5 2026-12-25, see wind_points()
     },
     "REC": {
         "label": "Receptions", "pos": ["WR", "TE", "RB"], "bar": 4,
@@ -74,6 +75,7 @@ MODELS = {
             "f_receptions":    0.35,
             "f_targets":       0.15,
         },
+        "wind": {"from": 10.0, "per10": -6.3, "cap": 5.0},   # v4 2026-12-25, see wind_points()
     },
     "RUSH_YDS": {
         "label": "Rushing yards", "pos": ["RB", "QB"], "bar": 100,   # v2 2026-10-17: was 50, + role-aware matchup
@@ -286,6 +288,24 @@ def derive(df: pl.DataFrame) -> pl.DataFrame:
     )
 
 
+def wind_points(m: dict, columns) -> pl.Expr:
+    """Points (of the 0-100 composite) a windy forecast takes off a man in this market: 0 or less, never past the cap.
+
+    Reads `fc_wind` only: the forecast nfl_weather.py stored before kickoff, missing indoors and when there was none. A table
+    without it (every backtest table: their wind is the reading taken DURING the game) gets no term.
+
+    2026-12-25. Fitted on 2023-25 against the day-before forecast (National Blend of Models), wind above 10 mph averaged over
+    the game's four hours: receiving yards -7.5 points per extra 10 mph (t -4.9), receptions -6.3 (t -3.9). Tried and left
+    off because the held-back games did not back them: passing yards, touchdowns, rain, cold, and an extra term for deep
+    receivers. The whole table is in docs/MODELS.md.
+    """
+    w = m.get("wind")
+    if not w or "fc_wind" not in columns:
+        return pl.lit(0.0)
+    over = (pl.col("fc_wind").cast(pl.Float64) - w["from"]).clip(lower_bound=0.0)
+    return (over / 10.0 * w["per10"]).clip(lower_bound=-w["cap"]).fill_null(0.0)
+
+
 def _pctile(df: pl.DataFrame, col: str, invert: bool) -> pl.Expr:
     # NULL IS ZERO, INCLUDING FOR SNAP SHARE — and that was measured, not
     # assumed. The reasonable-sounding argument is that a missing snap row
@@ -318,7 +338,7 @@ def score(df: pl.DataFrame, market: str) -> pl.DataFrame:
     total = parts[0]
     for p in parts[1:]:
         total = total + p
-    return d.with_columns((total * 100).alias("score")).with_columns(
+    return d.with_columns((total * 100 + wind_points(m, d.columns)).alias("score")).with_columns(
         [(pl.col(c) * 100).round(0).alias(c) for c in comps])
 
 

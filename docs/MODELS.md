@@ -345,6 +345,27 @@ pregame logs on the data branch (09-27 to 10-28, 55 graded games, 2025 priors
 batch-read): TOP 12 -> 12 homers, HR slot 5 -> 9, 22 of 110 picks changed.
 Thin; judge on 2027 nights.
 
+## nfl_recyds_v5 + nfl_rec_v4 — 2026-12-25
+
+A wind term on receiving yards and receptions, off the forecast stored before kickoff: nothing up to 10 mph, then -7.5 and
+-6.3 points of the composite per extra 10 mph, at most 5 points, zero indoors or with no forecast. Fitted on 2023-25 with the
+day-before forecast, checked on 2026 weeks 1-15. The 2025 row uses a term fitted on 2023-24 only. Top picks a week that hit:
+
+| Lane | Season | Top 1 | Top 5 | Top 10 | Top 10 in 10+ mph | Top 10, calm open air | Shipped |
+|---|---|---|---|---|---|---|---|
+| Receiving yards 100+ | 2025 | 6 -> 7 of 18 | 20 -> 22 of 90 | 34 -> 34 of 180 | 4 of 30 -> 2 of 16 | 15 of 72 -> 16 of 82 | yes |
+| | 2026 | 9 -> 9 of 15 | 25 -> 24 of 75 | 46 -> 48 of 150 | 6 of 29 -> 4 of 20 | 19 of 51 -> 20 of 55 | |
+| Receptions 4+ | 2025 | 14 -> 16 of 18 | 70 -> 74 of 90 | 139 -> 138 of 180 | 21 of 33 -> 16 of 26 | 50 of 67 -> 52 of 70 | yes |
+| | 2026 | 14 -> 14 of 15 | 61 -> 61 of 75 | 116 -> 119 of 150 | 18 of 31 -> 13 of 20 | 39 of 50 -> 42 of 54 | |
+| Passing yards 300+ | 2025 | 5 -> 5 of 18 | 22 -> 22 of 90 | 35 -> 35 of 180 | 4 of 33 -> 3 of 28 | 15 of 73 -> 16 of 76 | no |
+| | 2026 | 9 -> 9 of 15 | 23 -> 23 of 75 | 35 -> 34 of 150 | 2 of 30 -> 1 of 27 | 15 of 52 -> 15 of 54 | |
+| Touchdowns, wind and rain | 2025 | 15 -> 14 of 18 | 53 -> 52 of 90 | 96 -> 94 of 180 | 14 of 27 -> 11 of 24 | 38 of 68 -> 39 of 71 | no |
+| | 2026 | 12 -> 12 of 15 | 56 -> 56 of 75 | 105 -> 106 of 150 | 15 of 23 -> 12 of 18 | 39 of 51 -> 41 of 54 | |
+
+Small gains, and luck can make them: with the same term dealt to random open-air games, 2026 receiving yards does as well 61%
+of the time and receptions 25%. The effect on the stat is firm in the fit; the gain in picks is not proven. Hockey and
+basketball are indoors: nothing to add.
+
 ## nfl_kickpts_v3 — 2026-12-25
 
 `kick_env` (8% of the kicking score) is indoors minus wind. The schedule file writes wind after a game, so every live week
