@@ -3,6 +3,7 @@
 
 Run: python3 tests/test_nfl_fantasy_stats.py
 """
+import datetime as dt
 import json
 import sys
 from pathlib import Path
@@ -198,6 +199,75 @@ def test_defense_recovering_fumble_is_a_dst_td():
     print("ok  defense recovers a fumble for a TD: D/ST TD")
 
 
+def _test_build(week, roster, slate_players, extra_xw=None):
+    """build() on the TEST summary, with ESPN and the clock replaced by made-up values."""
+    game = {"game_id": "t-g1", "week": week, "home": "HOM", "away": "AWY", "home_score": 20, "away_score": 10,
+            "state": "post", "completed": True, "kickoff": "t"}
+
+    class FrozenClock:
+        timezone = fs.dt.timezone
+
+        class datetime:
+            @staticmethod
+            def now(tz=None):
+                return dt.datetime(2026, 1, 1, tzinfo=tz)
+
+    keep = fs.nfl_espn.fetch, fs.fetch_summary, fs.dt
+    fs.nfl_espn.fetch = lambda **kw: [dict(game)]
+    fs.fetch_summary = lambda gid: _test_summary([])
+    fs.dt = FrozenClock
+    try:
+        return fs.build({"season": 2026, "week": week, "players": slate_players}, 2026, week, extra_xw=extra_xw, roster_json=roster)
+    finally:
+        fs.nfl_espn.fetch, fs.fetch_summary, fs.dt = keep
+
+
+# TEST data: the slate lists the passer (with his id) and the runner (with none); the roster has both, plus a receiver the
+# slate never listed. The tight end and both AWY men are on neither.
+_SLATE = [{"player_id": "g-qb1", "espn_id": "t-qb1"}, {"player_id": "g-rb1", "espn_id": None}]
+_ROSTER = {"players": [{"gsis_id": "g-qb1", "espn_id": "t-qb1"}, {"gsis_id": "g-rb1", "espn_id": "t-rb1"},
+                       {"gsis_id": "g-wr1", "espn_id": "t-wr1"}, {"gsis_id": "g-noid", "espn_id": None}]}
+
+
+def test_roster_ids_fill_the_gaps():
+    """TEST data. From the start week on, a man on the roster and not on the slate gets his own line."""
+    season, week = fs.ROSTER_IDS_FROM
+    check(season == 2026, "this test's made-up season is the start season")
+    before = _test_build(week, None, _SLATE)
+    check(set(before["players"]) == {"g-qb1"}, "with no roster file only the slate's ids join")
+    now = _test_build(week, _ROSTER, _SLATE)
+    check(set(now["players"]) == {"g-qb1", "g-rb1", "g-wr1"}, now["players"].keys())
+    wr = now["players"]["g-wr1"]
+    check((wr["receptions"], wr["receiving_yards"], wr["receiving_touchdowns"]) == (5, 60, 1), ("his own line", wr))
+    check(now["players"]["g-rb1"]["rushing_yards"] == 50, "a slate man with no ESPN id is found by the roster")
+    check(now["player_game"]["g-wr1"] == "t-g1", now["player_game"])
+    check(now["players"]["g-qb1"] == before["players"]["g-qb1"], "a man already joined is unchanged")
+    # on neither the slate nor the roster: dropped and counted, never matched by name
+    check(now["counts"]["unjoined"] == 3, now["counts"])
+    # only the roster ids that joined are kept; a later run of the week joins them even if the man has left the roster
+    check(now["xw"] == {"t-qb1": "g-qb1", "t-rb1": "g-rb1", "t-wr1": "g-wr1"}, now["xw"])
+    check(set(_test_build(week, None, _SLATE, now["xw"])["players"]) == set(now["players"]), "the kept ids join on their own")
+    print("ok  roster ids: a man off the slate gets his line; a man on neither is dropped and counted")
+
+
+def test_the_slates_id_wins():
+    """TEST data. A roster that disagrees with the slate changes nothing for a man the slate has an id for."""
+    _, week = fs.ROSTER_IDS_FROM
+    wrong = {"players": [{"gsis_id": "g-other", "espn_id": "t-qb1"}, {"gsis_id": "g-qb1", "espn_id": "t-wr1"}]}
+    check(_test_build(week, wrong, _SLATE) == _test_build(week, None, _SLATE), "the slate's pair stands")
+    print("ok  the slate's own id wins over the roster's")
+
+
+def test_an_earlier_week_is_unchanged():
+    """TEST data. The week before the start comes out byte for byte the same with and without the roster."""
+    _, week = fs.ROSTER_IDS_FROM
+    a = json.dumps(_test_build(week - 1, None, _SLATE)).encode()
+    b = json.dumps(_test_build(week - 1, _ROSTER, _SLATE)).encode()
+    check(a == b, "an earlier week must not change")
+    check(fs.ROSTER_IDS_FROM == (2026, 16), "the start week never moves back: published weeks would change")
+    print("ok  an earlier week is byte for byte unchanged")
+
+
 if __name__ == "__main__":
     main()
     test_week_file()
@@ -205,3 +275,6 @@ if __name__ == "__main__":
     test_two_point_run_credits_runner_only()
     test_offense_recovering_own_fumble_is_not_a_dst_td()
     test_defense_recovering_fumble_is_a_dst_td()
+    test_roster_ids_fill_the_gaps()
+    test_the_slates_id_wins()
+    test_an_earlier_week_is_unchanged()

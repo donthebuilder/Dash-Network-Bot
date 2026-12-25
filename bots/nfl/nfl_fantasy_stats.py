@@ -45,8 +45,16 @@ JOIN. ESPN keys athletes by its own id; FRANCHISE keys players by gsis id.
 The published nfl_week.json already carries `espn_id` on 533 of 535 rows
 (nfl_injuries.attach_espn_ids), so the crosswalk is read straight off the
 slate this run is scoring -- no nflreadpy download, no second source of
-truth. An ESPN line with no slate match is dropped and COUNTED in the log,
-never name-matched.
+truth. An ESPN line with no match is dropped and COUNTED in the log, never
+name-matched.
+
+THE ROSTER IDS (2026-12-24). The slate lists only the men the model rates, so
+a fullback, a backup or a man ruled out of the slate who still played had a
+box-score line and no id to join it to, and the line was dropped. From week 16
+of 2026 on (ROSTER_IDS_FROM) the ids in the published nfl_roster.json (every
+active, reserve and practice-squad player) fill the gaps. The slate's own id
+always wins. An EARLIER week never reads the roster: a week already published
+keeps the lines it has. No roster file -> slate ids only, and the log says so.
 
 WHAT IS PARSED BY KEY, NEVER BY INDEX. ESPN ships `keys` beside `labels` per
 category ("passingYards", "rushingTouchdowns", ...). A fixed column offset
@@ -131,6 +139,10 @@ import sealed_data  # noqa: E402
 
 WEEK_JSON = ("https://raw.githubusercontent.com/donthebuilder/"
              "dash-network-bot/data/public/data/current/nfl_week.json")
+ROSTER_JSON = ("https://raw.githubusercontent.com/donthebuilder/"
+               "dash-network-bot/data/public/data/current/nfl_roster.json")
+# (season, week): the first week that also joins on the roster's ids. Never move it back: it would change published weeks.
+ROSTER_IDS_FROM = (2026, 16)
 WEEK_FILE = "nfl_fantasy_stats_{season}_w{week:02d}.json"
 WEEK_URL = ("https://raw.githubusercontent.com/donthebuilder/"
             "dash-network-bot/data/public/data/current/" + WEEK_FILE)
@@ -369,8 +381,30 @@ def _slate_crosswalk(week_json: dict) -> tuple[dict[str, str], int, int]:
     return xw, int(week_json.get("season") or 0), int(week_json.get("week") or 0)
 
 
+def _roster_crosswalk(roster_json: dict | None) -> dict[str, str]:
+    """espn_id -> gsis_id off the published nfl_roster.json."""
+    out: dict[str, str] = {}
+    for p in ((roster_json or {}).get("players") or []):
+        e, g = str(p.get("espn_id") or ""), str(p.get("gsis_id") or "")
+        if e and g:
+            out[e] = g
+    return out
+
+
+def fetch_roster() -> dict | None:
+    """The roster as published, or None. A missing roster never fails the run: the slate's ids still join."""
+    try:
+        r = sealed_data.requests_get(ROSTER_JSON, timeout=TIMEOUT)
+        r.raise_for_status()
+        j = r.json()
+        return j if isinstance(j, dict) else None
+    except Exception as exc:
+        print(f"  roster unavailable ({type(exc).__name__}: {exc}); joining on the slate's ids only")
+        return None
+
+
 def build(week_json: dict, year: int, week_override: int | None = None,
-          extra_xw: dict[str, str] | None = None) -> dict:
+          extra_xw: dict[str, str] | None = None, roster_json: dict | None = None) -> dict:
     xw, slate_season, slate_week = _slate_crosswalk(week_json)
     # ids an earlier run of this week already joined (the week file's `xw`); the slate's own id wins
     xw = {**(extra_xw or {}), **xw}
@@ -378,10 +412,14 @@ def build(week_json: dict, year: int, week_override: int | None = None,
     season = year or slate_season
     games = nfl_espn.fetch(seasontype=2, week=week, year=season)
     print(f"  season {season} week {week}: {len(games)} game(s) on ESPN, {len(xw)} slate ids to join")
+    # the roster only fills gaps: a man the slate already has an id for keeps it, and a week before the start is untouched
+    known = set(xw.values())
+    roster_xw = ({e: g for e, g in _roster_crosswalk(roster_json).items() if e not in xw and g not in known}
+                 if (season, week) >= ROSTER_IDS_FROM else {})
 
     out_games, players_out, defense_out = [], {}, {}
     player_game: dict[str, str] = {}
-    joined = unjoined = 0
+    joined = off_slate = unjoined = 0
     for g in games:
         state = g.get("state")
         out_games.append({k: g.get(k) for k in ("game_id", "week", "kickoff", "home", "away",
@@ -398,8 +436,13 @@ def build(week_json: dict, year: int, week_override: int | None = None,
             defense_out[team] = {k: (int(v) if k == "points_allowed" else v) for k, v in line.items()}
         for eid, row in players.items():
             gsis = xw.get(eid)
+            if not gsis and eid in roster_xw:
+                # kept in `xw`, so a man released before a later run of this week still joins
+                gsis = xw[eid] = roster_xw[eid]
+                off_slate += 1
             if not gsis:
                 unjoined += 1
+                print(f"    no id for {row['_name']} ({row['_team']}, ESPN {eid}) -- line dropped")
                 continue
             joined += 1
             players_out[gsis] = {k: row[k] for k in PLAYER_KEYS}
@@ -407,7 +450,7 @@ def build(week_json: dict, year: int, week_override: int | None = None,
         for n in notes[:8]:
             print(f"    note {g['away']}@{g['home']}: {n}")
         print(f"  {g['away']}@{g['home']} [{state}] {len(players)} lines")
-    print(f"  joined {joined} line(s) to slate ids; {unjoined} ESPN line(s) had no slate match (dropped, not name-matched)")
+    print(f"  joined {joined} line(s), {off_slate} of them by a roster id; {unjoined} ESPN line(s) had no match (dropped, not name-matched)")
     return {
         "season": season, "week": week,
         "built_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -482,6 +525,7 @@ def main() -> int:
     ap.add_argument("--week", type=int, default=None)
     ap.add_argument("--out", default="public/data/current")
     ap.add_argument("--slate", default=None, help="local nfl_week.json instead of the data branch")
+    ap.add_argument("--roster", default=None, help="local nfl_roster.json instead of the data branch")
     a = ap.parse_args()
 
     if a.slate:
@@ -496,7 +540,8 @@ def main() -> int:
             return 1
     week = a.week or nfl_espn.current_week(a.season) or int(week_json.get("week") or 0)
     published = fetch_week_file(a.season, week) if week else None
-    payload = build(week_json, a.season, week or None, extra_xw=(published or {}).get("xw"))
+    roster = json.loads(Path(a.roster).read_text()) if a.roster else fetch_roster()
+    payload = build(week_json, a.season, week or None, extra_xw=(published or {}).get("xw"), roster_json=roster)
     if not payload["games"]:
         print("no games from ESPN -- refusing to publish an empty file over a good one")
         return 1
@@ -515,7 +560,7 @@ def main() -> int:
             prev = fetch_week_file(a.season, last)
             if not (prev and prev.get("closed")):
                 print(f"week {last} is not closed in its week file -- finishing it")
-                back = build(week_json, a.season, last, extra_xw=(prev or {}).get("xw"))
+                back = build(week_json, a.season, last, extra_xw=(prev or {}).get("xw"), roster_json=roster)
                 if back["games"]:
                     write_week_file(out, back, prev)
         except Exception as exc:
