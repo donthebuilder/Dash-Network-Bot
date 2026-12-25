@@ -47,14 +47,14 @@ def test_first_drive_of_both_clubs_and_nothing_after_it():
         play("A", "run", RB_A), play("A", "pass", WR_A, yl=8, caught=1),      # second drives: not counted
         play("B", "run", RB_B),
     ])
-    assert got[RB_A] == {"games": 1, "touches": 2, "targets": 0, "rz": 1}     # the 20 itself is in
-    assert got[WR_A] == {"games": 1, "touches": 1, "targets": 2, "rz": 0}     # one caught, one not
-    assert got[WR_B] == {"games": 1, "touches": 1, "targets": 1, "rz": 0}     # the 21 is out
-    assert got[RB_B] == {"games": 1, "touches": 1, "targets": 0, "rz": 1}
+    assert got[RB_A] == {"games": 1, "chances": 2, "touches": 2, "targets": 0, "rz": 1}     # the 20 itself is in
+    assert got[WR_A] == {"games": 1, "chances": 2, "touches": 1, "targets": 2, "rz": 0}     # one caught, one not
+    assert got[WR_B] == {"games": 1, "chances": 1, "touches": 1, "targets": 1, "rz": 0}     # the 21 is out
+    assert got[RB_B] == {"games": 1, "chances": 1, "touches": 1, "targets": 0, "rz": 1}
 
 
-def test_a_red_zone_incompletion_is_a_target_and_not_a_red_zone_touch():
-    assert men([play("A", "pass", WR_A, yl=10)])[WR_A] == {"games": 1, "touches": 0, "targets": 1, "rz": 0}
+def test_an_incomplete_target_is_a_chance_and_not_a_touch():
+    assert men([play("A", "pass", WR_A, yl=10)])[WR_A] == {"games": 1, "chances": 1, "touches": 0, "targets": 1, "rz": 0}
 
 
 def test_kneel_downs_and_a_bare_kick_return_are_not_the_first_drive():
@@ -64,14 +64,14 @@ def test_kneel_downs_and_a_bare_kick_return_are_not_the_first_drive():
     ])
     assert got[RB_A]["touches"] == 1
     assert got[RB_B]["touches"] == 1
-    assert got[QB_A] == {"games": 1, "touches": 0, "targets": 0, "rz": 0}
+    assert got[QB_A] == {"games": 1, "chances": 0, "touches": 0, "targets": 0, "rz": 0}
 
 
 def test_a_turnover_on_the_first_snap_is_the_whole_first_drive():
     got = men([play("A", "pass", WR_A), KICKOFF_A, play("B", "extra_point", down=None), KICKOFF_A, play("A", "run", RB_A)],
               [play("A", "run", RB_A), play("B", "run", RB_B), play("A", "run", RB_A)])
-    assert got[WR_A] == {"games": 1, "touches": 0, "targets": 1, "rz": 0}
-    assert got[RB_A] == {"games": 2, "touches": 1, "targets": 0, "rz": 0}     # game 1: his run came after the pick-six; game 2: the fumbled first run
+    assert got[WR_A] == {"games": 1, "chances": 1, "touches": 0, "targets": 1, "rz": 0}
+    assert got[RB_A] == {"games": 2, "chances": 1, "touches": 1, "targets": 0, "rz": 0}     # game 1: his run came after the pick-six; game 2: the fumbled first run
 
 
 def test_a_punt_ends_the_drive_even_when_the_same_club_keeps_the_ball():
@@ -79,9 +79,9 @@ def test_a_punt_ends_the_drive_even_when_the_same_club_keeps_the_ball():
     assert got[RB_A]["touches"] == 1
 
 
-def test_a_two_point_try_is_not_a_touch():
+def test_a_two_point_try_is_neither_a_chance_nor_a_touch():
     got = men([play("A", "run", RB_A, yl=3), play("A", "pass", WR_A, yl=2, caught=1, down=None), play("B", "run", RB_B)])
-    assert got[WR_A] == {"games": 1, "touches": 0, "targets": 0, "rz": 0}
+    assert got[WR_A] == {"games": 1, "chances": 0, "touches": 0, "targets": 0, "rz": 0}
 
 
 def test_rows_are_put_in_order_and_only_the_regular_season_counts():
@@ -89,7 +89,7 @@ def test_rows_are_put_in_order_and_only_the_regular_season_counts():
     post = frame([play("A", "run", RB_A)], week=19, season_type="POST")
     body = OD.build(pl.concat([post, late.reverse()]), 2026)
     assert body["through_week"] == 2
-    assert body["players"][RB_A] == {"games": 1, "touches": 1, "targets": 0, "rz": 0}
+    assert body["players"][RB_A] == {"games": 1, "chances": 1, "touches": 1, "targets": 0, "rz": 0}
     assert body["players"][WR_A]["touches"] == 0
 
 

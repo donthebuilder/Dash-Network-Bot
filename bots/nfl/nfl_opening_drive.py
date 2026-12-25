@@ -4,6 +4,7 @@
 Written by the current-week build (nfl_bot.py) as nfl_opening_drive.json, beside nfl_week.json. Season totals of public play-by-play facts, keyed on
 the same player id nfl_week.json uses. It reuses the play-by-play frame the build already holds (nfl_field._pbp), so it costs no extra download.
 
+  chances  carries + targets on the first drive of each game, summed over the regular season
   touches  carries + catches on the first drive of each game, summed over the regular season
   targets  passes thrown to him on it, caught or not (an intercepted pass is a target)
   rz       the touches that started at the opponent's 20 or closer
@@ -59,7 +60,7 @@ def build(plays: pl.DataFrame, season: int, built_at: str | None = None) -> dict
     for _, g in p.select(COLUMNS).group_by("game_id", maintain_order=True):
         rows = g.to_dicts()
         for pid in {r[c] for r in rows for c in ("rusher_player_id", "receiver_player_id") if r[c]}:
-            men.setdefault(pid, {"games": 0, "touches": 0, "targets": 0, "rz": 0})["games"] += 1
+            men.setdefault(pid, {"games": 0, "chances": 0, "touches": 0, "targets": 0, "rz": 0})["games"] += 1
         for drive in first_drives(rows).values():
             for r in drive:
                 carry = r["play_type"] == "run"
@@ -67,6 +68,7 @@ def build(plays: pl.DataFrame, season: int, built_at: str | None = None) -> dict
                 if not pid:                                          # a sack or a throwaway
                     continue
                 m = men[pid]
+                m["chances"] += 1
                 m["targets"] += 0 if carry else 1
                 if carry or r["complete_pass"] == 1:
                     m["touches"] += 1
