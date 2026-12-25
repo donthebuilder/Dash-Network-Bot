@@ -125,6 +125,7 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | `nfl-fantasy-stats.yml` | live | fantasy | FRANCHISE box-score lines during and after games |
 | `nfl.yml` | live | nfl | the NFL slate: roster, board, odds, lock, results, TD log, publish |
 | `odds-log.yml` | live | data | copies dated odds files to the history branch |
+| `pairhist-v2.yml` | live | data | rebuild pair history v2 (by hand) |
 | `shadow-nba.yml` | live | nhl_nba | NBA shadow log, team lines, game sim |
 | `shadow-nfl.yml` | live | nfl | NFL shadow models and team lines, to the history branch |
 | `shadow-nhl.yml` | live | nhl_nba | NHL shadow log, team lines, game sim |
@@ -149,7 +150,6 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | `mlb-record-repair.yml` | manual | mlb | repair the MLB record (by hand) |
 | `nfl-odds-probe.yml` | manual | nfl | probe the NFL odds providers, writes nothing (by hand) |
 | `nfl-regrade.yml` | manual | nfl | regrade an NFL week (by hand) |
-| `pairhist-v2.yml` | manual | data | rebuild pair history v2 (by hand) |
 | `twitter-replies.yml` | manual | discord | the old X reply bot (by hand; schedule deleted 2026-10-20) |
 
 ## Shared with the site, byte for byte
