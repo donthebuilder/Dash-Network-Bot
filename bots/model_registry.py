@@ -125,7 +125,7 @@ MODEL_VERSIONS: Dict[str, str] = {
 # The shape of a published/archived record. Bump only when the record
 # structure itself changes (a field added/renamed/dropped in the
 # prediction-log or run-meta contract) -- never for a scoring/weight change.
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3   # 3, 2026-12-25: the run's `game_forecasts` (bots/weather_nws.py)
 
 # "{market}_v{N}" with an optional trailing qualifier (e.g. the shadow
 # model's "mlb_hr_v1_recency") -- the load-bearing part is that a version

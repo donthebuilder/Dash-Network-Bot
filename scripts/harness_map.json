@@ -41,7 +41,7 @@
       "title": "Data plumbing: publishing, the data branch, history, odds",
       "what": "How files reach the data branch and the history branch, the fetch and retry guards, the staleness watch, the shared odds snapshots, pairs and pools.",
       "truth": [".github/scripts/publish_data.sh", ".github/scripts/fetch_data_branch.sh", "bots/staleness_watch.py", "bots/odds_fetch.py", "scripts/run_local.py"],
-      "tests": ["fetch_data_branch", "fetch_retry", "publish_fetch_guard", "today_verify_fetch", "detail_manifest", "make_slim_short_slate", "staleness_windows", "bbe_sparse_clone", "v3_commit_staging", "workflow_deps", "live_jobs_l4", "lineup_first_seen", "odds_movement", "odds_slate_cap", "odds_snapshot_freeze", "pair_history_v2", "pair_pool_probability", "pools_6man_legacy", "harness_map", "run_local"]
+      "tests": ["fetch_data_branch", "fetch_retry", "publish_fetch_guard", "today_verify_fetch", "detail_manifest", "make_slim_short_slate", "staleness_windows", "bbe_sparse_clone", "v3_commit_staging", "weather_nws", "workflow_deps", "live_jobs_l4", "lineup_first_seen", "odds_movement", "odds_slate_cap", "odds_snapshot_freeze", "pair_history_v2", "pair_pool_probability", "pools_6man_legacy", "harness_map", "run_local"]
     },
     "discord": {
       "title": "Bot-side Discord (MLB only, off by default)",

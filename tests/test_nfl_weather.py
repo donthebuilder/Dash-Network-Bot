@@ -15,6 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 import polars as pl                 # noqa: E402
 import nfl_scoring as S             # noqa: E402
 import nfl_weather as W             # noqa: E402
+import weather_nws as X             # noqa: E402
 
 FAILED: list[str] = []
 N = 0
@@ -56,51 +57,51 @@ class Fake:
 
 # ── reading ──────────────────────────────────────────────────────────────────
 f = Fake()
-out = W.attach([game("1", "NYG"), game("2", "NYJ"), game("3", "DET"), game("4", "DAL")], now=NOW, reader=W.Reader(f))
+out = W.attach([game("1", "NYG"), game("2", "NYJ"), game("3", "DET"), game("4", "DAL")], now=NOW, reader=X.Reader(f))
 fc = {g["game_id"]: g["forecast"] for g in out}
 check("wind in mph", fc["1"]["wind_mph"] == 20.0)
 check("temperature in F", fc["1"]["temp_f"] == 50.0)
-check("rain is the game's share of the run of hours", fc["1"]["precip_mm"] == 4.0)
-check("stored with its source and time", fc["1"]["source"] == "nws" and fc["1"]["read_at"].startswith("2099-11-01T12:00"))
+check("rain is the game's share of the run of hours", fc["1"]["rain_mm"] == 4.0)
+check("stored with its source and time", fc["1"]["source"] == "nws" and fc["1"]["taken_at"].startswith("2099-11-01T12:00"))
 check("one stadium is asked once (two requests), domes and shut roofs never", len(f.asked) == 2)
 check("a dome is indoors", fc["3"]["indoors"] is True and fc["3"].get("wind_mph") is None)
 check("a retractable roof not announced is taken as closed, and says so", fc["4"]["indoors"] is True and "not announced" in fc["4"]["roof"])
-o = W.attach([game("4", "DAL")], roofs={"DAL": "open"}, now=NOW, reader=W.Reader(Fake()))[0]["forecast"]
+o = W.attach([game("4", "DAL")], roofs={"DAL": "open"}, now=NOW, reader=X.Reader(Fake()))[0]["forecast"]
 check("an announced open roof gets a forecast", o["indoors"] is False and o["wind_mph"] == 20.0)
 check("an announced closed roof does not", W.roof_of(game("4", "DAL"), "closed") == (True, "closed"))
-o = W.attach([game("5", "JAX", neutral_site=True)], now=NOW, reader=W.Reader(Fake()))[0]["forecast"]
+o = W.attach([game("5", "JAX", neutral_site=True)], now=NOW, reader=X.Reader(Fake()))[0]["forecast"]
 check("a game on another field takes nothing from the home stadium", o.get("wind_mph") is None and o["indoors"] is False)
 f = Fake()
-o = W.attach([game("6", "BUF", ko="2099-11-20T18:00Z")], now=NOW, reader=W.Reader(f))[0]["forecast"]
-check("too far out is not asked", not f.asked and o["note"] == "too far out")
+o = W.attach([game("6", "BUF", ko="2099-11-20T18:00Z")], now=NOW, reader=X.Reader(f))[0]["forecast"]
+check("too far out is not asked", not f.asked and o["none"] == "too far out")
 check("every club has a stadium", len(W.VENUES) == 32)
 
 # ── failing soft ─────────────────────────────────────────────────────────────
 f = Fake(fail=True)
 homes = ["BUF", "CHI", "GB", "DEN", "KC", "PIT"]
-out = W.attach([game(h, h) for h in homes], now=NOW, reader=W.Reader(f))
+out = W.attach([game(h, h) for h in homes], now=NOW, reader=X.Reader(f))
 check("an outage leaves no number, never a zero", all(g["forecast"].get("wind_mph") is None for g in out))
-check("a dead service is left alone after three", len(f.asked) == W.GIVE_UP_AFTER)
+check("a dead service is left alone after three", len(f.asked) == X.GIVE_UP_AFTER)
 gap = grid(); gap["windSpeed"]["values"][0]["validTime"] = "2099-11-01T00:00:00+00:00/PT19H"
-check("a grid that stops mid-game is no forecast", W.attach([game("1", "BUF")], now=NOW, reader=W.Reader(Fake(gap)))[0]["forecast"].get("wind_mph") is None)
-check("a malformed grid does not crash", W.attach([game("1", "BUF")], now=NOW, reader=W.Reader(Fake({"windSpeed": {"values": [{"validTime": "TEST", "value": 1}]}})))[0]["forecast"].get("wind_mph") is None)
+check("a grid that stops mid-game is no forecast", W.attach([game("1", "BUF")], now=NOW, reader=X.Reader(Fake(gap)))[0]["forecast"].get("wind_mph") is None)
+check("a malformed grid does not crash", W.attach([game("1", "BUF")], now=NOW, reader=X.Reader(Fake({"windSpeed": {"values": [{"validTime": "TEST", "value": 1}]}})))[0]["forecast"].get("wind_mph") is None)
 
 # ── the stored forecast ──────────────────────────────────────────────────────
-stored = {"source": "nws", "indoors": False, "roof": "outdoors", "wind_mph": 7.0, "read_at": "2099-11-01T10:00:00+00:00"}
+stored = {**X.empty(False, "outdoors", ""), "none": None, "source": "nws", "indoors": False, "roof": "outdoors", "wind_mph": 7.0, "taken_at": "2099-11-01T10:00:00+00:00"}
 f = Fake()
 later = dt.datetime(2099, 11, 1, 19, 0, tzinfo=UTC)
-o = W.attach([game("1", "BUF")], prior={"1": stored}, now=later, reader=W.Reader(f))[0]["forecast"]
+o = W.attach([game("1", "BUF")], prior={"1": stored}, now=later, reader=X.Reader(f))[0]["forecast"]
 check("after kickoff the stored forecast stands and nothing is asked", o == stored and not f.asked)
-o = W.attach([game("1", "BUF")], roofs={"BUF": "closed"}, now=later, reader=W.Reader(f))[0]["forecast"]
+o = W.attach([game("1", "BUF")], roofs={"BUF": "closed"}, now=later, reader=X.Reader(f))[0]["forecast"]
 check("nothing stored = nothing learned after kickoff", o.get("wind_mph") is None and o["indoors"] is False and not f.asked)
-o = W.attach([game("1", "BUF", state="in")], prior={"1": stored}, now=NOW, reader=W.Reader(f))[0]["forecast"]
+o = W.attach([game("1", "BUF", state="in")], prior={"1": stored}, now=NOW, reader=X.Reader(f))[0]["forecast"]
 check("a game under way early is started", o == stored and not f.asked)
-o = W.attach([game("1", "BUF")], prior={"1": stored}, now=NOW, reader=W.Reader(Fake()))[0]["forecast"]
+o = W.attach([game("1", "BUF")], prior={"1": stored}, now=NOW, reader=X.Reader(Fake()))[0]["forecast"]
 check("before kickoff an old read is replaced", o["wind_mph"] == 20.0)
-o = W.attach([game("1", "BUF")], prior={"1": stored}, now=NOW, reader=W.Reader(Fake(fail=True)))[0]["forecast"]
-check("an outage before kickoff keeps the last read and its own time", o["wind_mph"] == 7.0 and o["read_at"] == stored["read_at"])
+o = W.attach([game("1", "BUF")], prior={"1": stored}, now=NOW, reader=X.Reader(Fake(fail=True)))[0]["forecast"]
+check("an outage before kickoff keeps the last read and its own time", o["wind_mph"] == 7.0 and o["taken_at"] == stored["taken_at"])
 f = Fake()
-o = W.attach([game("1", "BUF")], prior={"1": stored}, now=dt.datetime(2099, 11, 1, 10, 30, tzinfo=UTC), reader=W.Reader(f))[0]["forecast"]
+o = W.attach([game("1", "BUF")], prior={"1": stored}, now=dt.datetime(2099, 11, 1, 10, 30, tzinfo=UTC), reader=X.Reader(f))[0]["forecast"]
 check("a fresh read is used again", o["wind_mph"] == 7.0 and not f.asked)
 with tempfile.TemporaryDirectory() as td:
     Path(td, "nfl_week.json").write_text(json.dumps({"season": 2099, "week": 8, "games": [game("1", "BUF", forecast=stored)]}))

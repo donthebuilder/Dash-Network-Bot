@@ -44,7 +44,7 @@ Every test file lives in exactly one.
 | `nhl_nba` | NHL and NBA: odds fetch and shadow logs | 4 | 6 |
 | `picks` | Called picks: the one picker, availability, the baseball tiers | 9 | 2 |
 | `paid` | Paid picks stay paid: the seal | 6 | 0 |
-| `data` | Data plumbing: publishing, the data branch, history, odds | 20 | 9 |
+| `data` | Data plumbing: publishing, the data branch, history, odds | 21 | 9 |
 | `discord` | Bot-side Discord (MLB only, off by default) | 5 | 2 |
 
 ### MLB (MOONSHOT): the board, the model, the lock, grading
@@ -101,7 +101,7 @@ Area key: `data`. How files reach the data branch and the history branch, the fe
 
 Files of record: `.github/scripts/publish_data.sh`, `.github/scripts/fetch_data_branch.sh`, `bots/staleness_watch.py`, `bots/odds_fetch.py`, `scripts/run_local.py`.
 
-Tests (20): `bbe_sparse_clone`, `detail_manifest`, `fetch_data_branch`, `fetch_retry`, `harness_map`, `lineup_first_seen`, `live_jobs_l4`, `make_slim_short_slate`, `odds_movement`, `odds_slate_cap`, `odds_snapshot_freeze`, `pair_history_v2`, `pair_pool_probability`, `pools_6man_legacy`, `publish_fetch_guard`, `run_local`, `staleness_windows`, `today_verify_fetch`, `v3_commit_staging`, `workflow_deps`.
+Tests (21): `bbe_sparse_clone`, `detail_manifest`, `fetch_data_branch`, `fetch_retry`, `harness_map`, `lineup_first_seen`, `live_jobs_l4`, `make_slim_short_slate`, `odds_movement`, `odds_slate_cap`, `odds_snapshot_freeze`, `pair_history_v2`, `pair_pool_probability`, `pools_6man_legacy`, `publish_fetch_guard`, `run_local`, `staleness_windows`, `today_verify_fetch`, `v3_commit_staging`, `weather_nws`, `workflow_deps`.
 
 ### Bot-side Discord (MLB only, off by default)
 

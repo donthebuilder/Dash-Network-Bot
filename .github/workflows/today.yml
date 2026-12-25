@@ -143,8 +143,6 @@ jobs:
     if: ${{ (needs.guard.outputs.active == 'true' && needs.guard.outputs.today_games != '0') || (github.event_name == 'workflow_dispatch' && github.event.inputs.scheduled != 'true') }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    env:
-      OWM_API_KEY: ${{ secrets.OWM_API_KEY }}
     steps:
       - name: Checkout main
         uses: actions/checkout@v4
@@ -460,7 +458,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
-      OWM_API_KEY: ${{ secrets.OWM_API_KEY }}
       RAPIDAPI_KEY: ${{ secrets.RAPIDAPI_KEY }}
     steps:
       - name: Checkout main

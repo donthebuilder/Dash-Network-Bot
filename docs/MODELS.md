@@ -31,7 +31,7 @@ The registry module is the thing the bot actually imports.
 | `multi_hit` | `mlb_multihit_v1` | The multi-hit score (`multi_hit_score`). |
 | `picks` | `mlb_pickmap_v4` | The designation/selection logic (`build_game_pick_role_map()`; a second map, `build_team_lane_role_map()`, labelled `mlb_pickmap_v5_tiers`, is built and OFF behind `MLB_TIER_PICKS=on`) that decides who gets called TOP / HR / HIT / HRR / CONTACT on a given slate. This is versioned too, separately from any score, because it is itself a model: it determines who gets evaluated as "the pick," and changing the selection logic (e.g. the 2026-08 double-up redesign) can move results without any score formula changing at all. |
 
-`SCHEMA_VERSION = 2` — the *shape* of a published/archived prediction
+`SCHEMA_VERSION = 3` — the *shape* of a published/archived prediction
 record (field names and types). See "Model version vs schema version"
 below.
 
@@ -344,6 +344,33 @@ Replay (board leg only; the hr_score changes need the full pipeline): the 26
 pregame logs on the data branch (09-27 to 10-28, 55 graded games, 2025 priors
 batch-read): TOP 12 -> 12 homers, HR slot 5 -> 9, 22 of 110 picks changed.
 Thin; judge on 2027 nights.
+
+## The weather snapshot, both sports — 2026-12-25
+
+One reader, `bots/weather_nws.py`, one source (the National Weather Service, public data, no key) and one shape. Each game's
+forecast is read before it starts, stored with the board, and is what scored. Every key is always there; None = not known.
+
+| Key | What it is |
+|---|---|
+| `taken_at`, `source` | when it was read (UTC) and `"nws"`; both None when there is no forecast |
+| `temp_f`, `feels_like_f`, `humidity_pct` | averages over the hours |
+| `wind_mph`, `wind_deg`, `gust_mph` | steady wind, the direction it blows FROM (0 = north), gusts when given |
+| `rain_chance` | percent, the highest over the hours, when given |
+| `rain_mm`, `snow_cm` | amounts over the hours |
+| `hours` | hours covered from the start: football 4, baseball 1 (first pitch) |
+| `indoors`, `roof` | dome or closed roof, and how that was decided |
+| `none` | why there is no forecast ("indoors", "too far out", "no forecast: outside the service's area" ...), else None |
+
+| Sport | On the board | Kept per run |
+|---|---|---|
+| Football | `nfl_week.json` and `nfl_next_week.json`: `games[].forecast` | the prediction log's first line and `nfl_meta.json` `run_meta`: `game_forecasts` by game id |
+| Baseball | `today_run_meta.json` and `tomorrow_run_meta.json`: `game_forecasts` by game_pk; the scores' inputs stay on each row as `weather_*` | the prediction log's first line: `game_forecasts` |
+
+A game outside the United States, Toronto's home games included, has no forecast and no adjustment. A snapshot under an hour
+old is used again. Baseball read Open-Meteo until now (its free service is for non-commercial use) with OpenWeatherMap behind
+it; both are gone. The `weather_*` fields keep their names, units and first-pitch hour, with two shifts to know when comparing
+rows across the change: `weather_precip_chance` was an hourly figure and is now the service's own, which covers a longer block
+of hours; and Toronto's weather is now empty. `weather_source` says which one a row used.
 
 ## nfl_recyds_v5 + nfl_rec_v4 — 2026-12-25
 

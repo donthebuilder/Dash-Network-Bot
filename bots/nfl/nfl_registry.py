@@ -117,7 +117,7 @@ MODEL_VERSIONS: Dict[str, str] = {
 # structure itself changes (a field added/renamed/dropped in the NFL
 # prediction-log or run-meta contract) -- never for a scoring/weight
 # change.
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2   # 2, 2026-12-25: the run's `game_forecasts` (bots/weather_nws.py)
 
 # "{market}_v{N}" with an optional trailing qualifier -- the load-bearing
 # part is that a version number is present as its own underscore-delimited

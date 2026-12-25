@@ -157,22 +157,12 @@ try:
 except Exception as _exc:          # never the run: unfiltered is the old behaviour, said out loud
     print(f"⚠️  spring_training filter not applied: {_exc}", file=sys.stderr)
 
+try:                        # the one weather reader, shared with football
+    import weather_nws
+except ImportError:
+    from bots import weather_nws
+
 MLB_BASE = "https://statsapi.mlb.com/api/v1"
-OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
-OWM_BASE   = "https://api.openweathermap.org/data/2.5"
-# WEATHER (2026-07-25): Open-Meteo is the only weather source that is
-# actually required. It's free, needs no key, and is already the primary
-# provider in fetch_weather() -- OpenWeatherMap was never more than a
-# fallback for the rare case Open-Meteo returns nothing.
-#
-# The previously hardcoded key was removed outright. It had been committed to
-# the repo and pasted in plaintext in chat, so it must be treated as burned;
-# leaving it as a default meant every run kept using a compromised
-# credential for no benefit. OWM is now strictly opt-in: set the OWM_API_KEY
-# env var (GitHub Actions secret or local env) and the fallback re-enables
-# itself. Leave it unset and the bot runs on Open-Meteo alone, which is the
-# expected configuration.
-OWM_API_KEY = os.environ.get("OWM_API_KEY", "").strip()
 TIMEOUT = 30
 if ZoneInfo is not None:
     TODAY = dt.datetime.now(ZoneInfo("America/Phoenix")).date()
@@ -1111,7 +1101,7 @@ class WeatherSummary:
     precip_chance: Optional[float] = None     # 0.0–1.0 probability of precip
     wind_direction_label: str = ""            # "out to CF", "in from CF", "crosswind", etc.
     wind_boost: float = 0.0                   # -0.06 to +0.06 based on direction vs park
-    weather_source: str = "none"              # "owm", "open-meteo", or "none"
+    weather_source: str = "none"              # "nws", "dome", or "none"
 
 
 @dataclasses.dataclass
@@ -2072,7 +2062,7 @@ class MLBClient:
         # get_venue_coords() was always going to fail, regardless of network
         # connectivity, API key status, or anything else downstream. This
         # was the actual root cause of weather being empty for the entire
-        # slate -- not the OWM/Open-Meteo provider choice fixed earlier.
+        # slate -- not the choice of weather provider fixed earlier.
         # ── AND fieldInfo, FOR THE SAME REASON (2026-08-11) ───────────────
         #
         # The note above diagnosed this exact bug for coordinates and fixed
@@ -2235,7 +2225,7 @@ def get_venue_coords(venue_blob: Dict[str, Any]) -> Tuple[Optional[float], Optio
     coords = v.get("location", {}).get("defaultCoordinates", {})
     lat, lon = coords.get("latitude"), coords.get("longitude")
     # DIAGNOSTIC: weather has been silently empty for every player all month.
-    # fetch_weather() is skipped entirely whenever lat/lon are None (see its
+    # The forecast read is skipped entirely whenever lat/lon are None (see its
     # call site), so this is the first point where that failure can be seen.
     # Logging once per missing case (not every row) so this doesn't flood
     # the run output once the real cause is found and fixed.
@@ -2345,194 +2335,47 @@ def wind_direction_vs_park(wind_deg: float, team: str) -> tuple[str, float]:
     return label, boost
 
 
-def fetch_weather(lat: float, lon: float, game_time: str, roof: str, team: str = "") -> "WeatherSummary":
-    """
-    Fetch weather for a game using Open-Meteo (primary, free, no API key
-    required) with OpenWeatherMap as a fallback.
-    Adds wind direction analysis relative to the ballpark orientation.
-
-    BUGFIX: this previously tried OWM first. Weather was confirmed empty for
-    every player on a real, non-cached run (verified directly in a
-    spray_cache.py output file: wind_mph/wind_deg/wind_direction_label were
-    all null even though venue resolved correctly to a real, named ballpark
-    -- ruling out venue-coordinate failure as the cause). The OWM key in
-    this file has already been exposed in plaintext in chat history and
-    repo commits; without being able to verify its current account status
-    (rate-limited, revoked, or otherwise), it's an unreliable primary
-    source. Open-Meteo needs no key at all, so flipping the priority order
-    removes that single point of failure entirely rather than continuing to
-    depend on a key whose validity can't be confirmed.
-    """
-    if roof.lower() in {"closed", "dome"}:
-        return WeatherSummary(roof=roof, environment_boost=0.02, weather_source="dome")
-
-    # ── Try Open-Meteo first (free, no key, nothing to expire/revoke) ───────
-    meteo_result = _fetch_weather_open_meteo(lat, lon, game_time, roof, team)
-    if meteo_result is not None and meteo_result.weather_source != "none":
-        return meteo_result
-
-    # ── Fallback to OpenWeatherMap, if the key happens to still work ─────────
-    owm_result = _fetch_weather_owm(lat, lon, game_time, roof, team)
-    if owm_result is not None:
-        return owm_result
-
-    return meteo_result if meteo_result is not None else WeatherSummary(roof=roof, weather_source="none")
+FIRST_PITCH_HOURS = 1            # the snapshot covers the first-pitch hour
+_WEATHER_READER = weather_nws.Reader()   # one a run: a stadium is asked once, a dead service three times
+GAME_FORECASTS: Dict[str, Dict[str, Any]] = {}   # {game_pk: snapshot} of this run, for run_meta["game_forecasts"]
 
 
-def _fetch_weather_owm(lat: float, lon: float, game_time: str, roof: str, team: str) -> "Optional[WeatherSummary]":
-    """Fetch from OpenWeatherMap 5-day/3-hour forecast endpoint.
-
-    Opt-in only. With no OWM_API_KEY set this returns immediately and the bot
-    runs on Open-Meteo alone -- which is the intended setup, since Open-Meteo
-    is already the primary provider and needs no credentials. Skipping early
-    also avoids firing a guaranteed-401 request at every venue on the slate.
-    """
-    if not OWM_API_KEY:
-        return None
-    try:
-        # Parse game time to find the closest forecast bucket
+def game_forecast(db: "CacheDB", game_pk: int, lat: Optional[float], lon: Optional[float], game_time: str, roof: str,
+                  country: Any = None, now: Optional[dt.datetime] = None, reader: Any = None) -> Dict[str, Any]:
+    """This game's weather snapshot (bots/weather_nws.py: the shape, and the rules on reading it). The last one is kept in
+    the cache by game, so a rebuild inside the hour asks nothing and nothing is read once the game has started. A
+    retractable roof is read as open, as it always was here."""
+    key = f"forecast_v1:{game_pk}"
+    prior = db.get(key, max_age_days=3)
+    snap = weather_nws.snapshot(lat, lon, game_time, indoors=roof.lower() in {"closed", "dome"}, roof=roof, hours=FIRST_PITCH_HOURS,
+                                country=country, prior=prior, now=now, reader=reader or _WEATHER_READER)
+    if snap != prior:
         try:
-            game_dt = dt.datetime.fromisoformat(game_time.replace("Z", "+00:00"))
+            db.set(key, snap)
         except Exception:
-            game_dt = dt.datetime.utcnow()
-
-        resp = requests.get(
-            f"{OWM_BASE}/forecast",
-            params={
-                "lat": lat,
-                "lon": lon,
-                "appid": OWM_API_KEY,
-                "units": "imperial",   # °F, mph
-                "cnt": 40,             # up to 5 days of 3-hour buckets
-            },
-            timeout=TIMEOUT,
-        )
-        resp.raise_for_status()
-        data = resp.json()
-
-        buckets = data.get("list", [])
-        if not buckets:
-            return None
-
-        # Pick the bucket closest to game time
-        def bucket_dt(b):
-            try:
-                return dt.datetime.utcfromtimestamp(b["dt"])
-            except Exception:
-                return dt.datetime.utcnow()
-
-        game_dt_naive = game_dt.replace(tzinfo=None) if game_dt.tzinfo else game_dt
-        closest = min(buckets, key=lambda b: abs((bucket_dt(b) - game_dt_naive).total_seconds()))
-
-        temp_f      = safe_float(closest.get("main", {}).get("temp"), None)
-        feels_f     = safe_float(closest.get("main", {}).get("feels_like"), None)
-        humidity    = safe_float(closest.get("main", {}).get("humidity"), None)
-        wind_mph    = safe_float(closest.get("wind", {}).get("speed"), None)
-        wind_deg    = safe_float(closest.get("wind", {}).get("deg"), None)
-        # OWM gives pop (probability of precipitation) as 0.0–1.0
-        precip_chance = safe_float(closest.get("pop"), None)
-
-        # Wind direction vs park
-        wind_label = ""
-        wind_boost = 0.0
-        if wind_deg is not None and team:
-            wind_label, wind_boost = wind_direction_vs_park(wind_deg, team)
-            # Scale boost by wind speed — 0 mph wind = no boost regardless of direction
-            speed_factor = min(1.0, safe_float(wind_mph, 0) / 15.0)
-            wind_boost = wind_boost * speed_factor
-
-        # Environment boost (temp + wind direction)
-        env = 0.0
-        if temp_f is not None:
-            if temp_f >= 85:
-                env += 0.06
-            elif temp_f >= 75:
-                env += 0.03
-            elif temp_f <= 50:
-                env -= 0.03
-        env += wind_boost
-
-        return WeatherSummary(
-            temp_f=temp_f,
-            wind_mph=wind_mph,
-            wind_deg=wind_deg,
-            roof=roof,
-            environment_boost=env,
-            humidity=humidity,
-            feels_like_f=feels_f,
-            precip_chance=precip_chance,
-            wind_direction_label=wind_label,
-            wind_boost=wind_boost,
-            weather_source="owm",
-        )
-
-    except Exception as exc:
-        print(f"⚠️ OWM weather also failed ({exc}) — both providers exhausted, weather will be empty for this game", file=sys.stderr)
-        return None
+            pass
+    GAME_FORECASTS[str(game_pk)] = snap
+    return snap
 
 
-def _fetch_weather_open_meteo(lat: float, lon: float, game_time: str, roof: str, team: str) -> "WeatherSummary":
-    """Original Open-Meteo fetch, now upgraded with wind direction analysis."""
-    try:
-        data = requests.get(
-            OPEN_METEO,
-            params={
-                "latitude": lat,
-                "longitude": lon,
-                "hourly": "temperature_2m,wind_speed_10m,wind_direction_10m,relative_humidity_2m,apparent_temperature,precipitation_probability",
-                "temperature_unit": "fahrenheit",
-                "wind_speed_unit": "mph",
-                "forecast_days": 2,
-                # UTC, not "auto": `times` must be on the same clock as target_dt
-                # below (the game's UTC start, tzinfo stripped). "auto" returned
-                # naive ballpark-LOCAL times, so a 7pm ET game read the 23:00 local
-                # hour (4h late) and a 7pm PT game read ~17h off.
-                "timezone": "UTC",
-            },
-            timeout=TIMEOUT,
-        ).json()
-    except Exception as exc:
-        # BUGFIX: this previously swallowed every exception with no trace at
-        # all -- unlike the OWM fetch above it, which at least logs before
-        # falling back. If OWM fails AND this fails, weather goes silently
-        # empty for the whole slate with zero diagnostic output. Now logged.
-        print(f"WARNING: Open-Meteo weather fetch failed: {type(exc).__name__}: {exc}", file=sys.stderr)
+def stored_forecasts(db: "CacheDB", game_pks: Iterable[int]) -> Dict[str, Dict[str, Any]]:
+    """The snapshots the board stands on: this run's, and for a game whose rows were frozen earlier the one kept with them."""
+    out: Dict[str, Dict[str, Any]] = {}
+    for pk in game_pks:
+        snap = GAME_FORECASTS.get(str(pk)) or db.get(f"forecast_v1:{pk}", max_age_days=3)
+        if snap:
+            out[str(pk)] = snap
+    return out
+
+
+def weather_summary(snap: Dict[str, Any], team: str = "") -> "WeatherSummary":
+    """What the scores read, off a stored snapshot. No forecast = no temperature, no wind, no adjustment."""
+    roof = str(snap.get("roof") or "open")
+    if snap.get("indoors"):
+        return WeatherSummary(roof=roof, environment_boost=0.02, weather_source="dome")
+    if not snap.get("source"):
         return WeatherSummary(roof=roof, weather_source="none")
-
-    hourly = data.get("hourly", {})
-    times  = hourly.get("time", [])
-    if not times:
-        print(f"WARNING: Open-Meteo returned no hourly data for lat={lat}, lon={lon}", file=sys.stderr)
-        return WeatherSummary(roof=roof, weather_source="none")
-
-    temps       = hourly.get("temperature_2m", [])
-    winds       = hourly.get("wind_speed_10m", [])
-    wind_degs   = hourly.get("wind_direction_10m", [])
-    humidities  = hourly.get("relative_humidity_2m", [])
-    feels_like  = hourly.get("apparent_temperature", [])
-    precip_prob = hourly.get("precipitation_probability", [])
-
-    idx = 0
-    try:
-        # Match by full datetime, not just hour-of-day. With forecast_days=2 the
-        # `times` array spans today AND tomorrow (48 entries). A pure hour-of-day
-        # comparison always picks today's entry on ties (min() returns the first
-        # minimum) -- so tomorrow-slate games silently pulled today's forecast.
-        # Fix mirrors _fetch_weather_owm's already-correct total_seconds() pattern.
-        target_dt = dt.datetime.fromisoformat(game_time.replace("Z", "+00:00")).replace(tzinfo=None)
-        idx = min(
-            range(len(times)),
-            key=lambda i: abs((dt.datetime.fromisoformat(times[i]) - target_dt).total_seconds())
-        )
-    except Exception:
-        pass
-
-    temp      = temps[idx]      if idx < len(temps)       else None
-    wind      = winds[idx]      if idx < len(winds)       else None
-    wind_deg  = wind_degs[idx]  if idx < len(wind_degs)   else None
-    humidity  = humidities[idx] if idx < len(humidities)  else None
-    feels_f   = feels_like[idx] if idx < len(feels_like)  else None
-    precip    = (precip_prob[idx] / 100.0) if idx < len(precip_prob) and precip_prob[idx] is not None else None
+    temp, wind, wind_deg, rain = snap.get("temp_f"), snap.get("wind_mph"), snap.get("wind_deg"), snap.get("rain_chance")
 
     # Wind direction vs park
     wind_label = ""
@@ -2558,12 +2401,12 @@ def _fetch_weather_open_meteo(lat: float, lon: float, game_time: str, roof: str,
         wind_deg=wind_deg,
         roof=roof,
         environment_boost=env,
-        humidity=humidity,
-        feels_like_f=feels_f,
-        precip_chance=precip,
+        humidity=snap.get("humidity_pct"),
+        feels_like_f=snap.get("feels_like_f"),
+        precip_chance=None if rain is None else rain / 100.0,
         wind_direction_label=wind_label,
         wind_boost=wind_boost,
-        weather_source="open-meteo",
+        weather_source=snap["source"],
     )
 
 
@@ -10178,27 +10021,9 @@ def build_hitter_records(client: MLBClient, db: CacheDB, game: Dict[str, Any], s
     venue_blob = client.venue(safe_int(venue.get("id"), 0)) if venue.get("id") else {}
     lat, lon = get_venue_coords(venue_blob)
     roof = infer_roof(venue_blob, home_abbr)
-    # Weather caching added (per audit, 2026-06-27): fetch_weather previously
-    # had ZERO caching -- every single game hit Open-Meteo fresh, every run,
-    # with no fallback to a recent cached value if the provider was slow or
-    # rate-limiting. This is the most likely real cause of reported weather
-    # timeouts (cumulative slowness across 15 games, not a single call
-    # exceeding the 30s TIMEOUT). Keyed on venue + rounded coords + game date
-    # (not exact time) since a forecast doesn't need minute-level precision
-    # and rounding improves cache-hit rate across nearly-identical lookups.
-    if lat is not None and lon is not None:
-        _weather_cache_key = f"weather_v1:{venue_name}:{round(lat, 2)}:{round(lon, 2)}:{str(game.get('gameDate', ''))[:10]}:{roof}"
-        _cached_weather = db.get(_weather_cache_key, max_age_days=1)
-        if isinstance(_cached_weather, dict) and _cached_weather.get("weather_source") not in (None, "none"):
-            weather = WeatherSummary(**_cached_weather)
-        else:
-            weather = fetch_weather(lat, lon, game.get("gameDate", ""), roof, home_abbr)
-            try:
-                db.set(_weather_cache_key, dataclasses.asdict(weather))
-            except Exception:
-                pass
-    else:
-        weather = WeatherSummary(roof=roof)
+    _venue = (venue_blob.get("venues") or [{}])[0]
+    weather = weather_summary(game_forecast(db, game_pk, lat, lon, game.get("gameDate", ""), roof,
+                                            country=(_venue.get("location") or {}).get("country")), home_abbr)
 
     # SCHEDULE-FIRST PROBABLE PITCHER (2026-09-15) -- see
     # probable_pitcher_id()'s own docstring for why. `game` is the same
@@ -14383,7 +14208,7 @@ def _weather_env_pct(row: Dict[str, Any]) -> int:
             env += 0.03
         elif temp <= 50:
             env -= 0.03
-    # directional wind already scaled in fetch_weather; if unavailable, use light generic wind bump only
+    # directional wind already scaled in weather_summary; if unavailable, use light generic wind bump only
     env += wind_boost
     if wind_boost == 0 and wind >= 12:
         env += 0.015
@@ -15769,6 +15594,9 @@ def main() -> int:
 
             raw_rows.extend(rows)
             game_rows.append((game, filtered_rows))
+
+        # the forecasts this board stands on, in the log kept per run and in <slate>_run_meta.json
+        run_meta["game_forecasts"] = stored_forecasts(db, [safe_int(g.get("gamePk"), 0) for g in games])
 
         all_rows: List[HitterRecord] = [r for _, rows in game_rows for r in rows]
         removed_count = len(raw_rows) - len(all_rows)

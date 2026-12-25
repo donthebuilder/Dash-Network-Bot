@@ -97,6 +97,5 @@ python bots/make_slim.py
 
 | Where | Key | Purpose |
 |---|---|---|
-| GitHub → Secrets → Actions | `OWM_API_KEY` | OpenWeatherMap. **Rotate the old hardcoded key.** |
 | Streamlit → Settings → Secrets | `GITHUB_TOKEN` | Only needed if the repo is private. |
 | Env | `MLB_DASHBOARD_DIR` | Override the repo path the bot syncs into. |
