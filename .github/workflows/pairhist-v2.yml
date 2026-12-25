@@ -1,9 +1,12 @@
 name: Pair history v2 (four seasons)
-# Manual only. One run pulls four seasons of real game logs (MLB boxscores, NHL per-game skater
+# Weekly, and by hand. One run pulls four seasons of real game logs (MLB boxscores, NHL per-game skater
 # report, nflverse weekly stats), keeps the pairs of ACTIVE players, and publishes three small
 # files (pairhist_v2_mlb/nhl/nfl.json) to the data branch. The cache carries finished seasons
-# between runs so a re-run only fetches new games. Run it when you want it refreshed.
+# between runs so a re-run only fetches new games. It runs every Tuesday morning, after the
+# football week ends, and whenever it is started by hand.
 on:
+  schedule:
+    - cron: '17 11 * * 2'
   workflow_dispatch:
 
 permissions:
