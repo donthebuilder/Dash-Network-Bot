@@ -332,7 +332,9 @@ NHL_ROW_CAP = 10000   # the stats API silently stops at 10,000 rows (limit=-1 in
 
 
 def _nhl_window(session: Any, url: str, lo: dt.date, hi: dt.date) -> List[Dict[str, Any]]:
-    cay = f'gameDate>="{lo.isoformat()}" and gameDate<="{hi.isoformat()}" and gameTypeId=2'
+    # THE SERVICE'S OWN FORM (it answers 400 to anything else since 2026-12-18): terms in alphabetical order, and the
+    # window's last day written to its last second.
+    cay = f'gameDate<="{hi.isoformat()} 23:59:59" and gameDate>="{lo.isoformat()}" and gameTypeId=2'
     # EVERY PAGE (2026-11-19): the league now answers at most 100 rows a request, whatever limit is asked for, so page
     # start=0,100,... to the report's own total, sorted by player then game (unsorted pages overlap).
     sort = '[{"property":"playerId","direction":"ASC"},{"property":"gameId","direction":"ASC"}]'
