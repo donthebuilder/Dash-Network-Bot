@@ -1,4 +1,9 @@
-name: Live markets (live prices + live edge, one runner)
+name: Live markets (live edge; live price log off)
+
+# 2026-12-25: THE LIVE PRICE LOG IS SWITCHED OFF: nothing reads it. PRICE_LOG below is "off", so no run (scheduled or hand-started) polls,
+# reports on or commits live_prices/. It saved every price change to `bbe-history` public/data/current/live_prices/ and wrote
+# live_price_report.json each morning. The files already saved stay, and so does bots/live_price_log.py. The live edge is unchanged.
+# To turn it back on: set PRICE_LOG to "on".
 
 # ONE RUNNER (2026-11-09, L4). live-prices.yml and live-edge.yml polled through the same evening windows on two runners and were 94% of the
 # repo's Actions minutes (13,931 of 14,817 in the week to 11-09). They now run here as two background loops on ONE runner, each writing and
@@ -44,6 +49,8 @@ env:
   # seal move 3: the data branch holds only sealed copies of the files that name tonight's calls; every step that
   # reads or publishes the branch needs the key (open_data_branch.sh, bots/sealed_data.py, publish_data.sh)
   DATA_SEAL_KEY: ${{ secrets.DATA_SEAL_KEY }}
+  # 2026-12-25: the live price log is off (see the top of this file)
+  PRICE_LOG: "off"
 
 jobs:
   # SLOT GATE (2026-11-05): the other season's twin slot exits; no game check (this job polls during the games).
@@ -79,9 +86,11 @@ jobs:
           git config --global user.email "bot@users.noreply.github.com"
           # two clones, not one: each loop commits / rebases / pushes on its own clock, and a rebase refuses while the other loop is mid-write
           # only the folder each loop writes is downloaded (known-issues #107): the branch is ~1.5 GB and most of it is bbe_history/
-          git clone --quiet --depth 1 --filter=blob:none --sparse --branch bbe-history "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" _prices
-          git -C _prices sparse-checkout set public/data/current/live_prices
-          mkdir -p _prices/public/data/current/live_prices
+          if [ "$PRICE_LOG" = "on" ]; then
+            git clone --quiet --depth 1 --filter=blob:none --sparse --branch bbe-history "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" _prices
+            git -C _prices sparse-checkout set public/data/current/live_prices
+            mkdir -p _prices/public/data/current/live_prices
+          fi
           git clone --quiet --depth 1 --filter=blob:none --sparse --branch bbe-history "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" _edge
           git -C _edge sparse-checkout set public/data/current/live_edges
           mkdir -p _edge/public/data/current/live_edges
@@ -92,7 +101,7 @@ jobs:
           python3 bots/live_edge.py report _edge/public/data/current/live_edges || true
           # 2026-11-09: no `|| true` any more. The report crashed on every run (NHL play times) behind it and never wrote live_price_report.json;
           # a crash now shows red. Nothing is lost by it: the commit step below runs either way.
-          python3 bots/live_price_log.py report _prices/public/data/current/live_prices
+          if [ "$PRICE_LOG" = "on" ]; then python3 bots/live_price_log.py report _prices/public/data/current/live_prices; fi
       - name: Poll through the games, push every 30 minutes (evening runs)
         run: |
           [ "$(date -u +%H)" != "12" ] || { echo "morning run: reports only"; exit 0; }
@@ -122,7 +131,7 @@ jobs:
               if [ "$rc" = "3" ]; then echo "every game tonight is final: done"; break; fi
             done
           }
-          prices 2>&1 | sed -u 's/^/[prices] /' &
+          if [ "$PRICE_LOG" = "on" ]; then prices 2>&1 | sed -u 's/^/[prices] /' & fi
           edge 2>&1 | sed -u 's/^/[edge] /' &
           wait
       - name: Commit what is left

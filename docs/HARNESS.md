@@ -121,7 +121,7 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | `ev-scan.yml` | live | data | the EV log: snapshot, grade, report |
 | `first-seen.yml` | live | data | when a lineup, goalie or starter was first seen |
 | `injury-snapshot.yml` | live | picks | injury snapshots, lineups, the numerology log |
-| `live-markets.yml` | live | data | live prices and live edges, to the history branch |
+| `live-markets.yml` | live | data | live edges, to the history branch (the live price log is switched off: nothing reads it) |
 | `nfl-fantasy-stats.yml` | live | fantasy | FRANCHISE box-score lines during and after games |
 | `nfl.yml` | live | nfl | the NFL slate: roster, board, odds, lock, results, TD log, publish |
 | `odds-log.yml` | live | data | copies dated odds files to the history branch |

@@ -13,7 +13,7 @@ Schedule: 16:05, 21:05 and 22:35 UTC daily (NHL / NBA / MLB), and Thursday / Sun
 | `nfl_lanes_latest.json` | `{season, week, teams{TEAM: {kickoff, rows[]}}}` | per player: `p_td_fit` (anytime TD), `p_first_td`, `p_lane{rec_yds, rec, rush_yds, rush_att, pass_yds, pass_td, kick_pts, td2, qb_td, pass_comp, pass_int, long_rec}` |
 | `mlb_board_latest.json` | `{date, players[]}` | every hitter in a posted lineup: `p_hit`, `p_hrr`, `p_tb2`, `p_hr`, `spot`, `opp_starter`, `lineup_status`, `lane_base` |
 
-Not on the data branch (accumulating records on `bbe-history`, `public/data/current/`): `shadow_log/` (every lane's probability saved before the game and its result), `live_prices/` (Kalshi prices through the games), `live_edges/` (the live moneyline / spread / total paper log), `odds_log/` (every daily prop-line snapshot), `my_picks_report.txt`. The scoreboard (`model_harness.py`) reads the shadow logs and prints the verdict per lane.
+Not on the data branch (accumulating records on `bbe-history`, `public/data/current/`): `shadow_log/` (every lane's probability saved before the game and its result), `live_prices/` (Kalshi prices through the games; saved files only, the log is off since 2026-12-25), `live_edges/` (the live moneyline / spread / total paper log), `odds_log/` (every daily prop-line snapshot), `my_picks_report.txt`. The scoreboard (`model_harness.py`) reads the shadow logs and prints the verdict per lane.
 
 What the site would do with them (a separate batch in the site repo, under its own rules: tables lead, phone first, `check-mobile.mjs`, one batch at a time):
 1. A probability column on each sport's board from these files (`p_goal`, `p_25`, `p_hit` ...), next to the existing score. The existing CALLED / ON THE BOARD logic does not change.

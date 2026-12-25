@@ -34,7 +34,7 @@ The MLB season is not over: the World Series is on (Brewers lead 2-0; game 3 is 
 | Hitter lanes: 1+ hit, 2+ H+R+RBI, 2+ total bases, 1+ HR | `mlb_{hit,hrr,tb2,hr}_v1` (`mlb_lanes.py`, fit 2024-25, graded on 2026's 41,044 hitter-games; Platt + tail) | calibrated to within about 2 points in every eighth: hit 50>51 ... 71>70, H+R+RBI 34>34 ... 57>55, TB2 25>25 ... 46>43, HR 6>6 ... 21>19; the earlier measured ceilings (hits ~70%, H+R+RBI ~57%) still hold |
 | Moneyline | `mlb_team_v1` (Elo on runs) | win accuracy 55.9% (2025) / 55.8% (2026), log loss 0.679 / 0.684 vs 0.693; closing lines not pulled for MLB yet |
 | Live margin, moneyline, total | `live_spread_mlb` (9,719 games of 2023-26, half-inning states) | margin calibration within about 5 points; total 16>15, 26>26, 35>35, 44>44, 55>55, 62>61 |
-Live: `live_edge.py` prices Kalshi's MLB game / run-line / total markets from the half-inning state; `shadow-mlb.yml` logs and grades the hitter lanes; `live-prices.yml` also records Kalshi's HR / hit / total-base props.
+Live: `live_edge.py` prices Kalshi's MLB game / run-line / total markets from the half-inning state; `shadow-mlb.yml` logs and grades the hitter lanes; the live price log that also recorded Kalshi's HR / hit / total-base props is off since 2026-12-25 (nothing reads it).
 ## Honest read
 - A fitted lane beats the plain stat by about 1-3 points on picks at best; its real value is a calibrated probability to price against. The scoreboard decides what is ever promoted.
 - The team models do not beat closing lines (they should not). They are the comparator: they tell you how far the market is from "just form and Elo", and they feed blowout risk.
