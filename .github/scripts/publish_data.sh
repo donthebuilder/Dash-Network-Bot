@@ -142,6 +142,8 @@ PUBLISH_FILES=(
   # guard stays quiet about a file that IS deliberate.
   nfl_matchup_extra.json
   nfl_logs.json
+  # every club's touchdowns game by game, last season and this one, before the logs' slate cut (bots/nfl/nfl_team_td_games.py). Counts only, plain.
+  nfl_team_td_games.json
   nfl_picks.json
   nfl_results.json
   # nfl_signal_audit.json (2026-09-23) -- every TUDDY signal flag graded
