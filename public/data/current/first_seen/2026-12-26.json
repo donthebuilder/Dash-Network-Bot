@@ -220,6 +220,66 @@
    "value": "Carter Hart",
    "first_seen_utc": "2026-12-26T06:12:46Z",
    "mins_before_start": 1247
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892995",
+   "start_utc": "2026-12-27T00:00Z",
+   "team": "BOS",
+   "what": "goalie",
+   "value": "Michael DiPietro",
+   "first_seen_utc": "2026-12-26T17:43:43Z",
+   "mins_before_start": 376
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892995",
+   "start_utc": "2026-12-27T00:00Z",
+   "team": "NYI",
+   "what": "goalie",
+   "value": "Semyon Varlamov",
+   "first_seen_utc": "2026-12-26T17:43:43Z",
+   "mins_before_start": 376
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892996",
+   "start_utc": "2026-12-27T00:00Z",
+   "team": "BUF",
+   "what": "goalie",
+   "value": "Colten Ellis",
+   "first_seen_utc": "2026-12-26T17:43:43Z",
+   "mins_before_start": 376
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401892997",
+   "start_utc": "2026-12-27T00:00Z",
+   "team": "MTL",
+   "what": "goalie",
+   "value": "Jakub Dobes",
+   "first_seen_utc": "2026-12-26T17:43:43Z",
+   "mins_before_start": 376
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910187",
+   "start_utc": "2026-12-26T18:00Z",
+   "team": "WSH",
+   "what": "starters",
+   "value": "Confirmed:AJ Dybantsa|Alex Sarr|Trae Young|Bilal Coulibaly|Will Riley",
+   "first_seen_utc": "2026-12-26T17:43:43Z",
+   "mins_before_start": 16
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910187",
+   "start_utc": "2026-12-26T18:00Z",
+   "team": "POR",
+   "what": "starters",
+   "value": "Confirmed:Toumani Camara|Deni Avdija|Donovan Clingan|Ja Morant|Jayson Kent",
+   "first_seen_utc": "2026-12-26T17:43:43Z",
+   "mins_before_start": 16
   }
  ]
 }
