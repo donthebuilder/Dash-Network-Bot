@@ -82,7 +82,7 @@
     "mlb-record-repair.yml": ["mlb", "repair the MLB record (by hand)"],
     "nfl-regrade.yml": ["nfl", "regrade an NFL week (by hand)"],
     "nfl-odds-probe.yml": ["nfl", "probe the NFL odds providers, writes nothing (by hand)"],
-    "pairhist-v2.yml": ["data", "rebuild pair history v2 (by hand)"],
+    "pairhist-v2.yml": ["data", "rebuild pair history v2 (every day, and by hand)"],
     "twitter-replies.yml": ["discord", "the old X reply bot (by hand; schedule deleted 2026-10-20)"],
     "tests.yml": ["data", "CI: every test file on each push and pull request"]
   },

@@ -125,7 +125,7 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | `nfl-fantasy-stats.yml` | live | fantasy | FRANCHISE box-score lines during and after games |
 | `nfl.yml` | live | nfl | the NFL slate: roster, board, odds, lock, results, TD log, publish |
 | `odds-log.yml` | live | data | copies dated odds files to the history branch |
-| `pairhist-v2.yml` | live | data | rebuild pair history v2 (by hand) |
+| `pairhist-v2.yml` | live | data | rebuild pair history v2 (every day, and by hand) |
 | `shadow-nba.yml` | live | nhl_nba | NBA shadow log, team lines, game sim |
 | `shadow-nfl.yml` | live | nfl | NFL shadow models and team lines, to the history branch |
 | `shadow-nhl.yml` | live | nhl_nba | NHL shadow log, team lines, game sim |

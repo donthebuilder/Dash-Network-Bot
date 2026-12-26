@@ -1,12 +1,13 @@
 name: Pair history v2 (four seasons)
-# Weekly, and by hand. One run pulls four seasons of real game logs (MLB boxscores, NHL per-game skater
+# Daily, and by hand. One run pulls four seasons of real game logs (MLB boxscores, NHL per-game skater
 # report, nflverse weekly stats), keeps the pairs of ACTIVE players, and publishes three small
 # files (pairhist_v2_mlb/nhl/nfl.json) to the data branch. The cache carries finished seasons
-# between runs so a re-run only fetches new games. It runs every Tuesday morning, after the
-# football week ends, and whenever it is started by hand.
+# between runs for MLB and hockey (the small football files are downloaded again each time, and the hockey season being
+# played is read whole). It runs every day at 11:17 UTC (6:17 am Eastern in winter, 7:17 am in summer): last night's
+# games are final and nothing on a US slate has started. Also whenever it is started by hand.
 on:
   schedule:
-    - cron: '17 11 * * 2'
+    - cron: '17 11 * * *'
   workflow_dispatch:
 
 permissions:
@@ -24,7 +25,7 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    # the first run after the cache is gone reads four hockey seasons 100 rows at a time (about an hour); a run with the cache takes minutes
+    # the first run after the cache is gone reads four hockey seasons 100 rows at a time (about an hour); a run with the cache is about 15 minutes, rising to about 30 once a full hockey season is being re-read
     timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
