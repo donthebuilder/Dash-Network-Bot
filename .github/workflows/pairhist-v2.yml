@@ -24,7 +24,8 @@ env:
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    # the first run after the cache is gone reads four hockey seasons 100 rows at a time (about an hour); a run with the cache takes minutes
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
         with:
