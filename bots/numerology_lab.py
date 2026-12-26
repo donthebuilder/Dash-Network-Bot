@@ -140,7 +140,7 @@ def collect_nhl(cache):
             bios, start = [], 0
             while True:
                 j = curl_json(f"https://api.nhle.com/stats/rest/en/skater/bios?isAggregate=false&isGame=false&limit=100&start={start}"
-                              f"&sort=%5B%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=seasonId%3D{sid}%20and%20gameTypeId%3D2")
+                              f"&sort=%5B%7B%22property%22%3A%22playerId%22%2C%22direction%22%3A%22ASC%22%7D%5D&cayenneExp=gameTypeId%3D2%20and%20seasonId%3C%3D{sid}%20and%20seasonId%3E%3D{sid}")
                 bios += j.get("data", []); start += 100
                 if not j.get("data") or start >= int(j.get("total") or 0):
                     break

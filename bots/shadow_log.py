@@ -12,6 +12,7 @@ One file per sport per day: shadow_<sport>_<day>.json. Rows are written once bef
 import json
 import subprocess
 import sys
+import time
 import tempfile
 from collections import defaultdict
 from pathlib import Path
@@ -147,10 +148,19 @@ def _nhl_stats_all(url):
     sort = quote('[{"property":"playerId","direction":"ASC"},{"property":"gameId","direction":"ASC"}]')
     rows, start = [], 0
     while True:
-        j = curl(f"{base}&limit=100&start={start}&sort={sort}")
-        page = j.get("data", []) if isinstance(j, dict) else []
+        for wait in (5, 10, 20, 40, 60, 0):   # the service refuses a fast reader (429, empty body): wait and ask again
+            try:
+                j = curl(f"{base}&limit=100&start={start}&sort={sort}")
+            except ValueError:
+                j = None
+            if (isinstance(j, dict) and "data" in j) or not wait:
+                break
+            time.sleep(wait)
+        if not isinstance(j, dict) or "data" not in j:   # a refused read is an error, never "nobody did anything"
+            raise RuntimeError(f"nhl stats not read: {str(j)[:200]}")
+        page = j["data"]
         rows += page
-        total = int((j or {}).get("total") or 0) if isinstance(j, dict) else 0
+        total = int(j.get("total") or 0)
         start += 100
         if not page or start >= total:
             return {"data": rows, "total": total}
@@ -158,7 +168,7 @@ def _nhl_stats_all(url):
 
 def outcomes_nhl(day):
     url = ('https://api.nhle.com/stats/rest/en/skater/summary?isAggregate=false&isGame=true&limit=-1&cayenneExp='
-           f'gameDate>="{day}" and gameDate<="{day}" and gameTypeId=2').replace(" ", "%20").replace('"', "%22")
+           f'gameDate<="{day} 23:59:59" and gameDate>="{day}" and gameTypeId=2').replace(" ", "%20").replace('"', "%22")
     out = {}
     for r in _nhl_stats_all(url).get("data", []):   # every page (100 rows a request since 2026-11-19)
         out[r["skaterFullName"]] = {"goal": int(r["goals"] >= 1), "points": int(r["points"] >= 1), "assists": int(r["assists"] >= 1), "shots3": int(r["shots"] >= 3)}

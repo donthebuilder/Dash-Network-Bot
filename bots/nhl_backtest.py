@@ -25,10 +25,11 @@ from collections import defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote
-import subprocess
+import subprocess   # noqa: F401  (nhl_live reads nb.subprocess)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nhl_scorer as nhl   # noqa: E402
+from shadow_log import _nhl_stats_all   # noqa: E402  (every page: the league answers 100 rows a request)
 
 BASE = "https://api.nhle.com/stats/rest/en/{}?isAggregate=false&isGame=true&limit=-1&cayenneExp={}"
 SEASON_START = {2023: "2023-10-01", 2024: "2024-10-01", 2025: "2025-10-01", 2026: "2026-10-01"}
@@ -39,12 +40,12 @@ SEASON_END = {2023: "2024-04-30", 2024: "2025-04-30", 2025: "2026-04-30",
 def pull(report, a, b, cache):
     path = Path(cache) / f"{report.replace('/', '_')}_{a}_{b}.json"
     if path.exists():
-        return json.load(open(path))
-    expr = f'gameDate>="{a}" and gameDate<="{b}" and gameTypeId=2'
-    # curl, not urllib: the framework Python on some Macs has no CA bundle.
-    raw = subprocess.run(["curl", "-s", "-m", "60", "--retry", "3", BASE.format(report, quote(expr))],
-                         capture_output=True, text=True, check=True).stdout
-    data = json.loads(raw)["data"]
+        data = json.load(open(path))
+        if len(data) != 100:   # exactly 100 = one page saved as the whole window (read without paging since 2026-11-19): read it again
+            return data
+    # the service's own form (400 to anything else since 2026-12-18): terms in alphabetical order, the last day to its last second
+    expr = f'gameDate<="{b} 23:59:59" and gameDate>="{a}" and gameTypeId=2'
+    data = _nhl_stats_all(BASE.format(report, quote(expr)))["data"]
     path.parent.mkdir(parents=True, exist_ok=True)
     json.dump(data, open(path, "w"))
     return data
