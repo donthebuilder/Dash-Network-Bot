@@ -56,9 +56,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 22.0
   },
   {
    "sport": "nhl",
@@ -113,9 +113,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -170,9 +170,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -227,9 +227,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -284,9 +284,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 1.0
   },
   {
    "sport": "nhl",
@@ -341,9 +341,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -398,9 +398,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 0.4444
   },
   {
    "sport": "nhl",
@@ -455,9 +455,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 0.7299
   },
   {
    "sport": "nhl",
@@ -512,9 +512,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 5.0
   },
   {
    "sport": "nhl",
@@ -569,9 +569,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 1.55
   },
   {
    "sport": "nhl",
@@ -626,9 +626,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -683,9 +683,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -740,9 +740,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 0.8
   },
   {
    "sport": "nhl",
@@ -797,9 +797,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -854,9 +854,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 6.25
   },
   {
    "sport": "nhl",
@@ -911,9 +911,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -968,9 +968,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1025,9 +1025,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 0.4
   },
   {
    "sport": "nhl",
@@ -1082,9 +1082,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 0.8696
   },
   {
    "sport": "nhl",
@@ -1139,9 +1139,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 2,
+   "result": "win",
+   "profit": 0.8696
   },
   {
    "sport": "nhl",
@@ -1196,9 +1196,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 0.8
   },
   {
    "sport": "nhl",
@@ -1253,9 +1253,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1310,9 +1310,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1367,9 +1367,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1424,9 +1424,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1481,9 +1481,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1538,9 +1538,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1595,9 +1595,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 0.5714
   },
   {
    "sport": "nhl",
@@ -1652,9 +1652,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1709,9 +1709,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1766,9 +1766,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1823,9 +1823,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 0.3333
   },
   {
    "sport": "nhl",
@@ -1880,9 +1880,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 2,
+   "result": "win",
+   "profit": 1.7
   },
   {
    "sport": "nhl",
@@ -1937,9 +1937,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -1994,9 +1994,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -2051,9 +2051,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -2108,9 +2108,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -2165,9 +2165,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 0,
+   "result": "loss",
+   "profit": -1.0
   },
   {
    "sport": "nhl",
@@ -2222,9 +2222,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 3.8
   },
   {
    "sport": "nhl",
@@ -2279,9 +2279,9 @@
      "flag": "IGNORED (thin)"
     }
    ],
-   "actual": null,
-   "result": "void",
-   "profit": 0.0
+   "actual": 1,
+   "result": "win",
+   "profit": 1.25
   }
  ]
 }
