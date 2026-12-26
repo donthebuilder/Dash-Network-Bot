@@ -280,6 +280,36 @@
    "value": "Confirmed:Toumani Camara|Deni Avdija|Donovan Clingan|Ja Morant|Jayson Kent",
    "first_seen_utc": "2026-12-26T17:43:43Z",
    "mins_before_start": 16
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893004",
+   "start_utc": "2026-12-27T03:00Z",
+   "team": "VGK",
+   "what": "goalie",
+   "value": "Adin Hill",
+   "first_seen_utc": "2026-12-26T21:59:32Z",
+   "mins_before_start": 300
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910189",
+   "start_utc": "2026-12-26T22:00Z",
+   "team": "UTAH",
+   "what": "starters",
+   "value": "Confirmed:Lauri Markkanen|Jaren Jackson Jr.|Brice Sensabaugh|Keyonte George|Ace Bailey",
+   "first_seen_utc": "2026-12-26T21:59:32Z",
+   "mins_before_start": 0
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910189",
+   "start_utc": "2026-12-26T22:00Z",
+   "team": "IND",
+   "what": "starters",
+   "value": "Confirmed:Pascal Siakam|Ivica Zubac|Kelly Oubre Jr.|Andrew Nembhard|Aaron Nesmith",
+   "first_seen_utc": "2026-12-26T21:59:32Z",
+   "mins_before_start": 0
   }
  ]
 }
