@@ -1832,6 +1832,16 @@ def main() -> int:
     (out / f"{a.prefix}logs.json").write_text(json.dumps({
         "bars": nfl_gamelog.MARKET_VALUE, "logs": logs}, separators=(",", ":")))
 
+    # EVERY CLUB'S TOUCHDOWNS, GAME BY GAME (nfl_team_td_games.py): the same weekly stats the logs were just built from, added up before the slate
+    # and 3-game cuts. Counts only, no download. This week's build only, like the field files; a failure costs the slate nothing.
+    if not a.prefix.endswith("next_"):
+        try:
+            import nfl_team_td_games
+            _ct = nfl_team_td_games.write(int(payload.get("season") or a.season), out, a.prefix)
+            print(f"  wrote {_ct.name}" if _ct else "  club touchdowns: last season unread, file not written")
+        except Exception as exc:
+            print(f"club touchdowns unavailable ({type(exc).__name__}: {exc})")
+
     # SIGNAL FLAGS (B10(b)/(e), 2026-09-16). NFL has had zero flags like
     # MLB's SignalAudit.js grades (weak_spot_flag, hrw_score, ...) -- these
     # are the first two, chosen because both are honest with data this run
