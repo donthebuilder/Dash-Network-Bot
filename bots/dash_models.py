@@ -36,7 +36,7 @@ except ImportError:  # run from inside bots/
 log = logging.getLogger("dash_models")
 
 # ---------------------------------------------------------------------------
-# REGISTRY -- every model, one row each. status: live | shadow | planned
+# REGISTRY -- every model, one row each. status: live | shadow | planned | off
 # ---------------------------------------------------------------------------
 REGISTRY: List[Dict[str, str]] = [
     {"sport": "MLB", "name": "MOONSHOT hr_score",   "version": "mlb_hr_v7",     "status": "live",    "where": "bots/mlb_dashboard.py (MODEL_WEIGHTS hr_blend)",           "out": "today.json rows"},
@@ -46,7 +46,7 @@ REGISTRY: List[Dict[str, str]] = [
     {"sport": "MLB", "name": "Moneyline",           "version": "mlb_moneyline_v2", "status": "live",    "where": "bots/moneyline_bot.py (team base + innings-shrunk starter FIP vs market)", "out": "moneyline bot output"},
     {"sport": "MLB", "name": "Spread / run line",   "version": "-",             "status": "planned", "where": "no model exists; odds_fetch.py only carries the lines",  "out": "-"},
     {"sport": "NFL", "name": "TUDDY TD",            "version": "nfl_td_v6",     "status": "live",    "where": "bots/nfl/nfl_scoring.py MODELS['TD']",                    "out": "nfl_bot.py output"},
-    {"sport": "NFL", "name": "TUDDY TD shadow",     "version": "nfl_td_v3",     "status": "shadow",  "where": "bots/nfl/nfl_scoring.py SHADOW_MODELS['TD']",             "out": "nfl_bot.py output"},
+    {"sport": "NFL", "name": "TUDDY TD shadow",     "version": "nfl_td_v3",     "status": "off",     "where": "bots/nfl/nfl_scoring.py RETIRED_SHADOW_MODELS['TD']",     "out": "off 2026-12-25"},
     {"sport": "NFL", "name": "TUDDY usage x lane",  "version": "nfl_td_v4",     "status": "shadow",    "where": "bots/tuddy_v2_scorer.py",                                  "out": "public/data/current/tuddy_v2_latest.json"},
     {"sport": "ALL", "name": "Availability (p_play)", "version": "-",             "status": "live",    "where": "bots/injury_status.py (ESPN injury feeds)",                "out": "p_play / expected_score on rows"},
     {"sport": "ALL", "name": "Lineups & lines",     "version": "-",             "status": "live",    "where": "bots/lineups.py (statsapi, ESPN)",                         "out": "lineup_status / p_start; spread, total"},

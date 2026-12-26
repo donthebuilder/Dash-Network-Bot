@@ -230,12 +230,14 @@ def mlb_hr_rows(data_dir: Path, market: dict = MLB_HR) -> list[dict]:
 # that run's nfl_prediction_log_<run_id>.jsonl holds the score and its components for every player on the board; the graded
 # week (nfl_results_<season>_wNN.json `lines`) holds what each player actually did. A game that locked late is not a
 # pregame record and is left out. A player with no graded TD line (not eligible, did not play) is left out, not counted a miss.
+# 2026-12-25: td_v3 (nfl_td_v3) and td_fit (p_td_fit) are no longer scored: neither was ahead of the live model.
+# The logged rows stay; restore the two keys and their readers in _nfl_score from git history.
 NFL_TD = {
     "market": "nfl_td", "label": "NFL anytime TD (1+ TD)", "production": "td", "baseline": "f_touches",
-    # td = the score in use; td_v3 = the shadow beside it; the rest are the board's own components, each a one-number
+    # td = the score in use; the rest are the board's own components, each a one-number
     # rule the harness grades like any score. f_touches (workload) is the plain baseline. implied_total is a TEAM number
     # (the same for every player in a game), so it cannot pick a player and is not graded here.
-    "scores": ["td", "td_v3", "td_fit", "f_xtd", "f_touches", "f_snap_pct", "f_rz_opp", "f_gl_opp"],
+    "scores": ["td", "f_xtd", "f_touches", "f_snap_pct", "f_rz_opp", "f_gl_opp"],
 }
 
 
@@ -243,13 +245,6 @@ def _nfl_score(row: dict, key: str):
     comp = row.get("components") or {}
     if key == "td":
         return row.get("score")
-    if key == "td_v3":
-        return ((row.get("shadow") or {}).get("nfl_td_v3") or {}).get("score")
-    if key == "td_fit":              # the fitted, calibrated probability (nfl_td_fit_v1), attached to the shadow entry by nfl_bot.py
-        for v in (row.get("shadow") or {}).values():
-            if isinstance(v, dict) and v.get("p_td_fit") is not None:
-                return v["p_td_fit"]
-        return None
     return comp.get(key)
 
 

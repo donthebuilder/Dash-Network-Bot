@@ -795,19 +795,12 @@ def build_payload(mode: str, season: int, week: int | None, out_dir: Path, prefi
         splits = {}
 
     scored = score_all(tbl, context_ok, ref)
-    # SHADOW (nfl_td_v3). Same inputs, same pipeline, its own dict -- never
-    # merged into the player rows below. main() pops it before any file is
-    # written; only the prediction log sees it.
+    # SHADOW versions (nfl_scoring.SHADOW_MODELS). Same inputs, same pipeline, their own dict -- never merged
+    # into the player rows below. main() pops it before any file is written; only the prediction log sees it.
     shadow = score_shadow(tbl, context_ok, ref)
-    # The fitted, calibrated TD probability (nfl_td_fit_v1) rides in the same shadow dict: a price check, never a rank.
-    try:
-        import td_fit
-        for pid, pf in td_fit.score(tbl).items():
-            per = ((shadow.get("TD") or {}).get("scores") or {}).get(pid)
-            if per is not None:
-                per["p_td_fit"] = pf
-    except Exception as exc:  # noqa: BLE001
-        print(f"  td_fit skipped ({type(exc).__name__}: {exc})")
+    # 2026-12-25: the fitted TD chance (nfl_td_fit_v1, td_fit.score) used to be attached here, inside the
+    # nfl_td_v3 shadow entry, as p_td_fit. Switched off with nfl_td_v3: it was not ahead of the live model.
+    # To turn it back on, restore this block from git history.
 
     # merge every market's score onto one player row
     players: dict[str, dict] = {}
@@ -1325,7 +1318,7 @@ def build_nfl_prediction_log_lines(run_meta: dict, players: list[dict],
     `components` keyed by market) rather than a flat per-market DataFrame,
     since that is the shape build_payload() already produces here.
 
-    SHADOW (2026-10-01, nfl_td_v3). `shadow` is score_shadow()'s output. It is
+    SHADOW (2026-10-01). `shadow` is score_shadow()'s output. It is
     purely ADDITIVE: every existing field of every line keeps its value --
     `score` and `model_version` stay the version of record -- and the shadow
     rides in two new places only:

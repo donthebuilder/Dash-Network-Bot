@@ -4,7 +4,12 @@ ALL DATA IN THIS FILE IS MADE-UP TEST DATA. Player ids are "t1".."t6", teams
 are "AAA"/"BBB", every stat, score, line and price is invented to exercise the
 math -- none of it describes a real player, game or market.
 
+SWITCHED OFF 2026-12-25: nfl_td_v3 and the fitted chance beside it are no
+longer scored or logged. The weight math is still covered (the backtest reads
+it); the log-shape tests use a hand-built shadow dict.
+
 Covers:
+  * the switch: TD is not a shadow any more, the live TD scores are untouched
   * the v3 weight vector: one red-zone term, every other term keeps its v2
     ratio, sums to 1
   * the v3 composite through score_all(models=...) is exactly sum(w * pctile)
@@ -24,15 +29,16 @@ import polars as pl
 import pytest
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bots", "nfl"))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bots"))
 
 import nfl_bot as nb  # noqa: E402
 import nfl_picks  # noqa: E402
 import nfl_registry  # noqa: E402
 import nfl_results as nr  # noqa: E402
-from nfl_scoring import MODELS, SHADOW_MODELS  # noqa: E402
+from nfl_scoring import MODELS, SHADOW_MODELS, RETIRED_SHADOW_MODELS  # noqa: E402
 
 V2 = MODELS["TD"]["w"]
-V3 = SHADOW_MODELS["TD"]["w"]
+V3 = RETIRED_SHADOW_MODELS["TD"]["w"]
 
 
 # ── the weight vector ────────────────────────────────────────────────────────
@@ -57,7 +63,7 @@ def test_v3_keeps_every_other_v2_ratio():
 
 
 def test_v3_is_not_the_version_of_record():
-    assert SHADOW_MODELS["TD"]["model_version"] == "nfl_td_v3"
+    assert RETIRED_SHADOW_MODELS["TD"]["model_version"] == "nfl_td_v3"
     assert nfl_registry.MODEL_VERSIONS["TD"] == "nfl_td_v6"   # 2026-12-15: v3 / v4 are shadow strings, never reused
     assert "nfl_td_v3" not in nfl_registry.MODEL_VERSIONS.values()
     assert nfl_registry._VERSION_PATTERN.match("nfl_td_v3")
@@ -92,7 +98,7 @@ def _pct(vals):
 
 def test_v3_composite_is_weighted_percentiles():
     tbl = _fake_slate()
-    out = nb.score_all(tbl, True, None, models=SHADOW_MODELS)["TD"]
+    out = nb.score_all(tbl, True, None, models=RETIRED_SHADOW_MODELS)["TD"]
     got = dict(zip(out["df"]["player_id"].to_list(), out["df"]["score"].to_list()))
     touches = [a + b for a, b in zip(tbl["f_tgt_n"], tbl["f_car_n"])]
     cols = {"f_xtd": tbl["f_xtd"].to_list(), "f_touches": touches,
@@ -118,9 +124,20 @@ def test_score_shadow_shape_and_published_scores_untouched():
     sh = nb.score_shadow(tbl, True, None)
     after = nb.score_all(tbl, True, None)["TD"]["df"]["score"].to_list()
     assert before == after
-    assert sh["TD"]["model_version"] == "nfl_td_v3"
-    assert set(sh["TD"]["scores"]) == {"t1", "t2", "t3", "t4", "t5", "t6"}
-    assert set(sh["TD"]["scores"]["t1"]["components"]) == set(V3)
+    assert "TD" not in sh
+    assert {"REC", "RUSH_ATT"} <= set(sh)
+
+
+def test_td_v3_and_the_fitted_chance_are_off():
+    assert "TD" not in SHADOW_MODELS
+    src = open(nb.__file__, encoding="utf-8").read()
+    assert "import td_fit" not in src
+    import model_harness as mh
+    assert not {"td_v3", "td_fit"} & set(mh.NFL_TD["scores"])
+    assert "td" in mh.NFL_TD["scores"]
+    # the backtest (and the scripts that import from it) still loads the kept weights
+    import nfl_td_v3_backtest as bt
+    assert bt.VARIANTS["v3 xTD only (shadow)"] == V3
 
 
 def test_score_shadow_failure_is_empty_not_fatal():
