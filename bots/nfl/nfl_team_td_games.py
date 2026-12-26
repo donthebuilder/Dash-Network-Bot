@@ -21,7 +21,7 @@ WHAT EACH COUNT IS (the scoring club's; no touchdown is in two of them, and the 
   fum   a fumble recovered for a touchdown, by EITHER side of the ball: the defense's own scores, and the rare one an offense recovers itself.
         (fumble_recovery_tds)
   st, def and fum are left off every row of a season whose stats do not carry that column.
-  Checked 2026-12-26 against the play-by-play, 2025 and 2026 through week 16: the four sum to the club's touchdowns in 1,000 of 1,000 club games.
+  Checked 2026-12-26 against the play-by-play, 2025 and every 2026 game played so far: the four sum to the club's touchdowns in 1,000 of 1,000 club games.
 """
 from __future__ import annotations
 
