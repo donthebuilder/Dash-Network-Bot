@@ -6,7 +6,7 @@ beat both on hit rate, and can it be read as a real percentage?
 
 WHY (Donovan, 2026-12-13): "I want them all in the same voice ... I don't want to be looking at one thing thinking I'm getting it
 from this source and it's coming from somewhere else." Today the card ranks by the TD score (nfl_td_v2, hand-weighted week
-percentiles, 0-100; the 67.5 call floor reads it) while the percentage people see priced is the fitted logistic (nfl_td_fit_v1,
+percentiles, 0-100; the call floor reads it: 67.5 when this was written, 67.0 for games dated 2026-12-29 or later) while the percentage people see priced is the fitted logistic (nfl_td_fit_v1,
 p_td_fit). They disagree: v2 picks the very top better (2026 top-5/wk 77.1% vs 64.3%), the fit ranks the whole pool better (AUC
 0.734 vs 0.725) and is the only one that is a probability. This measures the blend before anything ships.
 

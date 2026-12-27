@@ -9,7 +9,8 @@ runs every case through its own code (tests/test_called_picker.py here, scripts/
 same sitting, the site first.
 
 WHERE THE BOT CALLS A MAN, AND WHAT EACH PLACE DOES:
-  football game calls   bots/nfl/nfl_game_calls.py: already one man a club (TOP / TD), score floor 67.5.
+  football game calls   bots/nfl/nfl_game_calls.py: already one man a club (TOP / TD), score floor 67.5 (67.0 for games
+                        dated 2026-12-29 or later).
   football pick card    bots/nfl/nfl_picks.py: a five-rung ladder a market across the slate. FROM WEEK 16 OF 2026 a club holds ONE rung in a market
                         (CARD_RULE below); the next man by score takes the rung a club's second man would have held. Earlier weeks build and
                         rebuild exactly as they were (card_one_a_club).

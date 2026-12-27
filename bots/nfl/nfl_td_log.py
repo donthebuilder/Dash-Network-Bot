@@ -9,9 +9,16 @@ THE LOCK: the last archived nfl_prediction_log run (mode week) generated before 
 RANK: every player with a TD score in that run, score desc then name (the order lib/nfl/tdFeed.js boardRankFor() uses).
 STATUS: called = one of the bot's graded game calls (nfl_game_calls_graded_<season>_wNN.json, role TOP/TD) · on_board = top third of
   that run's board · not_on_board = everyone else.
-GRADE: rushing + receiving TDs from nflverse play-by-play. dressed = he played offensive snaps; not dressed -> hit null (void).
+GRADE (2026-12-27, ONE VOICE WITH THE SITE, lib/nfl/tdCount.js): tds = every touchdown he scored himself, whatever the play: a run, a catch,
+  a lateral, a kick or punt brought back, a fumble or interception return, a loose ball in the end zone (count_tds). Until then it was a run by
+  the runner or a catch by the receiver and nothing else, and five men who scored another way this season were graded 0.
+  dressed = he PLAYED, by any proof: a snap on offense, defense or special teams, a part in a play, or a line in the week's stats. Until then it
+  was an offensive snap found through one id link (PFR's player id to the league's), so a man whose link was missing, or who played only on
+  special teams, read "did not dress". When the game's snap file has a man of his club and surname that no link reaches, nobody can say:
+  dressed and hit are null and the row says why (dressed_note, in the file only). Not dressed -> hit null (void).
 Only games that are final in play-by-play are written. Rows are INSERTED, never updated: a graded row is never rewritten
-(Prefer: resolution=ignore-duplicates). A new model is a new model_version, so it gets its own rows.
+(Prefer: resolution=ignore-duplicates). So a second run can never lower a count that was corrected in the database: the row it has is kept, with
+no error, and this script has no update. A new model is a new model_version, so it gets its own rows.
 
 Usage (bot repo root, data branch fetched: git fetch origin data):
     python bots/nfl/nfl_td_log.py --season 2026                    # dry run: builds, checks against the bot's own grades, prints
@@ -31,6 +38,8 @@ from zoneinfo import ZoneInfo
 
 ET = ZoneInfo("America/New_York")
 SOURCE = "nfl_td_log.py"
+NO_LINK_NOTE = "cannot say: a man of his club and surname took snaps under an id with no link to a league id"
+FILE_ONLY = ("dressed_note",)      # keys the .jsonl carries that the table has no column for
 FIX_TEAM = {"LAR": "LA", "JAC": "JAX", "OAK": "LV", "SD": "LAC", "STL": "LA", "WSH": "WAS"}
 
 
@@ -102,6 +111,80 @@ def calls(season: int, fresh_dir: str | None = None) -> dict[tuple[int, str], di
     return out
 
 
+def count_tds(pbp) -> tuple[dict, dict]:
+    """({(game_id, player_id): touchdowns he scored}, the same for a run by the runner or a catch by the receiver alone). Pure.
+
+    THE COLUMNS: `touchdown` == 1 and `td_player_id`, the man who took the ball over the line. On a pass that is the man who caught it, or the
+    man he lateralled to, never the man who threw it; so the passer is not filtered out by name (12-01-2024, SF at BUF: Allen threw it, took the
+    lateral back and scored, and it is his). `play_type` "no_play" is a play wiped out by a penalty and counts for nothing; so does a deleted
+    play (`play_deleted`) and a two-point try (`two_point_attempt`). A score taken back on review has `touchdown` 0 and no scorer, so the review
+    column is not read: "reversed" is also how a score GIVEN on review is marked. A team's touchdown with no scorer named is nobody's."""
+    import polars as pl
+    keep = pbp.filter((pl.col("touchdown") == 1) & pl.col("td_player_id").is_not_null() & pl.col("play_type").ne_missing("no_play"))
+    for flag in ("two_point_attempt", "play_deleted"):
+        if flag in keep.columns:
+            keep = keep.filter(pl.col(flag).fill_null(0) != 1)
+    tds: dict[tuple[str, str], int] = {}
+    run_catch: dict[tuple[str, str], int] = {}
+    for r in keep.select(["game_id", "play_type", "td_player_id", "rusher_player_id", "receiver_player_id"]).iter_rows(named=True):
+        k = (r["game_id"], r["td_player_id"])
+        tds[k] = tds.get(k, 0) + 1
+        if (r["play_type"] == "run" and k[1] == r["rusher_player_id"]) or (r["play_type"] == "pass" and k[1] == r["receiver_player_id"]):
+            run_catch[k] = run_catch.get(k, 0) + 1
+    return tds, run_catch
+
+
+# the play-by-play's columns that name a man who was in on the play (the ones a season's file does not have are skipped)
+IN_A_PLAY = ["passer_player_id", "rusher_player_id", "receiver_player_id", "lateral_rusher_player_id", "lateral_receiver_player_id",
+             "kickoff_returner_player_id", "punt_returner_player_id", "lateral_kickoff_returner_player_id", "lateral_punt_returner_player_id",
+             "interception_player_id", "lateral_interception_player_id", "fumble_recovery_1_player_id", "fumble_recovery_2_player_id", "td_player_id"]
+
+
+def in_a_play(pbp) -> set:
+    """{(game_id, player_id)} of every man the play-by-play names as a runner, passer, receiver, returner, recoverer or scorer. Pure."""
+    out = set()
+    for c in IN_A_PLAY:
+        if c in pbp.columns:
+            out |= set(pbp.select(["game_id", c]).drop_nulls().unique().iter_rows())
+    return out
+
+
+def surname(name) -> str:
+    """'Odell Beckham Jr.' -> 'beckham': the last name, letters only, no suffix. Pure."""
+    words = [re.sub(r"[^a-z]", "", w) for w in str(name or "").lower().split()]
+    words = [w for w in words if w and w not in ("jr", "sr", "ii", "iii", "iv", "v")]
+    return words[-1] if words else ""
+
+
+def snap_proof(snaps, link: dict) -> tuple[set, set, set]:
+    """The snap file read three ways: ({(game_id, player_id)} who took a snap on offense, defense or special teams; the games the file has;
+    {(game_id, club, surname)} who took one but whose PFR id has no league id in `link`). A man is never matched by his name: the third set
+    only stops "did not dress" from being said of him. Pure."""
+    cols = [c for c in ("offense_snaps", "defense_snaps", "st_snaps") if c in snaps.columns]
+    on_field, games, unlinked = set(), set(), set()
+    for r in snaps.select(["game_id", "pfr_player_id", "player", "team", *cols]).iter_rows(named=True):
+        if not any((r[c] or 0) > 0 for c in cols):
+            continue
+        games.add(r["game_id"])
+        g = link.get(r["pfr_player_id"])
+        if g:
+            on_field.add((r["game_id"], g))
+        else:
+            unlinked.add((r["game_id"], FIX_TEAM.get(r["team"], r["team"]), surname(r["player"])))
+    return on_field, games, unlinked
+
+
+def stat_line_proof(stats, games: list[dict]) -> set:
+    """{(game_id, player_id)} of every man with a line in the week's stats, a line of zeros too; his game is his club's that week. Pure."""
+    by_club = {(g["week"], t): g["game_id"] for g in games for t in (g["home"], g["away"])}
+    out = set()
+    for r in stats.select(["week", "team", "player_id"]).drop_nulls().iter_rows(named=True):
+        gid = by_club.get((int(r["week"]), FIX_TEAM.get(r["team"], r["team"])))
+        if gid:
+            out.add((gid, r["player_id"]))
+    return out
+
+
 def nflverse(season: int):
     import nflreadpy as nfl
     import polars as pl
@@ -113,30 +196,27 @@ def nflverse(season: int):
         ko = dt.datetime.strptime(f"{r['gameday']} {r['gametime']}", "%Y-%m-%d %H:%M").replace(tzinfo=ET).astimezone(dt.timezone.utc)
         games.append({"game_id": r["game_id"], "week": int(r["week"]), "date": r["gameday"], "kick": ko,
                       "home": FIX_TEAM.get(r["home_team"], r["home_team"]), "away": FIX_TEAM.get(r["away_team"], r["away_team"])})
-    pbp = nfl.load_pbp([season]).filter((pl.col("season_type") == "REG") & (pl.col("two_point_attempt") != 1))
+    pbp = nfl.load_pbp([season]).filter(pl.col("season_type") == "REG")
     final = set(pbp.get_column("game_id").unique().to_list())
-    tds: dict[tuple[str, str], int] = {}
-    for r in pbp.filter(pl.col("td_player_id").is_not_null()).select(
-            ["game_id", "play_type", "td_player_id", "rusher_player_id", "receiver_player_id"]).iter_rows(named=True):
-        scorer = r["td_player_id"]
-        if (r["play_type"] == "run" and scorer == r["rusher_player_id"]) or (r["play_type"] == "pass" and scorer == r["receiver_player_id"]):
-            tds[(r["game_id"], scorer)] = tds.get((r["game_id"], scorer), 0) + 1
-    pfr = {r["pfr_id"]: r["gsis_id"] for r in nfl.load_players().select(["pfr_id", "gsis_id"]).iter_rows(named=True) if r["pfr_id"] and r["gsis_id"]}
-    played = set()
-    for r in nfl.load_snap_counts([season]).filter((pl.col("game_type") == "REG") & (pl.col("offense_snaps") > 0)).select(
-            ["game_id", "pfr_player_id"]).iter_rows(named=True):
-        g = pfr.get(r["pfr_player_id"])
-        if g:
-            played.add((r["game_id"], g))
-    return games, final, tds, played
+    tds, run_catch = count_tds(pbp)
+    link = {r["pfr_id"]: r["gsis_id"] for r in nfl.load_players().select(["pfr_id", "gsis_id"]).iter_rows(named=True) if r["pfr_id"] and r["gsis_id"]}
+    on_field, snapped, unlinked = snap_proof(nfl.load_snap_counts([season]).filter(pl.col("game_type") == "REG"), link)
+    lines = stat_line_proof(nfl.load_player_stats([season], summary_level="week").filter(pl.col("season_type") == "REG"), games)
+    played = on_field | in_a_play(pbp) | lines
+    return games, final, tds, played, {"snapped": snapped, "run_catch": run_catch, "unlinked": unlinked}
 
 
-def grade_check(bot_result, hit) -> str:
+def grade_check(bot_result, hit, run_or_catch: bool = True) -> str:
     """One CALLED row against the bot's own graded call: 'agree' | 'pending' | 'disagree'. Pure.
     PENDING IS NOT A DISAGREEMENT (2026-11-29): a call the bot has not graded yet (result None) says nothing either way. Its GAME is held
-    back this run and written by the next one. Only a graded call that says the opposite ('hit' against a miss, 'miss' against a hit) refuses."""
+    back this run and written by the next one. Only a graded call that says the opposite ('hit' against a miss, 'miss' against a hit) refuses.
+    ANOTHER WAY TO SCORE IS NOT A DISAGREEMENT EITHER (2026-12-27): the game calls are graded on rushing and receiving touchdowns, so their 'miss'
+    on a man whose only touchdown was a return is that count's own answer, not a fault (`run_or_catch` False). Without this, one called man's
+    return touchdown would refuse every row of the season, every run."""
     if bot_result == "void":
         return "agree"
+    if bot_result == "miss" and hit and not run_or_catch:
+        return "other_way"
     if bot_result is None:
         return "pending"
     return "agree" if (bot_result == "hit") == bool(hit) else "disagree"
@@ -145,15 +225,18 @@ def grade_check(bot_result, hit) -> str:
 def build(season: int, fresh_dir: str | None = None, sources=None) -> tuple[list[dict], dict]:
     R = runs(season) if sources is None else sources["runs"]
     C = calls(season, fresh_dir) if sources is None else sources["calls"]
-    games, final, tds, played = nflverse(season) if sources is None else sources["nflverse"]
+    games, final, tds, played, *more = nflverse(season) if sources is None else sources["nflverse"]
+    more = more[0] if more else {}
     now = dt.datetime.now(dt.timezone.utc).isoformat()
-    rows, check = [], {"called": 0, "agree": 0, "disagree": [], "pending": [], "held_games": [], "no_snaps": []}
+    rows, check = [], {"called": 0, "agree": 0, "disagree": [], "pending": [], "held_games": [], "no_snaps": [], "no_link": [], "other_way": []}
     # A GAME IS GRADED ONLY ONCE ITS SNAP COUNTS ARE IN (2026-12-13). `played` comes from the snap counts (PFR), which land a day after the game, while the
     # play-by-play (`final`) is in the same night. On Sunday 12-13 at 10 PM ET every Sunday game was in `final` with no snap count, so every man read
     # dressed = False, hit = None (void); the run refused only because three called scorers "disagreed", and had it not, all of Sunday would have been
     # written VOID, and insert() keeps the first row it wrote (ignore-duplicates), so the next day's snap counts could never fix it. A final game with no
     # snap count yet is held back whole and written by the run after they land.
-    snapped = {gid for (gid, _) in played}
+    # Since 2026-12-27 `played` also holds men the play-by-play names, so which games have snap counts is its own set.
+    snapped = more.get("snapped", {gid for (gid, _) in played})
+    run_catch, unlinked = more.get("run_catch", tds), more.get("unlinked", set())
     for g in games:
         if g["game_id"] not in final:
             continue
@@ -177,11 +260,18 @@ def build(season: int, fresh_dir: str | None = None, sources=None) -> tuple[list
             status = "called" if c else ("on_board" if i + 1 <= n / 3 else "not_on_board")
             t = tds.get((g["game_id"], pid), 0)
             dressed = (g["game_id"], pid) in played or t > 0   # a man who scored played, whatever his snap row says
+            # no proof he played, and a man of his club and surname took snaps under an id no link reaches: nobody can say he did not dress
+            no_link = not dressed and (g["game_id"], team, surname(p.get("player"))) in unlinked
+            if no_link:
+                dressed = None
+                check["no_link"].append((g["week"], p.get("player")))
             hit = (t > 0) if dressed else None
             if c:
                 check["called"] += 1
-                verdict = grade_check(c["bot_result"], hit)
-                if verdict == "agree":
+                verdict = grade_check(c["bot_result"], hit, run_catch.get((g["game_id"], pid), 0) > 0)
+                if verdict == "other_way":
+                    check["other_way"].append((g["week"], p.get("player")))
+                elif verdict == "agree":
                     check["agree"] += 1
                 elif verdict == "pending":
                     check["pending"].append((g["week"], p.get("player")))
@@ -198,6 +288,7 @@ def build(season: int, fresh_dir: str | None = None, sources=None) -> tuple[list
                 "status": status, "role": c["role"] if c else None, "questionable": bool(p.get("questionable")),
                 "run_id": run["run_id"], "locked_at": run["generated_at"].isoformat(),
                 "dressed": dressed, "tds": t, "hit": hit, "graded_at": now, "source": SOURCE,
+                **({"dressed_note": NO_LINK_NOTE} if no_link else {}),
             })
         # a game with a call the bot has not graded yet is held back whole (never half a game); everything else is written
         if game_pending:
@@ -208,7 +299,9 @@ def build(season: int, fresh_dir: str | None = None, sources=None) -> tuple[list
 
 
 def insert(rows: list[dict], url: str, key: str) -> None:
+    """INSERT ONLY. ignore-duplicates = a row the table already has is left as it is, corrected or not, and is not an error."""
     import urllib.request
+    rows = [{k: v for k, v in r.items() if k not in FILE_ONLY} for r in rows]
     for i in range(0, len(rows), 500):
         req = urllib.request.Request(f"{url}/rest/v1/nfl_td_log?on_conflict=game_id,player_id,model_version", method="POST",
                                      data=json.dumps(rows[i:i + 500]).encode())
@@ -246,6 +339,12 @@ def main() -> int:
     if check["no_snaps"]:
         print(f"WAITING: {len(check['no_snaps'])} final game(s) have no snap counts yet; they are written once the snap counts land "
               f"({', '.join(check['no_snaps'][:20])})")
+    if check["no_link"]:
+        print(f"NO ID LINK: {len(check['no_link'])} man-game(s) with no proof he played and an unlinked snap row in his name; written as unknown, "
+              f"not as did not dress: {check['no_link'][:20]}")
+    if check["other_way"]:
+        print(f"SCORED ANOTHER WAY: {len(check['other_way'])} CALLED man-game(s) with a touchdown that was not a run or a catch; the graded game calls "
+              f"count only those and say miss: {check['other_way'][:20]}")
     if check["disagree"]:
         print("REFUSING to write: the grade disagrees with the bot's graded calls", file=sys.stderr)
         return 1
