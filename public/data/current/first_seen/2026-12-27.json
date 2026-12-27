@@ -140,6 +140,26 @@
    "value": "Scott Wedgewood",
    "first_seen_utc": "2026-12-27T05:59:21Z",
    "mins_before_start": 1141
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893009",
+   "start_utc": "2026-12-28T00:00Z",
+   "team": "BOS",
+   "what": "goalie",
+   "value": "Michael DiPietro",
+   "first_seen_utc": "2026-12-27T18:07:22Z",
+   "mins_before_start": 353
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893010",
+   "start_utc": "2026-12-28T00:00Z",
+   "team": "NYI",
+   "what": "goalie",
+   "value": "Semyon Varlamov",
+   "first_seen_utc": "2026-12-27T18:07:22Z",
+   "mins_before_start": 353
   }
  ]
 }
