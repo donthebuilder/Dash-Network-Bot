@@ -381,7 +381,7 @@ def test_v3_top_is_floored_too_and_a_game_can_have_no_call(monkeypatch):
 
 def test_v3_exactly_the_floor_is_a_call(monkeypatch):
     monkeypatch.setattr(gc, "SCORE_FLOOR_ON", True)
-    ko = NOW + dt.timedelta(hours=3)
+    ko = dt.datetime(2026, 12, 20, 18, 0, tzinfo=dt.timezone.utc)      # a v3 date: 2099 is under the v4 step (67.0)
     ps = [player("A1", "AAA", "BBB", 67.5), player("B1", "BBB", "AAA", 67.4), *filler(9)]
     g = by_gid(gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", ko)])))["g1"]
     assert [c["player_id"] for c in g["calls"]] == ["A1"]
@@ -409,3 +409,73 @@ def test_v3_off_is_exactly_the_old_rule():
     ps = [player("A1", "AAA", "BBB", 60.0), player("B1", "BBB", "AAA", 55.0), *filler(9)]
     g = by_gid(gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", ko)])))["g1"]
     assert [c["role"] for c in g["calls"]] == ["TOP", "TD"] and g["no_call"] == []
+
+
+# ── v4: the floor is dated steps, 67.0 for games dated 2026-12-29 or later ───────────────────────────────────
+
+def _on(day):
+    """1 PM Eastern on a day in December 2026 or January 2027."""
+    return dt.datetime.fromisoformat(f"{day}T18:00:00+00:00")
+
+
+def _day_build(day, away=67.2, home=66.9):
+    ps = [player("A1", "AAA", "BBB", away), player("B1", "BBB", "AAA", home), *filler(9)]
+    return by_gid(gc.build_calls(payload(ps, [game("g1", "AAA", "BBB", _on(day))], built=_on(day) - dt.timedelta(hours=6))))["g1"]
+
+
+def test_v4_the_steps_are_the_sites():
+    # the site's lib/nfl/callFloor.js TD_CALL_FLOOR.steps
+    assert [(s[0], s[1]) for s in gc.SCORE_FLOOR_STEPS] == [("2026-12-10", 67.5), ("2026-12-29", 67.0)]
+
+
+def test_v4_a_672_is_a_call_from_1229_and_a_669_never_is(monkeypatch):
+    monkeypatch.setattr(gc, "SCORE_FLOOR_ON", True)
+    old, new = _day_build("2026-12-28"), _day_build("2026-12-29")
+    assert old["calls"] == [] and [n["best_player_id"] for n in old["no_call"]] == ["A1", "B1"]
+    assert [(c["role"], c["player_id"]) for c in new["calls"]] == [("TOP", "A1")]
+    assert new["no_call"] == [n for n in old["no_call"] if n["best_player_id"] == "B1"], "under the new floor his line is what it was"
+    assert new["no_call"][0]["reason"] == "below_score_floor" and new["no_call"][0]["role"] == "TD"
+    assert [c["player_id"] for c in _day_build("2026-12-29", away=67.0)["calls"]] == ["A1"], "exactly the floor is a call"
+
+
+def test_v4_the_rule_version_is_the_games_own(monkeypatch):
+    monkeypatch.setattr(gc, "SCORE_FLOOR_ON", True)
+    for day, rule in (("2026-12-09", "game-calls-v3"), ("2026-12-28", "game-calls-v3"), ("2026-12-29", "game-calls-v4"), ("2027-01-03", "game-calls-v4")):
+        assert gc.rule_of({"kickoff": iso(_on(day))}) == rule
+    # 2026-12-29 04:30Z is still the 28th in the East
+    assert gc.rule_of({"kickoff": "2026-12-29T04:30Z"}) == "game-calls-v3"
+    assert gc.rule_of({"kickoff": None}) == "game-calls-v3"
+    ps = [player("A1", "AAA", "BBB", 80), player("B1", "BBB", "AAA", 79), player("C1", "CCC", "DDD", 78), player("D1", "DDD", "CCC", 77), *filler(9)]
+    games = [game("g1", "AAA", "BBB", _on("2026-12-28")), game("g2", "CCC", "DDD", _on("2026-12-29"))]
+    now = _on("2026-12-27")
+    with tempfile.TemporaryDirectory() as d:
+        doc = gc.write(payload(ps, games, built=now), Path(d), now=now)
+        rows = {r["game_id"]: r["rule"] for r in gc.read_log(gc.log_path(d, 2099, 4))}
+        assert rows == {"g1": "game-calls-v3", "g2": "game-calls-v4"} and doc["rule"] == "game-calls-v4"
+        lines = {p: {"TD": 1.0} for p in ("A1", "B1", "C1", "D1")}
+        gp = gc.run_grading(Path(d), 2099, 4, lines, {"AAA", "BBB", "CCC", "DDD"}, set(lines), now=_on("2027-01-02"))
+        assert json.loads(gp.read_text())["rule"] == "game-calls-v4"
+        assert json.loads(gc.totals_path(d, 2099).read_text())["rule"] == "game-calls-v4"
+
+
+def test_v4_games_dated_1210_to_1228_come_out_byte_for_byte_as_under_v3(monkeypatch):
+    monkeypatch.setattr(gc, "SCORE_FLOOR_ON", True)
+    steps = gc.SCORE_FLOOR_STEPS
+
+    def run(day, scores):
+        ps = [player("A1", "AAA", "BBB", scores[0]), player("B1", "BBB", "AAA", scores[1]), *filler(9)]
+        now = _on(day) - dt.timedelta(hours=6)
+        with tempfile.TemporaryDirectory() as d:
+            gc.write(payload(ps, [game("g1", "AAA", "BBB", _on(day))], built=now), Path(d), now=now)
+            gc.run_grading(Path(d), 2099, 4, {"A1": {"TD": 1.0}, "B1": {"TD": 0.0}}, {"AAA", "BBB"}, {"A1", "B1"}, now=now + dt.timedelta(days=1))
+            return {f.name: f.read_bytes() for f in sorted(Path(d).iterdir())}
+    same = {}
+    for day in [f"2026-12-{n}" for n in range(10, 30)]:
+        for scores in ((67.5, 67.2), (67.2, 66.9), (70.0, 67.0)):
+            monkeypatch.setattr(gc, "SCORE_FLOOR_STEPS", steps[:1])          # v3 as it was: one step
+            v3 = run(day, scores)
+            monkeypatch.setattr(gc, "SCORE_FLOOR_STEPS", steps)
+            assert len(v3) == 4
+            same.setdefault(day, []).append(run(day, scores) == v3)
+    assert all(all(v) for d, v in same.items() if d <= "2026-12-28")
+    assert not any(same["2026-12-29"]), "and the first day of the new step differs"

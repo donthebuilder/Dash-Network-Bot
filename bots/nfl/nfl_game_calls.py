@@ -14,8 +14,9 @@ THE RULE (.claude-notes/BATCH-GAME-CALLS-PLAN.md on the site side):
          score. A side whose best misses the floor gets a no_call row naming
          him and his rank. TOP is never floored.
   WR     (v2) a WR outside the slate's top WR_RANK_MAX is passed over for his team's next eligible man.
-  SCORE  (v3, from games dated 2026-12-10) a man is a call, TOP or TD, only at a TD score of 67.5 or higher. Under it his
-         side has no call (nobody takes his place) and the no_call row says below_score_floor. TOP IS floored by this one.
+  SCORE  a man is a call, TOP or TD, only at a TD score of the floor or higher: 67.5 for games dated 2026-12-10 to
+         2026-12-28 (v3), 67.0 for games dated 2026-12-29 or later (v4). Under it his side has no call (nobody takes his
+         place) and the no_call row says below_score_floor. TOP IS floored by this one. The date is the game's own, Eastern.
   TIES   TD score, then xTD per game (stats.xTD), then each TD component in the
          market's weight order, then player_id -- deterministic, and logged on
          the call (tie_break) whenever a tie was actually broken.
@@ -49,7 +50,9 @@ import availability  # noqa: E402
 
 MARKET = "TD"
 BOARD_SHARE = 1 / 3                 # lib/callStatus.js TD_BOARD_SHARE
-RULE = "game-calls-v3"              # the selection rule's version (not a model); v2 2026-11-06: WR_RANK_MAX; v3 2026-12-07: SCORE_FLOOR
+# The selection rule's version (not a model); v2 2026-11-06: WR_RANK_MAX; v3 2026-12-07: SCORE_FLOOR; v4 2026-12-29: the 67.0 step of
+# SCORE_FLOOR_STEPS below. RULE is what a game carries unless a later step has reached its date: rule_of(game) answers for one game.
+RULE = "game-calls-v3"
 # v3 THE SCORE FLOOR (Donovan 2026-12-07, "better call picks"; ONE VOICE WITH THE SITE, lib/nfl/callFloor.js TD_CALL_FLOOR -- the same number,
 # the same start date, the same shape). A man is a call (TOP or TD) only at a TD score of SCORE_FLOOR or higher, from games whose own Eastern date
 # is SCORE_FLOOR_FROM or later. Under it his side has NO call: it does not pass down to the next man, and the no_call row names him, the role
@@ -61,6 +64,15 @@ SCORE_FLOOR_ON = True
 SCORE_FLOOR = 67.5
 SCORE_FLOOR_FROM = "2026-12-10"
 SCORE_FLOOR_REASON = "below_score_floor"
+# v4 THE FLOOR IS DATED STEPS (2026-12-27; the site shipped the same steps first, lib/nfl/callFloor.js, its rule name td-call-floor-v2). A game is
+# under the newest step its own Eastern date has reached: 12-10 to 12-28 stays at 67.5 and v3, exactly as it was; 12-29 or later is 67.0 and v4,
+# so the men it lets in can be read apart. WHY: measured on the site 2026-12-27, men at 67.0 to 67.4 went 8 of 13 and were ahead of their prices,
+# and a score moves about half a point between two builds of the same day, so half a point should not decide a call. It adds about one name a week.
+# To be read again after Week 18. UNDO = delete the second step; a row already written keeps the rule it was written with.
+SCORE_FLOOR_STEPS = (
+    (SCORE_FLOOR_FROM, SCORE_FLOOR, RULE),
+    ("2026-12-29", 67.0, "game-calls-v4"),
+)
 # v2 (Donovan 2026-11-06, "make them the best hit rates" + WR coverage): a WR is a team's call only inside the slate's top
 # WR_RANK_MAX of the TD board; outside it the team's next best RB / TE (or a WR inside it) is the call. Weeks 1-8 2026
 # (nfl_td_log, 242 team picks): the 26 picks it changes went 6/26 (v1) -> 8/26 (v2); WRs inside the top 25 still called (17, 47%).
@@ -193,18 +205,35 @@ def game_date_et(game: dict) -> "str | None":
     return ko.astimezone(ZoneInfo("America/New_York")).date().isoformat() if ko else None
 
 
+def score_floor_step(game: dict) -> "tuple[str, float, str] | None":
+    """The (from, score, rule) step this game is under: the newest one its own Eastern date has reached. None when the floor is off, the game is
+    dated before the first step, or its kickoff cannot be read."""
+    d = game_date_et(game) if SCORE_FLOOR_ON else None
+    reached = [s for s in SCORE_FLOOR_STEPS if d is not None and d >= s[0]]
+    return reached[-1] if reached else None
+
+
 def score_floor_applies(game: dict) -> bool:
-    """Is this game under the score floor? Only when it is on and the game is dated SCORE_FLOOR_FROM or later; an unreadable kickoff is left alone."""
-    if not SCORE_FLOOR_ON:
-        return False
-    d = game_date_et(game)
-    return d is not None and d >= SCORE_FLOOR_FROM
+    """Is this game under the score floor?"""
+    return score_floor_step(game) is not None
 
 
-def under_score_floor(p: dict) -> bool:
+def rule_of(game: dict) -> str:
+    """The selection rule's version for one game: its floor step's, else RULE."""
+    step = score_floor_step(game)
+    return step[2] if step else RULE
+
+
+def newest_rule(rules) -> str:
+    """The latest step's rule among these; RULE when none of them is a step's (a file that covers several games names one rule)."""
+    order = [s[2] for s in SCORE_FLOOR_STEPS]
+    return max((r for r in rules if r in order), key=order.index, default=RULE)
+
+
+def under_score_floor(p: dict, floor: float = SCORE_FLOOR) -> bool:
     """Under the floor? A man with no readable score is NOT (the floor never drops a man on a missing number)."""
     sc = (p.get("scores") or {}).get(MARKET)
-    return _finite(sc) and float(sc) < SCORE_FLOOR
+    return _finite(sc) and float(sc) < floor
 
 
 def select_game(game: dict, board: list[dict], legs: list[str]) -> dict:
@@ -224,13 +253,13 @@ def select_game(game: dict, board: list[dict], legs: list[str]) -> dict:
     calls, no_call = [], []
     present = [s for s in sides if s[1] is not None]
     present.sort(key=lambda s: sort_key(s[1], legs))
-    floored = score_floor_applies(game)
+    step = score_floor_step(game)
     for i, (team, best, runner) in enumerate(present):
         rank = rank_of[id(best)]
         tie = _tie_note(best, runner, legs)
         role = "TOP" if i == 0 else (SECOND_ROLE if cut is not None and rank <= cut else None)
-        if role is not None and floored and under_score_floor(best):
-            # v3: under the score floor he is not a call, and nobody takes his place
+        if role is not None and step and under_score_floor(best, step[1]):
+            # v3 / v4: under the score floor he is not a call, and nobody takes his place
             no_call.append({
                 "team": team, "best_player_id": best.get("player_id"),
                 "best_name": best.get("name"), "best_rank": rank, "of": n,
@@ -352,7 +381,7 @@ def write(payload: dict, out_dir: Path, prefix: str = "nfl_", run_meta: dict | N
     doc = build_calls(payload)
     doc.update({
         "mode": "next" if is_next else "week",
-        "rule": RULE,
+        "rule": newest_rule(rule_of(g) for g in doc["games"]),
         "market": MARKET,
         "model_version": (run_meta.get("model_versions") or {}).get(MARKET),
         "run_id": run_meta.get("run_id"),
@@ -393,11 +422,11 @@ def write(payload: dict, out_dir: Path, prefix: str = "nfl_", run_meta: dict | N
         else:
             head = {"built_at": payload.get("built_at"), "logged_at": now.isoformat(),
                     "run_id": run_meta.get("run_id"), "season": season, "week": week,
-                    "rule": RULE, "model_version": doc["model_version"],
+                    "rule": RULE, "model_version": doc["model_version"],   # rule: each game's own, set on its row below
                     "board_n": doc["board_n"], "top_third": doc["top_third"]}
             with open(lp, "a", encoding="utf-8") as fh:
                 for g in fresh:
-                    row = {**head, **{k: v for k, v in g.items() if k != "locked"}}
+                    row = {**head, "rule": rule_of(g), **{k: v for k, v in g.items() if k != "locked"}}
                     fh.write(json.dumps(row, separators=(",", ":")) + "\n")
             print(f"  game calls: logged {len(fresh)} pregame game(s) to {lp.name}")
 
@@ -513,16 +542,17 @@ def _merge(a: dict, b: dict) -> dict:
 def season_totals(out_dir: Path, season, prefix: str = "nfl_", now=None) -> dict:
     now = now or dt.datetime.now(dt.timezone.utc)
     tot = summarize([])
-    weeks = []
+    weeks, rules = [], []
     for f in sorted(glob.glob(str(Path(out_dir) / f"{prefix}game_calls_graded_{season}_w*.json"))):
         try:
             d = json.loads(Path(f).read_text())
         except Exception:
             continue
         s = d.get("summary") or summarize(d.get("games") or [])
+        rules.append(d.get("rule"))
         weeks.append({"week": d.get("week"), **{k: s[k] for k in ("games", "calls", "hits", "voids", "top", "second")}})
         tot = _merge(tot, s)
-    return {"season": season, "updated_at": now.isoformat(), "rule": RULE, "market": MARKET,
+    return {"season": season, "updated_at": now.isoformat(), "rule": newest_rule(rules), "market": MARKET,
             "note": "n excludes voids; second = the TD call on the other side, top-third floor",
             **tot, "weeks": weeks}
 
@@ -549,7 +579,7 @@ def run_grading(out_dir: Path, season: int, week: int, lines: dict,
         except Exception:
             existing = None
     body = grade_week(rows, lines, teams_with_lines, raw_ids, existing, now)
-    doc = {"season": season, "week": week, "rule": RULE, "market": MARKET,
+    doc = {"season": season, "week": week, "rule": newest_rule(rule_of(g) for g in body["games"]), "market": MARKET,
            "graded_at": now.isoformat(),
            "grade": "hit = an anytime TD (lines[pid].TD >= 1); no line = void",
            "lock": "last log row with built_at < kickoff; never regraded", **body}
