@@ -1,0 +1,135 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401893012",
+  "start_utc": "2026-12-28T19:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MIN",
+    "probable_goalie": "Filip Gustavsson"
+   },
+   "away": {
+    "team": "VGK",
+    "probable_goalie": "Carter Hart"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MIN -142",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893013",
+  "start_utc": "2026-12-29T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BUF",
+    "probable_goalie": "Ukko-Pekka Luukkonen"
+   },
+   "away": {
+    "team": "DET",
+    "probable_goalie": "Michal Postava"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BUF -142",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893014",
+  "start_utc": "2026-12-29T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "FLA",
+    "probable_goalie": "Jacob Markstrom"
+   },
+   "away": {
+    "team": "NSH",
+    "probable_goalie": "Juuse Saros"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "FLA -175",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893015",
+  "start_utc": "2026-12-29T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "WSH",
+    "probable_goalie": "Logan Thompson"
+   },
+   "away": {
+    "team": "EDM",
+    "probable_goalie": "Tristan Jarry"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WSH -155",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893016",
+  "start_utc": "2026-12-29T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CAR",
+    "probable_goalie": "Pyotr Kochetkov"
+   },
+   "away": {
+    "team": "TB",
+    "probable_goalie": "Andrei Vasilevskiy"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CAR -192",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893017",
+  "start_utc": "2026-12-29T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "WPG",
+    "probable_goalie": "Stuart Skinner"
+   },
+   "away": {
+    "team": "SJ",
+    "probable_goalie": "Alex Nedeljkovic"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WPG -148",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893018",
+  "start_utc": "2026-12-29T02:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "VAN",
+    "probable_goalie": "Leevi Merilainen"
+   },
+   "away": {
+    "team": "LA",
+    "probable_goalie": "Anton Forsberg"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "LA -238",
+  "total": 6.5
+ }
+]
