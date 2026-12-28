@@ -1,0 +1,145 @@
+{
+ "day": "2026-12-28",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401893012",
+   "start_utc": "2026-12-28T19:00Z",
+   "team": "MIN",
+   "what": "goalie",
+   "value": "Filip Gustavsson",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 724
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893012",
+   "start_utc": "2026-12-28T19:00Z",
+   "team": "VGK",
+   "what": "goalie",
+   "value": "Carter Hart",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 724
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893013",
+   "start_utc": "2026-12-29T00:00Z",
+   "team": "BUF",
+   "what": "goalie",
+   "value": "Ukko-Pekka Luukkonen",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1024
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893013",
+   "start_utc": "2026-12-29T00:00Z",
+   "team": "DET",
+   "what": "goalie",
+   "value": "Michal Postava",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1024
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893014",
+   "start_utc": "2026-12-29T00:00Z",
+   "team": "FLA",
+   "what": "goalie",
+   "value": "Jacob Markstrom",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1024
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893014",
+   "start_utc": "2026-12-29T00:00Z",
+   "team": "NSH",
+   "what": "goalie",
+   "value": "Juuse Saros",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1024
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893015",
+   "start_utc": "2026-12-29T00:00Z",
+   "team": "WSH",
+   "what": "goalie",
+   "value": "Logan Thompson",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1024
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893015",
+   "start_utc": "2026-12-29T00:00Z",
+   "team": "EDM",
+   "what": "goalie",
+   "value": "Tristan Jarry",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1024
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893016",
+   "start_utc": "2026-12-29T00:00Z",
+   "team": "CAR",
+   "what": "goalie",
+   "value": "Pyotr Kochetkov",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1024
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893016",
+   "start_utc": "2026-12-29T00:00Z",
+   "team": "TB",
+   "what": "goalie",
+   "value": "Andrei Vasilevskiy",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1024
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893017",
+   "start_utc": "2026-12-29T01:00Z",
+   "team": "WPG",
+   "what": "goalie",
+   "value": "Stuart Skinner",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1084
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893017",
+   "start_utc": "2026-12-29T01:00Z",
+   "team": "SJ",
+   "what": "goalie",
+   "value": "Alex Nedeljkovic",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1084
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893018",
+   "start_utc": "2026-12-29T02:30Z",
+   "team": "VAN",
+   "what": "goalie",
+   "value": "Leevi Merilainen",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1174
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893018",
+   "start_utc": "2026-12-29T02:30Z",
+   "team": "LA",
+   "what": "goalie",
+   "value": "Anton Forsberg",
+   "first_seen_utc": "2026-12-28T06:56:16Z",
+   "mins_before_start": 1174
+  }
+ ]
+}
