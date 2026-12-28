@@ -541,7 +541,9 @@ def _merge(a: dict, b: dict) -> dict:
 
 def season_totals(out_dir: Path, season, prefix: str = "nfl_", now=None) -> dict:
     now = now or dt.datetime.now(dt.timezone.utc)
-    tot = summarize([])
+    # THE SEASON IS WEEKS 1-18 (2026-12-28). A playoff week (19-22) is listed in `weeks` like any other, and summed only in `postseason`, so the
+    # season's own record does not change when the playoffs start. The key is there only once a playoff week is graded.
+    tot, post = summarize([]), None
     weeks, rules = [], []
     for f in sorted(glob.glob(str(Path(out_dir) / f"{prefix}game_calls_graded_{season}_w*.json"))):
         try:
@@ -551,10 +553,13 @@ def season_totals(out_dir: Path, season, prefix: str = "nfl_", now=None) -> dict
         s = d.get("summary") or summarize(d.get("games") or [])
         rules.append(d.get("rule"))
         weeks.append({"week": d.get("week"), **{k: s[k] for k in ("games", "calls", "hits", "voids", "top", "second")}})
-        tot = _merge(tot, s)
+        if int(d.get("week") or 0) > 18:
+            post = _merge(post or summarize([]), s)
+        else:
+            tot = _merge(tot, s)
     return {"season": season, "updated_at": now.isoformat(), "rule": newest_rule(rules), "market": MARKET,
             "note": "n excludes voids; second = the TD call on the other side, top-third floor",
-            **tot, "weeks": weeks}
+            **tot, "weeks": weeks, **({"postseason": post} if post else {})}
 
 
 def run_grading(out_dir: Path, season: int, week: int, lines: dict,

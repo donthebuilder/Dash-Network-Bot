@@ -268,7 +268,25 @@ def test_an_earlier_week_is_unchanged():
     print("ok  an earlier week is byte for byte unchanged")
 
 
+def test_a_playoff_week_reads_the_playoff_list():
+    """TEST data. ESPN keeps the playoffs on their own list with its own week count: "regular season, week 19" holds no games."""
+    real, asked = fs.nfl_espn.fetch, []
+    lists = {(2, 18): [{"game_id": "t-18", "week": 18, "home": "AAA", "away": "BBB", "state": "pre"}],
+             (3, 1): [{"game_id": "t-19", "week": 19, "home": "AAA", "away": "BBB", "state": "pre"}, {"game_id": "t-x", "home": "TBD", "away": "TBD", "state": "pre"}]}
+    fs.nfl_espn.fetch = lambda seasontype, week, year: asked.append((seasontype, week)) or lists.get((seasontype, week), [])
+    try:
+        out = {w: fs.build({"season": 2026, "week": w, "players": []}, 2026, w) for w in (18, 19)}
+    finally:
+        fs.nfl_espn.fetch = real
+    check(asked == [(2, 18), (3, 1)], asked)
+    check([g["game_id"] for g in out[18]["games"]] == ["t-18"], out[18]["games"])
+    check([(g["game_id"], g["week"]) for g in out[19]["games"]] == [("t-19", 19)], ("the wild card game, and none with no clubs", out[19]["games"]))
+    check(out[19]["week"] == 19, out[19]["week"])
+    print("ok  a playoff week reads ESPN's playoff list")
+
+
 if __name__ == "__main__":
+    test_a_playoff_week_reads_the_playoff_list()
     main()
     test_week_file()
     test_two_point_pass_credits_passer_and_receiver()

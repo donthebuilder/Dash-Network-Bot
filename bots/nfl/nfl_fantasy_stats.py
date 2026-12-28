@@ -410,7 +410,10 @@ def build(week_json: dict, year: int, week_override: int | None = None,
     xw = {**(extra_xw or {}), **xw}
     week = week_override or nfl_espn.current_week(year) or slate_week
     season = year or slate_season
-    games = nfl_espn.fetch(seasontype=2, week=week, year=season)
+    # The playoffs are another list on ESPN with its own count (2026-12-28): asked for "regular season, week 19" it answers no games, and
+    # the box scores stopped at Week 18. slice_for maps our 19-22 onto it; a game whose clubs are not known yet is not a game to score.
+    seasontype, espn_week = nfl_espn.slice_for(week)
+    games = nfl_espn.named_games(nfl_espn.fetch(seasontype=seasontype, week=espn_week, year=season))
     print(f"  season {season} week {week}: {len(games)} game(s) on ESPN, {len(xw)} slate ids to join")
     # the roster only fills gaps: a man the slate already has an id for keeps it, and a week before the start is untouched
     known = set(xw.values())
@@ -521,7 +524,7 @@ def write_week_file(out: Path, payload: dict, published: dict | None) -> dict:
 
 def main() -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--season", type=int, default=dt.date.today().year)
+    ap.add_argument("--season", type=int, default=nfl_espn.season_of())
     ap.add_argument("--week", type=int, default=None)
     ap.add_argument("--out", default="public/data/current")
     ap.add_argument("--slate", default=None, help="local nfl_week.json instead of the data branch")

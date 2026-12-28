@@ -89,7 +89,7 @@ def grade(season, week, out_dir):
     stat_rows = {r["player_id"]: dict(r) for r in st.iter_rows(named=True)}
     try:                                         # longest reception per player from play-by-play (the weekly stats do not carry it)
         import nfl_features as F
-        p = F._pbp(season).filter((pl.col("season_type") == "REG") & (pl.col("week") == week) & (pl.col("complete_pass") == 1) & pl.col("receiver_player_id").is_not_null())
+        p = F._pbp(season).filter((pl.col("week") == week) & (pl.col("complete_pass") == 1) & pl.col("receiver_player_id").is_not_null())
         for r in p.group_by("receiver_player_id").agg(pl.col("yards_gained").max().alias("m")).iter_rows(named=True):
             if r["receiver_player_id"] in stat_rows:
                 stat_rows[r["receiver_player_id"]]["longest_rec"] = r["m"]

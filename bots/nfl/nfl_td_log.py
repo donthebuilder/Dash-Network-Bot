@@ -185,10 +185,17 @@ def stat_line_proof(stats, games: list[dict]) -> set:
     return out
 
 
+# THE PLAYOFFS ARE IN THE LOG (2026-12-28), under the season they end and their own weeks, 19-22 (wild card, divisional, conference, Super Bowl), as
+# nflverse numbers them. `week` is the marker: a season rate is weeks 1-18, and a reader that wants the playoffs asks for 19 and up. Until then all four
+# reads kept "REG" only, so no playoff game was ever graded here. The schedule and the snap counts name the round, the other two say POST.
+GAME_TYPES = ("REG", "WC", "DIV", "CON", "SB")
+SEASON_TYPES = ("REG", "POST")
+
+
 def nflverse(season: int):
     import nflreadpy as nfl
     import polars as pl
-    sch = nfl.load_schedules().filter((pl.col("season") == season) & (pl.col("game_type") == "REG"))
+    sch = nfl.load_schedules().filter((pl.col("season") == season) & pl.col("game_type").is_in(GAME_TYPES))
     games = []
     for r in sch.iter_rows(named=True):
         if not r["gameday"] or not r["gametime"]:
@@ -196,12 +203,12 @@ def nflverse(season: int):
         ko = dt.datetime.strptime(f"{r['gameday']} {r['gametime']}", "%Y-%m-%d %H:%M").replace(tzinfo=ET).astimezone(dt.timezone.utc)
         games.append({"game_id": r["game_id"], "week": int(r["week"]), "date": r["gameday"], "kick": ko,
                       "home": FIX_TEAM.get(r["home_team"], r["home_team"]), "away": FIX_TEAM.get(r["away_team"], r["away_team"])})
-    pbp = nfl.load_pbp([season]).filter(pl.col("season_type") == "REG")
+    pbp = nfl.load_pbp([season]).filter(pl.col("season_type").is_in(SEASON_TYPES))
     final = set(pbp.get_column("game_id").unique().to_list())
     tds, run_catch = count_tds(pbp)
     link = {r["pfr_id"]: r["gsis_id"] for r in nfl.load_players().select(["pfr_id", "gsis_id"]).iter_rows(named=True) if r["pfr_id"] and r["gsis_id"]}
-    on_field, snapped, unlinked = snap_proof(nfl.load_snap_counts([season]).filter(pl.col("game_type") == "REG"), link)
-    lines = stat_line_proof(nfl.load_player_stats([season], summary_level="week").filter(pl.col("season_type") == "REG"), games)
+    on_field, snapped, unlinked = snap_proof(nfl.load_snap_counts([season]).filter(pl.col("game_type").is_in(GAME_TYPES)), link)
+    lines = stat_line_proof(nfl.load_player_stats([season], summary_level="week").filter(pl.col("season_type").is_in(SEASON_TYPES)), games)
     played = on_field | in_a_play(pbp) | lines
     return games, final, tds, played, {"snapped": snapped, "run_catch": run_catch, "unlinked": unlinked}
 
@@ -348,7 +355,9 @@ def main() -> int:
     if check["disagree"]:
         print("REFUSING to write: the grade disagrees with the bot's graded calls", file=sys.stderr)
         return 1
-    if a.out:
+    if a.out and not rows:
+        print(f"no rows this run -- {a.out} is NOT written, so the published log stays")   # an empty file would replace the season's
+    elif a.out:
         with open(a.out, "w") as f:
             for r in rows:
                 f.write(json.dumps(r) + "\n")

@@ -59,6 +59,7 @@ def no_network(monkeypatch):
         raise ConnectionError("TEST: no play-by-play")
     monkeypatch.setattr(GL, "_weekly", weekly)
     monkeypatch.setattr(GL, "_sched", lambda season: SCHED)
+    monkeypatch.setattr(GL, "_weekly_post", refuse)      # the playoff half of the same download (2026-12-28)
     monkeypatch.setattr(nfl_features, "usage", refuse)
 
 
