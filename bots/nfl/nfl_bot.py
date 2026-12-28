@@ -668,6 +668,21 @@ def _regular_season_is_near(season: int, today: dt.date | None = None) -> bool:
     return (first - today).days <= LEAD_DAYS
 
 
+class NoSlateYet(Exception):
+    """The week is on the schedule and its clubs are not known yet: there is nothing to price."""
+
+
+def say_slate(state: str, why: str) -> None:
+    """Say whether this run priced a slate: 'built', 'none' (nothing to price: the published slate stays, the grades still go out) or
+    'unreadable' (the schedule could not be read). nfl.yml reads it as steps.slate.outputs.slate; .github/scripts/verify_nfl_slate.py decides
+    on it what may be published."""
+    print(f"SLATE: {state} -- {why}")
+    path = os.environ.get("GITHUB_OUTPUT")
+    if path:
+        with open(path, "a", encoding="utf-8") as fh:
+            fh.write(f"slate={state}\n")
+
+
 def build_payload(mode: str, season: int, week: int | None, out_dir: Path, prefix: str = "") -> dict:
     now = dt.datetime.now(PHX)
     bye_tbl = pl.DataFrame()   # week mode only; preseason has no bye weeks
@@ -720,6 +735,12 @@ def build_payload(mode: str, season: int, week: int | None, out_dir: Path, prefi
                 f"ESPN returned no games for season {season} week {week} "
                 f"(seasontype={st}, week={ew}) -- refusing to publish a slate with games: []"
             )
+        # A GAME BETWEEN NOBODY AND NOBODY IS NOT A GAME (2026-12-28). ESPN lists a playoff round as "TBD at TBD" until its clubs are known.
+        listed, games = len(games), nfl_espn.named_games(games)
+        if not games:
+            raise NoSlateYet(f"ESPN has {listed} game(s) for {nfl_espn.week_label(week)} and no clubs in them yet")
+        if len(games) < listed:
+            print(f"  {listed - len(games)} game(s) left out: the clubs are not known yet")
         # REST DAYS (2026-08-28, B7; SOURCE FIXED 2026-09-11, item 22).
         # Unlike the preseason branch, `games` above is scoped to ONE week —
         # a team's prior game lives in an earlier week, so this needs its
@@ -784,7 +805,7 @@ def build_payload(mode: str, season: int, week: int | None, out_dir: Path, prefi
         # mode has it from the schedule on day one -- so this stays true even
         # in the week where every player feature is still last year's carryover.
         context_ok = True
-        label = f"Week {week}"
+        label = nfl_espn.week_label(week)
 
     # SPLITS. Same season the form comes from, so a row's splits and its
     # baseline are describing the same football rather than two different years.
@@ -1576,7 +1597,7 @@ def main() -> int:
         # week of a board describing games already played. The schedule rolls
         # it when the last game is actually over. ESPN stays the fallback.
         if not a.week:
-            a.week = schedule_weeks(a.season)[0]
+            a.week, _started = schedule_weeks(a.season)
             # NOTHING LEFT TO PRICE. Past the Super Bowl there is no next week,
             # and the honest thing is to stop rather than rebuild a finished one.
             # This is what used to go wrong: schedule_weeks said nothing, ESPN's
@@ -1584,12 +1605,21 @@ def main() -> int:
             # calendar fallback is clamped to 18, and the bot spent six weeks
             # republishing week 18 and re-grading it about twelve times a week.
             # The last card and the final grades stay where they are.
+            # The same state comes twice before that (2026-12-28): after Week 18, and after a round, until the next one is on the schedule.
+            # There may be results to grade in this very run, so it is said, not swallowed: see say_slate().
             if not a.week and _regular_season_is_near(a.season):
-                print(f"the {a.season} season is over — nothing left to price, "
-                      f"leaving the published card and grades as they stand")
+                if _started:
+                    say_slate("none", f"no slate to price: every listed game of {a.season} is over (the last is {nfl_espn.week_label(_started)}). "
+                                      f"The published slate stays as it is; this run only grades")
+                else:
+                    say_slate("unreadable", f"the {a.season} schedule could not be read, so there is no telling which week to price")
                 return 0
         a.week = nfl_espn.resolve_week(a.season, a.week)
-    payload = build_payload(a.mode, a.season, a.week, out, a.prefix)
+    try:
+        payload = build_payload(a.mode, a.season, a.week, out, a.prefix)
+    except NoSlateYet as exc:      # raised before anything is written
+        say_slate("none", f"no slate to price: {exc}. The published slate stays as it is; this run only grades")
+        return 0
 
     # MODEL FOUNDATION (2026-08-24). One run identity per execution, and a
     # durable per-run prediction log -- see build_nfl_run_meta() /
@@ -1829,8 +1859,7 @@ def main() -> int:
     except Exception as exc:
         print(f"game logs unavailable ({type(exc).__name__}: {exc})")
         logs = {}
-    (out / f"{a.prefix}logs.json").write_text(json.dumps({
-        "bars": nfl_gamelog.MARKET_VALUE, "logs": logs}, separators=(",", ":")))
+    nfl_gamelog.write(logs, out, a.prefix)
 
     # EVERY CLUB'S TOUCHDOWNS, GAME BY GAME (nfl_team_td_games.py): the same weekly stats the logs were just built from, added up before the slate
     # and 3-game cuts. Counts only, no download. This week's build only, like the field files; a failure costs the slate nothing.
@@ -2035,6 +2064,7 @@ def main() -> int:
             print(f"  {fp.name:22} {fp.stat().st_size/1024:7.0f} KB")
     print(f"{payload['counts']['players']} players, {payload['counts']['games']} games, "
           f"stats from {stat_season}")
+    say_slate("built", f"{payload['label']}, {payload['counts']['games']} games")
     return 0
 
 

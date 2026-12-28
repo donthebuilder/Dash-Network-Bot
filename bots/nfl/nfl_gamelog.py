@@ -17,6 +17,8 @@ log rather than a precomputed percentage.
 """
 from __future__ import annotations
 import functools
+import json
+from pathlib import Path
 
 import nflreadpy as nfl
 import polars as pl
@@ -55,8 +57,22 @@ def _sched(season: int) -> pl.DataFrame:
     return nfl.load_schedules(seasons=[season]).filter(pl.col("game_type") == "REG")
 
 
-def game_context(season: int) -> dict:
-    """{(week, team): per-game facts}, from the nflverse schedule.
+# THE PLAYOFFS, KEPT APART (2026-12-28). A man's playoff games go out in their own list, `post`, beside `log`: the same row shape, `w` 19-22
+# (wild card, divisional, conference, Super Bowl). `log` and `rates` stay regular season only, so a season total, a hit rate, "games since his last
+# touchdown" and every input read off `log` are exactly what they were; whoever wants the playoffs reads `post` on purpose. Absent = he has none.
+@functools.lru_cache(maxsize=6)
+def _sched_post(season: int) -> pl.DataFrame:
+    return nfl.load_schedules(seasons=[season]).filter(pl.col("game_type").is_in(["WC", "DIV", "CON", "SB"]))
+
+
+@functools.lru_cache(maxsize=6)
+def _weekly_post(season: int) -> pl.DataFrame:
+    return (nfl.load_player_stats(seasons=[season], summary_level="week")
+              .filter(pl.col("season_type") == "POST"))
+
+
+def game_context(season: int, sched=None) -> dict:
+    """{(week, team): per-game facts}, from the nflverse schedule (`sched`: which half of it, _sched or _sched_post).
 
     Each fact comes straight from a schedule column (verified present in
     nflreadpy 0.1.5: gameday, weekday, location, home/away_score, home/away_rest,
@@ -71,7 +87,7 @@ def game_context(season: int) -> dict:
       rs  rest days before the game (schedule home_rest / away_rest)
     """
     try:
-        sc = _sched(season)
+        sc = (sched or _sched)(season)
     except Exception:
         return {}
     out: dict = {}
@@ -108,8 +124,8 @@ def _weekly(season: int) -> pl.DataFrame:
               .filter(pl.col("season_type") == "REG"))
 
 
-def _shape(season: int) -> pl.DataFrame:
-    d = _weekly(season)
+def _shape(season: int, weekly=None) -> pl.DataFrame:
+    d = (weekly or _weekly)(season)
     cols = ["receiving_tds", "rushing_tds", "receiving_yards", "receptions",
             "rushing_yards", "carries", "passing_yards", "fg_made", "pat_made", "targets",
             *LOG_ONLY.values()]
@@ -142,8 +158,42 @@ def _shape(season: int) -> pl.DataFrame:
     ])
 
 
+def _log_rows(rows: list[dict], ctx: dict) -> list[dict]:
+    """His games as published, one row a game, in the order given."""
+    return [{
+        "s": int(r["season"]), "w": int(r["week"]),
+        "opp": r["opponent_team"], "tm": r["team"],
+        # ADDITIVE (2026-10-06): date / home-away / weekday / roof / surface /
+        # result / rest, from the schedule. Old keys above are unchanged.
+        **ctx.get(int(r["season"]), {}).get((int(r["week"]), r["team"]), {}),
+        **{MARKET_VALUE[m][0]: round(float(r[MARKET_VALUE[m][0]] or 0), 1)
+           for m in MARKET_VALUE},
+        # ADDITIVE (2026-10-20): log-only fields (LOG_ONLY), same rounding
+        **{dst: round(float(r[dst] or 0), 1) for dst in LOG_ONLY},
+        # ADDITIVE (2026-12-20): red-zone targets / carries, only when the play-by-play was read for that season
+        **{dst: int(r[dst] or 0) for dst in PBP_ONLY if dst in r},
+    } for r in rows]
+
+
+def playoff_logs(season: int) -> dict:
+    """{player_id: [his playoff games of `season`, oldest first]}, or {} when there are none or they cannot be read. The newest season only: an
+    earlier one would be weight in a file every phone downloads, for games no page asks for."""
+    try:
+        if _weekly_post(season).is_empty():
+            return {}
+        rows = _shape(season, _weekly_post).sort(["player_id", "week"]).to_dicts()
+        ctx = {season: game_context(season, _sched_post)}
+    except Exception as exc:
+        print(f"  game logs: no {season} playoffs ({type(exc).__name__}: {exc})")
+        return {}
+    out: dict = {}
+    for r in rows:
+        out.setdefault(r["player_id"], []).extend(_log_rows([r], ctx))
+    return out
+
+
 def build(seasons: list[int], min_games: int = 3) -> dict:
-    """{player_id: {"log": [...], "rates": {market: {window: [hits, n]}}}}"""
+    """{player_id: {"log": [...], "rates": {market: {window: [hits, n]}}, "post": [playoff games, only when he has one]}}"""
     frames = []
     for s in seasons:
         try:
@@ -154,6 +204,7 @@ def build(seasons: list[int], min_games: int = 3) -> dict:
         return {}
     d = pl.concat(frames).sort(["player_id", "season", "week"])
     ctx = {s_: game_context(s_) for s_ in seasons}
+    post = playoff_logs(max(seasons))
 
     out: dict = {}
     for pid, grp in d.group_by("player_id", maintain_order=True):
@@ -162,19 +213,7 @@ def build(seasons: list[int], min_games: int = 3) -> dict:
         if len(rows) < min_games:
             continue
 
-        log = [{
-            "s": int(r["season"]), "w": int(r["week"]),
-            "opp": r["opponent_team"], "tm": r["team"],
-            # ADDITIVE (2026-10-06): date / home-away / weekday / roof / surface /
-            # result / rest, from the schedule. Old keys above are unchanged.
-            **ctx.get(int(r["season"]), {}).get((int(r["week"]), r["team"]), {}),
-            **{MARKET_VALUE[m][0]: round(float(r[MARKET_VALUE[m][0]] or 0), 1)
-               for m in MARKET_VALUE},
-            # ADDITIVE (2026-10-20): log-only fields (LOG_ONLY), same rounding
-            **{dst: round(float(r[dst] or 0), 1) for dst in LOG_ONLY},
-            # ADDITIVE (2026-12-20): red-zone targets / carries, only when the play-by-play was read for that season
-            **{dst: int(r[dst] or 0) for dst in PBP_ONLY if dst in r},
-        } for r in rows]
+        log = _log_rows(rows, ctx)
 
         rates: dict = {}
         for m, (col, bar) in MARKET_VALUE.items():
@@ -193,12 +232,21 @@ def build(seasons: list[int], min_games: int = 3) -> dict:
                     block[str(s)] = [sum(1 for v in sv if v >= bar), len(sv)]
             rates[m] = block
 
-        out[pid] = {"log": log, "rates": rates}
+        out[pid] = {"log": log, "rates": rates, **({"post": post[pid]} if post.get(pid) else {})}
     return out
 
 
+def write(logs: dict, out_dir: Path, prefix: str) -> Path | None:
+    """{prefix}logs.json, or nothing at all when there are none: a failed read is not "nobody has played", and the published file stays (2026-12-28)."""
+    if not logs:
+        print(f"  {prefix}logs.json NOT written: no game logs this run, the published file stays")
+        return None
+    path = Path(out_dir) / f"{prefix}logs.json"
+    path.write_text(json.dumps({"bars": MARKET_VALUE, "logs": logs}, separators=(",", ":")))
+    return path
+
+
 if __name__ == "__main__":
-    import json
     g = build([2024, 2025])
     print(f"{len(g)} players with logs")
     wk = nfl.load_player_stats(seasons=[2025], summary_level="week")

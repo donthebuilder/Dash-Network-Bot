@@ -51,9 +51,12 @@ on:
     # the published nfl_week.json kicks off within the next 125 min; every
     # other slot ends in seconds without building. Covered: TNF, Thanksgiving
     # Thu, Sun London 9:30am ET / 1pm / 4pm / SNF, MNF (incl. a 7pm double).
-    # Not covered yet: Saturday games (late season), Black Friday, Christmas.
+    # Saturday games (late December and January, playoffs included) from 2026-12-28: 1pm to 8:15pm ET, two months of the year only.
+    # Not covered yet: Black Friday, Christmas.
     - cron: "8,23,38,53 14-23 * * 4"   # Thu: Thanksgiving + TNF windows
     - cron: "8,23,38,53 0-1 * * 5"     # Thu night ET (TNF in EST)
+    - cron: "8,23,38,53 16-23 * 12,1 6" # Sat: late season and playoffs, 1pm ET on
+    - cron: "8,23,38,53 0-1 * 12,1 0"  # Sat night ET (8pm / 8:15pm kickoff)
     - cron: "8,23,38,53 11-23 * * 0"   # Sun: London, 1pm, 4pm, SNF run-up
     - cron: "8,23,38,53 0-1 * * 1"     # Sun night ET (SNF kickoff, EST)
     - cron: "8,23,38,53 21-23 * * 1"   # Mon: MNF run-up
@@ -237,7 +240,10 @@ jobs:
           fi
           echo "NFL_GAME_CALLS_RESTORED=$ok" >> "$GITHUB_ENV"
 
+      # NO SLATE IS NOT A FAILURE (2026-12-28). With no game left to price the build stops and says slate=none (nfl_bot.py say_slate): the steps that
+      # need a slate are skipped, grading runs as usual, and the verify step below lets the grades out over the slate already published.
       - name: Build slate
+        id: slate
         working-directory: bots/nfl
         run: |
           set -euo pipefail
@@ -267,7 +273,7 @@ jobs:
       # real slate a publish.
       - name: Build next week
         continue-on-error: true
-        if: steps.mode.outputs.mode == 'week'
+        if: steps.mode.outputs.mode == 'week' && steps.slate.outputs.slate == 'built'
         working-directory: bots/nfl
         run: |
           set -euo pipefail
@@ -299,7 +305,9 @@ jobs:
       # provider is ported here (see nfl_odds_fetch.py's module docstring for
       # why); ODDS_PROVIDER_ORDER / ODDSAPI_IO_BOOKMAKERS are MLB's multi-
       # provider knobs and don't apply to this script, so they're not passed.
+      # Skipped with no slate: prices joined to nobody would replace the published ones.
       - name: Fetch NFL odds
+        if: steps.slate.outputs.slate == 'built'
         continue-on-error: true
         working-directory: bots/nfl
         env:
@@ -498,20 +506,9 @@ jobs:
       # A failed build must not publish an empty slate over a good one. The
       # site's fetch validates `players.length > 0` before accepting a payload,
       # but the cheaper place to stop it is here, before it ever ships.
+      # What may go out with and without a slate: .github/scripts/verify_nfl_slate.py (tests/test_nfl_no_slate_publish.py).
       - name: Verify payload
-        run: |
-          set -euo pipefail
-          python - <<'EOF'
-          import json, sys, pathlib
-          p = pathlib.Path("public/data/current/nfl_week.json")
-          if not p.exists():
-              sys.exit("nfl_week.json was never written")
-          d = json.loads(p.read_text())
-          n, g = len(d.get("players", [])), len(d.get("games", []))
-          print(f"{n} players, {g} games, mode={d.get('mode')}")
-          if n == 0:
-              sys.exit("refusing to publish: zero players")
-          EOF
+        run: python .github/scripts/verify_nfl_slate.py --dir public/data/current --slate "${{ steps.slate.outputs.slate }}"
 
       - name: Publish to data branch
         env:

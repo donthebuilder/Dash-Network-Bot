@@ -110,6 +110,15 @@ def _condition_text(wx):
     return None
 
 
+# A playoff game whose clubs are not known yet is on ESPN's list as "TBD" at "TBD" (read 2026-12-28: all six wild card games).
+UNNAMED = {"", "TBD", "TBA"}
+
+
+def named_games(games: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """The games whose two clubs are both known. A game with no clubs has nothing to price, lock or score."""
+    return [g for g in games if not ({str(g.get("home") or "").upper(), str(g.get("away") or "").upper()} & UNNAMED)]
+
+
 def fetch(seasontype: int = 1, week: int | None = None,
           year: int | None = None) -> list[dict[str, Any]]:
     """Games for a scoreboard slice. Returns [] on any failure, never raises."""
@@ -149,8 +158,12 @@ def fetch(seasontype: int = 1, week: int | None = None,
                 "indoors": bool(comp.get("venue", {}).get("indoor")),
                 "neutral_site": bool(comp.get("neutralSite")),   # not the home club's own field (nfl_weather.py)
                 "venue_country": (comp.get("venue", {}).get("address") or {}).get("country"),
-                "week": (payload.get("week") or {}).get("number"),
+                # OUR week number, never ESPN's (2026-12-28). ESPN restarts its count at 1 for the playoffs, so a wild card game
+                # went out as `week: 1` of the season it ends. See nflverse_week().
+                "week": nflverse_week(seasontype, (payload.get("week") or {}).get("number")),
                 "season_type": seasontype,
+                # ESPN has no kickoff time yet and `kickoff` is its stand-in, midnight Eastern: print "time TBD", never the clock.
+                "time_tbd": comp.get("timeValid") is False,
                 "source": "espn",
             }
             # WEATHER (2026-08-28, B7). ESPN already ships this on the event
@@ -390,10 +403,17 @@ def current_week(year: int | None = None) -> int | None:
 SEASON_OPEN = {2026: dt.date(2026, 9, 9)}
 
 
+def season_of(day: dt.date | None = None) -> int:
+    """The football season a date belongs to: January and February are still last year's."""
+    day = day or dt.date.today()
+    return day.year if day.month >= 3 else day.year - 1
+
+
 def week_from_date(year: int, today: dt.date | None = None) -> int:
+    """1-22. This stopped at 18, so in the playoffs the fallback named a finished week. The week off before the Super Bowl counts as 22."""
     today = today or dt.date.today()
     start = SEASON_OPEN.get(year, dt.date(year, 9, 8))
-    return max(1, min(18, (today - start).days // 7 + 1))
+    return max(1, min(22, (today - start).days // 7 + 1))
 
 
 # Mirrors lib/nfl/resultsArchive.js's own PRE_WEEKS=4 constant -- the site
@@ -438,6 +458,19 @@ def preseason_week_from_date(year: int, today: dt.date | None = None) -> int:
 # under seasontype=3 and restarts the count, with 4 reserved for the Pro Bowl.
 # One dict, in the module that talks to ESPN, so nothing else has to know.
 POST_WEEKS = {19: 1, 20: 2, 21: 3, 22: 5}
+ROUNDS = {19: "Wild Card", 20: "Divisional Round", 21: "Conference Championships", 22: "Super Bowl"}
+
+
+def nflverse_week(seasontype: int, number: int | None) -> int | None:
+    """slice_for() the other way: ESPN's week number as ours. The Pro Bowl (postseason week 4) is no week of ours: None."""
+    if seasontype != 3:
+        return number
+    return next((ours for ours, espn in POST_WEEKS.items() if espn == number), None)
+
+
+def week_label(week: int | None) -> str:
+    """'Week 18', then the round's own name."""
+    return ROUNDS.get(week) or f"Week {week}"
 
 
 def slice_for(week: int | None) -> tuple[int, int | None]:
@@ -570,7 +603,7 @@ def box_score(game_id: str) -> list[dict[str, Any]]:
 
 def slate_for(date: dt.date, year: int | None = None) -> list[dict[str, Any]]:
     """Every game on a given calendar date, preseason or regular."""
-    year = year or date.year
+    year = year or season_of(date)
     games: list[dict[str, Any]] = []
     for st in (1, 2, 3):
         games.extend(fetch(seasontype=st, year=year))
