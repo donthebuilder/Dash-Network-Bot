@@ -1,4 +1,4 @@
-name: EV scan (EV-dingers process)
+name: EV scan (off; by hand only)
 
 # Scans for prices that beat the market, on GitHub's servers -- nothing runs on anyone's computer. Every checked prop is saved with its
 # verdict (bots/ev_process.py: book price vs Kalshi's order book, probit de-vig, thin quotes ignored), then graded the next morning
@@ -10,12 +10,16 @@ name: EV scan (EV-dingers process)
 # GitHub cron can skip or delay a run; a skipped scan is simply a night with no log, never a wrong number.
 
 on:
-  schedule:
-    - cron: '30 22 * * *'      # 6:30pm ET: NBA + NHL (7pm tips and puck drops) + MLB if in season
-    - cron: '30 16 * * 0'      # Sunday 12:30pm ET: NFL early window
-    - cron: '30 23 * * 4'      # Thursday 7:30pm ET: NFL
-    - cron: '30 23 * * 1'      # Monday 7:30pm ET: NFL
-    - cron: '0 10 * * *'       # 6am ET: grade yesterday
+  # 2026-12-29: SWITCHED OFF, BY HAND ONLY (Donovan: "turn these off if we are not actively using them"). Nothing reads its log: no script or workflow
+  # here outside bots/ev_log.py, and the site reads none of it; a price that beats the market never picks a play (his rule of 2026-12-13). It also spent
+  # the price feed's monthly credits (EV_MONTH_CAP). The saved scans on `bbe-history` stay, and so do bots/ev_process.py and bots/ev_log.py.
+  # To turn it back on: uncomment the `schedule:` line and the cron lines below, then python3 scripts/harness.py --write.
+  # schedule:
+  #   - cron: '30 22 * * *'      # 6:30pm ET: NBA + NHL (7pm tips and puck drops) + MLB if in season
+  #   - cron: '30 16 * * 0'      # Sunday 12:30pm ET: NFL early window
+  #   - cron: '30 23 * * 4'      # Thursday 7:30pm ET: NFL
+  #   - cron: '30 23 * * 1'      # Monday 7:30pm ET: NFL
+  #   - cron: '0 10 * * *'       # 6am ET: grade yesterday
   workflow_dispatch:
     inputs:
       sport:

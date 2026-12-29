@@ -2,13 +2,17 @@
 """nfl_team_sides.py -- what each club's OFFENSE does, and the same numbers for what its DEFENSE allows.
 
 Written by nfl_bot.py as the `team_sides` block of nfl_matchup_extra.json (public football facts; that file ships plain). It reads the play-by-play
-frame the build already holds (nfl_field._pbp) and the weekly player stats for positions (nfl_dvp._weekly), so it costs no extra download.
+frame the build already holds, the weekly player stats for positions (nfl_dvp._weekly) and this season's charting (the file
+nfl_tendencies.py reads), so it costs no extra download.
 
 ONE SUM, READ TWICE. Every play is added up once, into one row per (game, club with the ball, club defending). The offense is those rows read by the
 club with the ball; the defense is the same rows read by the club across from it. So the two sides cannot disagree.
 
 WINDOWS are each club's OWN last 10 / 5 / 3 games, not the last 10 / 5 / 3 weeks (a bye never shortens one). `g` is the games really in the window: a
 club with four games shows g = 4 under l5. Regular season only.
+
+THE PLAYOFFS, KEPT APART: once a playoff game is in, `playoffs` holds the same columns for those games alone (Weeks 19 to 22), one row a club, and no
+window above ever counts them. Absent = none played.
 
 WHAT COUNTS
   Two-point tries are never a carry, a target, a throw or a play. Their points do count for the drive.
@@ -26,6 +30,16 @@ WHAT COUNTS
             A long touchdown from outside the 20 is not a trip.
   rb / wr / te / qb / oth   carries, targets, catches, yards and touchdowns by the man's position (fullbacks are backs; oth = anyone else, and a
             man with no position). The five add up to the club's total.
+
+AGAINST THE BLITZ AND BY THE BOX (2026-12-29). Charted by hand and out a day or two after the game, so these run a little behind the rest:
+`counted_to` is the last week with charting, chart_g the games of the window that have it, and every count below is out of charted plays only.
+  blz / nob     dropbacks with five or more rushers / with four or fewer. A dropback is a throw, a sack or a scramble. blz_pct = blz of the two: for a
+                defense, how often it blitzes; for an offense, how often it is blitzed.
+  box8 / box7 / box6   runs with eight or more defenders in the box / seven / six or fewer. A scramble is not one: nobody called it. box8_pct = box8 of
+                the three. (nfl_tendencies.py files a scramble as a run, so its blitz and box rates sit within a point or two of these.)
+  *_n, *_yds, *_td, *_succ   plays, yards, touchdowns by the offense, and plays that raised its expected points (the play-by-play's `success`)
+  *_ypp, *_succ_pct          yards a play, success rate
+There is no "was he pressured" column: this season's charting does not carry one.
 """
 from __future__ import annotations
 
@@ -39,7 +53,10 @@ GROUP_OF = {"RB": "rb", "FB": "rb", "HB": "rb", "WR": "wr", "TE": "te", "QB": "q
 GAPS = ("end", "tackle", "guard")
 DIRECTIONS = ("left", "middle", "right")
 LONG_RUN, LONG_PASS, RED_ZONE = 10, 20, 20
+BLITZ, HEAVY_BOX, LIGHT_BOX, MOST = 5, 8, 6, 11             # over eleven men is a typing slip in the charting (2026 has two): not counted
+LOOKS = ("blz", "nob", "box8", "box7", "box6")
 KEY = ["game_id", "week", "posteam", "defteam"]
+NO_CHARTING = pl.DataFrame(schema={"game_id": pl.String, "play_id": pl.Float64, "rushers": pl.Int64, "box": pl.Int64})
 
 # rate -> (top, bottom, times). Worked out from the window's own sums, never an average of averages.
 RATES = {
@@ -47,6 +64,8 @@ RATES = {
     "ypr": ("recyd", "rec", 1), "yac_rec": ("yac", "rec", 1), "adot": ("air", "tgt", 1), "pass20_pct": ("pass20", "att", 100),
     "pass_rate": ("dropbacks", "plays", 100), "third_pct": ("third_conv", "third", 100),
     "pts_drive": ("pts", "drives", 1), "rz_td_pct": ("rz_trip_td", "rz_trips", 100),
+    "blz_pct": ("blz_n", "blz_of", 100), "box8_pct": ("box8_n", "box_of", 100),
+    **{f"{k}_ypp": (f"{k}_yds", f"{k}_n", 1) for k in LOOKS}, **{f"{k}_succ_pct": (f"{k}_succ", f"{k}_n", 100) for k in LOOKS},
 }
 COLUMNS = (
     ["g", "car", "ruyd", "ypc", "run10", "run10_pct", "rutd", "rz_car"]
@@ -56,6 +75,8 @@ COLUMNS = (
        "plays", "dropbacks", "pass_rate", "sacks", "ints",
        "third", "third_conv", "third_pct", "drives", "pts", "pts_drive", "rz_trips", "rz_trip_td", "rz_td_pct"]
     + [f"{g}_{s}" for g in GROUPS for s in ("car", "ruyd", "rutd", "tgt", "rec", "recyd", "rectd")]
+    + ["chart_g", "blz_of", "blz_pct", "box_of", "box8_pct"]
+    + [f"{k}_{s}" for k in LOOKS for s in ("n", "yds", "ypp", "succ", "succ_pct", "td")]
 )
 
 
@@ -123,21 +144,38 @@ def _drives(p: pl.DataFrame) -> pl.DataFrame:
         (pl.col("trip") & pl.col("td")).sum().cast(pl.Int64).alias("rz_trip_td"))
 
 
-def by_game(plays: pl.DataFrame, positions: dict[str, str]) -> pl.DataFrame:
+def _looks(p: pl.DataFrame, charting: pl.DataFrame) -> pl.DataFrame:
+    """The blitz and box counts per (game, offense, defense). A play with no charting, or a 0 (uncharted), is in none of them."""
+    snap = pl.col("play_type").is_in(["run", "pass"]) & ~_is("two_point_attempt")
+    drop = _is("qb_dropback")
+    d = p.filter(snap).with_columns(pl.col("play_id").cast(pl.Float64)).join(charting, on=["game_id", "play_id"], how="inner")
+    rush, box = pl.col("rushers"), pl.col("box")
+    passes, runs = drop & rush.is_between(1, MOST), ~drop & box.is_between(1, MOST)
+    when = {"blz": passes & (rush >= BLITZ), "nob": passes & (rush < BLITZ),
+            "box8": runs & (box >= HEAVY_BOX), "box7": runs & box.is_between(LIGHT_BOX + 1, HEAVY_BOX - 1), "box6": runs & (box <= LIGHT_BOX)}
+    out = {"chart_g": pl.len().clip(0, 1), "blz_of": passes.fill_null(False).sum(), "box_of": runs.fill_null(False).sum()}
+    for k, w in when.items():
+        w = w.fill_null(False)
+        out |= {f"{k}_n": w.sum(), f"{k}_yds": pl.when(w).then(pl.col("yards_gained").fill_null(0)).otherwise(0).sum(),
+                f"{k}_succ": (w & _is("success")).sum(), f"{k}_td": (w & _is("touchdown") & (pl.col("td_team") == pl.col("posteam"))).fill_null(False).sum()}
+    return d.group_by(KEY).agg([e.cast(pl.Int64).alias(k) for k, e in out.items()])
+
+
+def by_game(plays: pl.DataFrame, positions: dict[str, str], charting: pl.DataFrame, season_type: str = "REG") -> pl.DataFrame:
     """One row per (game, club with the ball, club defending): every count, no rates."""
-    p = plays.filter(pl.col("season_type") == "REG", pl.col("posteam").is_not_null(), pl.col("defteam").is_not_null())
+    p = plays.filter(pl.col("season_type") == season_type, pl.col("posteam").is_not_null(), pl.col("defteam").is_not_null())
     if p.is_empty():
         return pl.DataFrame()
-    d = _plays(p, positions).join(_drives(p), on=KEY, how="left")
-    return d.with_columns([pl.col(c).fill_null(0) for c in ("drives", "pts", "rz_trips", "rz_trip_td")])
+    d = _plays(p, positions).join(_drives(p), on=KEY, how="left").join(_looks(p, charting), on=KEY, how="left")
+    return d.with_columns(pl.col(pl.Int64).fill_null(0))
 
 
-def _side(games: pl.DataFrame, club: str) -> dict[str, dict[str, list]]:
+def _side(games: pl.DataFrame, club: str, windows: dict[str, int | None] = WINDOWS) -> dict[str, dict[str, list]]:
     """{club: {window: [one value per COLUMNS entry]}}, reading the game rows by `club` (posteam = offense, defteam = defense)."""
     sums = [c for c in games.columns if c not in KEY]
     out: dict[str, dict[str, list]] = {}
     for (team,), rows in games.sort(["week", "game_id"], descending=True).group_by([club], maintain_order=True):
-        for name, size in WINDOWS.items():
+        for name, size in windows.items():
             cut = rows if size is None else rows.head(size)
             cell: dict[str, Any] = {"g": cut.height, **cut.select(pl.col(sums).sum()).row(0, named=True)}
             for rate, (top, bottom, times) in RATES.items():
@@ -146,20 +184,45 @@ def _side(games: pl.DataFrame, club: str) -> dict[str, dict[str, list]]:
     return {t: out[t] for t in sorted(out)}
 
 
-def build_from(plays: pl.DataFrame, positions: dict[str, str], season: int) -> dict[str, Any]:
+def _charted_to(games: pl.DataFrame) -> int | None:
+    weeks = games.filter(pl.col("chart_g") > 0)["week"]
+    return int(weeks.max()) if len(weeks) else None
+
+
+def build_from(plays: pl.DataFrame, positions: dict[str, str], season: int, charting: pl.DataFrame = NO_CHARTING) -> dict[str, Any]:
     """The block, or {} when there is no regular-season play yet."""
-    games = by_game(plays, positions)
+    games = by_game(plays, positions, charting)
     if games.is_empty():
         return {}
-    return {"season": int(season), "through_week": int(games["week"].max()), "windows": list(WINDOWS), "columns": list(COLUMNS),
-            "offense": _side(games, "posteam"), "defense": _side(games, "defteam")}
+    block = {"season": int(season), "through_week": int(games["week"].max()), "counted_to": _charted_to(games), "windows": list(WINDOWS),
+             "columns": list(COLUMNS), "offense": _side(games, "posteam"), "defense": _side(games, "defteam")}
+    post = by_game(plays, positions, charting, "POST")
+    if not post.is_empty():
+        one = {side: {t: w["all"] for t, w in _side(post, club, {"all": None}).items()} for side, club in (("offense", "posteam"), ("defense", "defteam"))}
+        block["playoffs"] = {"through_week": int(post["week"].max()), "counted_to": _charted_to(post), **one}
+    return block
+
+
+def _charting(season: int) -> pl.DataFrame:
+    """Rushers and men in the box per play. None yet, or unreadable = no counts (chart_g 0, every rate empty), and the rest of the block still goes out."""
+    import nflreadpy as nfl
+    try:
+        f = nfl.load_ftn_charting(seasons=[season])
+    except Exception as exc:
+        print(f"  team sides: no {season} charting ({type(exc).__name__}: {exc})")
+        return NO_CHARTING
+    if f.is_empty():
+        return NO_CHARTING
+    return f.select(pl.col("nflverse_game_id").cast(pl.String).alias("game_id"), pl.col("nflverse_play_id").cast(pl.Float64).alias("play_id"),
+                    pl.col("n_pass_rushers").cast(pl.Int64, strict=False).alias("rushers"),
+                    pl.col("n_defense_box").cast(pl.Int64, strict=False).alias("box")).unique(subset=["game_id", "play_id"], keep="first")
 
 
 def build(season: int) -> dict[str, Any]:
+    import nflreadpy as nfl
     import nfl_dvp
-    import nfl_field
     men = nfl_dvp._weekly(season).sort("week").group_by("player_id", maintain_order=True).agg(pl.col("position").drop_nulls().last())
-    return build_from(nfl_field._pbp(season), dict(men.iter_rows()), season)
+    return build_from(nfl.load_pbp(seasons=[season]), dict(men.iter_rows()), season, _charting(season))
 
 
 def cell(block: dict[str, Any], side: str, club: str, window: str = "season") -> dict[str, Any]:

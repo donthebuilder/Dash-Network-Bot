@@ -1,0 +1,58 @@
+# ONE SEASON OF BASEBALL, PLAY BY PLAY (2026-12-29). By hand only: Retrosheet publishes a season once, in December, so there is no schedule and none
+# should be added. Downloads the season's public event files into the runner's scratch, writes tidy tables (bots/mlb_retrosheet.py says what is in each)
+# and saves them on `bbe-history` under public/data/current/retrosheet/<season>/, about 4 MB, with NOTICE.txt beside them.
+# THE CREDIT IS A CONDITION OF USE: a page that shows a number from these tables shows the words in NOTICE.txt.
+# The job saves nothing unless every final score and every club's home runs match MLB's own. Nothing reads the tables yet.
+name: Baseball play by play from Retrosheet (by hand)
+
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: "the season to load (its event files must be out: they come in December)"
+        required: true
+        default: "2026"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mlb-retrosheet
+  cancel-in-progress: false
+
+jobs:
+  load:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Download, parse, check against MLB, write the tables
+        env:
+          SEASON: ${{ inputs.season }}
+        run: |
+          set -euo pipefail
+          [[ "$SEASON" =~ ^[0-9]{4}$ ]] || { echo "bad season: $SEASON"; exit 1; }
+          python3 bots/mlb_retrosheet.py --season "$SEASON" --work "$RUNNER_TEMP/raw" --out "$RUNNER_TEMP/tables/$SEASON" | tee "$RUNNER_TEMP/check.txt"
+          { echo '```'; cat "$RUNNER_TEMP/check.txt"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save to the history branch
+        run: |
+          set -euo pipefail
+          git config --global user.name  "moonshot-bot"
+          git config --global user.email "bot@users.noreply.github.com"
+          git clone --quiet --depth 1 --filter=blob:none --sparse --branch bbe-history "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" _data
+          git -C _data sparse-checkout set public/data/current/retrosheet
+          mkdir -p _data/public/data/current/retrosheet
+          cp -R "$RUNNER_TEMP/tables/." _data/public/data/current/retrosheet/
+          cd _data
+          git add public/data/current/retrosheet
+          if git diff --cached --quiet; then echo "nothing changed"; exit 0; fi
+          git commit -qm "retrosheet tables $(date -u +%F)"
+          for j in 1 2 3 4 5; do
+            git pull -q --rebase origin bbe-history && git push -q origin HEAD:bbe-history && exit 0
+            sleep $((j * 5))
+          done
+          echo "could not push after 5 tries"; exit 1

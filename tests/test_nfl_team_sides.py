@@ -18,10 +18,12 @@ POSITIONS = {"TEST-RB": "RB", "TEST-FB": "FB", "TEST-WR": "WR", "TEST-TE": "TE",
 BLANK = {"play_type": None, "down": 1, "yardline_100": 60, "yards_gained": 0, "run_location": None, "run_gap": None, "air_yards": None,
          "yards_after_catch": None, "rush_attempt": 0, "pass_attempt": 0, "complete_pass": 0, "sack": 0, "interception": 0, "touchdown": 0,
          "rush_touchdown": 0, "pass_touchdown": 0, "td_team": None, "two_point_attempt": 0, "two_point_conv_result": None, "extra_point_result": None,
-         "field_goal_result": None, "third_down_converted": 0, "third_down_failed": 0, "rusher_player_id": None, "receiver_player_id": None}
+         "field_goal_result": None, "third_down_converted": 0, "third_down_failed": 0, "rusher_player_id": None, "receiver_player_id": None,
+         "qb_dropback": 0, "success": 0}
 TEXT = {"game_id", "season_type", "posteam", "defteam", "play_type", "run_location", "run_gap", "td_team", "two_point_conv_result",
         "extra_point_result", "field_goal_result", "rusher_player_id", "receiver_player_id"}
-SCHEMA = {k: pl.String if k in TEXT else pl.Float64 for k in ("game_id", "season_type", "week", "posteam", "defteam", "fixed_drive", *BLANK)}
+SCHEMA = {k: pl.String if k in TEXT else pl.Float64 for k in ("game_id", "season_type", "week", "posteam", "defteam", "fixed_drive", "play_id", *BLANK)}
+CHARTED = {"rushers", "box"}
 
 
 def run(yds, who="TEST-RB", **k):
@@ -55,12 +57,15 @@ XP = {"play_type": "extra_point", "down": None, "extra_point_result": "good"}
 def game(drives, week=1, season_type="REG"):
     """drives = [(club with the ball, club defending, [plays])]."""
     teams = "_".join(sorted({t for d in drives for t in d[:2]}))
-    return [{**BLANK, **p, "game_id": f"TEST_{week:02d}_{teams}", "season_type": season_type, "week": week, "posteam": off, "defteam": dfn, "fixed_drive": i}
-            for i, (off, dfn, plays) in enumerate(drives, 1) for p in plays]
+    return [{**BLANK, **p, "game_id": f"TEST_{week:02d}_{teams}", "season_type": season_type, "week": week, "posteam": off, "defteam": dfn, "fixed_drive": i,
+             "play_id": 100 * i + n} for i, (off, dfn, plays) in enumerate(drives, 1) for n, p in enumerate(plays)]
 
 
 def block(*games):
-    return TS.build_from(pl.DataFrame([r for g in games for r in g], schema=SCHEMA), POSITIONS, 2026)
+    rows = [r for g in games for r in g]
+    charting = [{"game_id": r["game_id"], "play_id": r["play_id"], "rushers": r.get("rushers"), "box": r.get("box")} for r in rows if CHARTED & set(r)]
+    return TS.build_from(pl.DataFrame([{k: r[k] for k in SCHEMA} for r in rows], schema=SCHEMA), POSITIONS, 2026,
+                         pl.DataFrame(charting, schema=TS.NO_CHARTING.schema))
 
 
 def offense(*games, club="A", window="season"):
@@ -157,6 +162,50 @@ def test_the_two_sides_agree():
             assert sum(TS.cell(b, "offense", t)[col] for t in "ABC") == sum(TS.cell(b, "defense", t)[col] for t in "ABC"), col
 
 
+def test_five_rushers_is_a_blitz_and_a_scramble_is_a_dropback():
+    drop = {"qb_dropback": 1}
+    c = offense(game([("A", "B", [
+        catch(12, rushers=5, box=6, success=1, **drop), sack(-6, rushers=6, box=6, **drop), run(9, "TEST-QB", rushers=5, box=5, success=1, **drop),
+        score(catch(30, rushers=4, box=6, success=1, **drop)), miss(rushers=3, box=6, **drop),
+        miss(rushers=0, box=0, **drop), miss(rushers=56, box=6, **drop), miss(**drop)])]))                   # uncharted, a slip, no charting at all
+    assert (c["blz_n"], c["blz_yds"], c["blz_ypp"], c["blz_succ"], c["blz_succ_pct"], c["blz_td"]) == (3, 15, 5.0, 2, 66.7, 0)
+    assert (c["nob_n"], c["nob_ypp"], c["nob_succ_pct"], c["nob_td"]) == (2, 15.0, 50.0, 1)
+    assert (c["blz_of"], c["blz_pct"], c["box_of"], c["dropbacks"]) == (5, 60.0, 0, 7)
+
+
+def test_the_box_is_split_three_ways_and_both_sides_read_it():
+    plays = [run(2, box=8), score(run(1, box=9, success=1)), run(5, box=7, success=1), run(11, box=6, success=1), run(3, box=0),
+             run(2, box=8, down=None, two_point_attempt=1)]
+    b = block(game([("A", "B", plays)]))
+    c = TS.cell(b, "offense", "A")
+    assert [c[f"{k}_n"] for k in ("box8", "box7", "box6")] == [2, 1, 1] and (c["box_of"], c["box8_pct"]) == (4, 50.0)
+    assert (c["box8_yds"], c["box8_ypp"], c["box8_td"], c["box8_succ_pct"], c["box6_ypp"]) == (3, 1.5, 1, 50.0, 11.0)
+    assert b["defense"]["B"] == b["offense"]["A"]
+
+
+def test_an_interception_run_back_is_not_the_offenses_touchdown():
+    c = offense(game([("A", "B", [miss(rushers=5, qb_dropback=1, interception=1, touchdown=1, td_team="B")])]))
+    assert (c["blz_n"], c["blz_td"]) == (1, 0)
+
+
+def test_charting_that_is_late_or_missing_is_said_and_never_a_zero_rate():
+    b = block(game([("A", "B", [run(4, box=8)])], week=1), game([("A", "B", [run(6)])], week=2))
+    c = TS.cell(b, "offense", "A")
+    assert (b["through_week"], b["counted_to"], c["g"], c["chart_g"], c["box8_n"]) == (2, 1, 2, 1, 1)
+    none = block(game([("A", "B", [run(4)])]))
+    c = TS.cell(none, "offense", "A")
+    assert none["counted_to"] is None and (c["chart_g"], c["blz_pct"], c["box8_pct"], c["box8_ypp"]) == (0, None, None, None) and c["car"] == 1
+
+
+def test_playoff_games_stand_in_their_own_block():
+    b = block(game([("A", "B", [run(4, box=8)])], week=18), game([("A", "C", [run(60, box=6)])], week=19, season_type="POST"))
+    assert TS.cell(b, "offense", "A")["ruyd"] == 4 and TS.cell(b, "offense", "A")["box6_n"] == 0 and (b["through_week"], b["counted_to"]) == (18, 18)
+    post = b["playoffs"]
+    a = dict(zip(b["columns"], post["offense"]["A"]))
+    assert (post["through_week"], post["counted_to"], a["g"], a["ruyd"], a["box6_n"]) == (19, 19, 1, 60, 1)
+    assert set(post["defense"]) == {"C"} and post["defense"]["C"] == post["offense"]["A"]
+
+
 def test_preseason_and_playoffs_are_left_out():
     real = game([("A", "B", [run(4)])], week=2)
     b = block(game([("A", "B", [run(50)])], season_type="PRE"), real, game([("A", "B", [run(60)])], week=19, season_type="POST"))
@@ -168,7 +217,7 @@ def test_no_rate_without_a_count_and_the_shape_is_plain_json():
     b = block(game([("A", "B", [run(4)])]))
     c = TS.cell(b, "offense", "A")
     assert c["ypr"] is None and c["third_pct"] is None and c["rz_td_pct"] is None       # nothing to divide by: never a 0
-    assert list(b) == ["season", "through_week", "windows", "columns", "offense", "defense"]
+    assert list(b) == ["season", "through_week", "counted_to", "windows", "columns", "offense", "defense"]
     assert all(len(row) == len(b["columns"]) for side in ("offense", "defense") for club in b[side].values() for row in club.values())
     assert json.loads(json.dumps(b)) == b
 
