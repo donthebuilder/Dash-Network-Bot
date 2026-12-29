@@ -121,7 +121,6 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | `ev-scan.yml` | live | data | the EV log: snapshot, grade, report |
 | `first-seen.yml` | live | data | when a lineup, goalie or starter was first seen |
 | `injury-snapshot.yml` | live | picks | injury snapshots, lineups, the numerology log |
-| `live-markets.yml` | live | data | live edges, to the history branch (the live price log is switched off: nothing reads it) |
 | `nfl-fantasy-stats.yml` | live | fantasy | FRANCHISE box-score lines during and after games |
 | `nfl.yml` | live | nfl | the NFL slate: roster, board, odds, lock, results, TD log, publish |
 | `odds-log.yml` | live | data | copies dated odds files to the history branch |
@@ -136,6 +135,7 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | `archive-health.yml` | off | mlb | leak scan and the due study on the archive |
 | `boards.yml` | off | nhl_nba | cross-sport boards the site never read (off since 2026-11-23) |
 | `hr-v3-shadow.yml` | off | mlb | the HR v3 shadow model: harvest, score, grade |
+| `live-markets.yml` | off | data | live edges and live prices from Kalshi (off: nothing reads them) |
 | `mlb-nightly-caches.yml` | off | mlb | pair history, companion, spray and context caches |
 | `mlb-tier-state.yml` | off | picks | the baseball tier state (needs MLB_TIER_PICKS=on to be read) |
 | `model-harness.yml` | off | nhl_nba | the private cross-sport model scoreboard |

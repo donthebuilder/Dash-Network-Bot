@@ -1,8 +1,14 @@
-name: Live markets (live edge; live price log off)
+name: Live markets (off; by hand only)
+
+# 2026-12-29: THE LIVE EDGE LOOP IS SWITCHED OFF TOO, so no scheduled run starts and nothing here polls Kalshi (Donovan: "turn these off if we are not
+# actively using them"). Nothing reads what it saved: no script, workflow or test in this repo opens live_edges/, the morning report only printed to the
+# run's own log, and the site reads neither. The files already saved on `bbe-history` stay, and so does bots/live_edge.py. A hand run (Run workflow)
+# still works: an evening one polls until the games end or 2:30 am ET, one started in the 12:00 UTC hour only settles and prints the report.
+# To turn it back on: uncomment the `schedule:` line and the cron lines below, then python3 scripts/harness.py --write.
 
 # 2026-12-25: THE LIVE PRICE LOG IS SWITCHED OFF: nothing reads it. PRICE_LOG below is "off", so no run (scheduled or hand-started) polls,
 # reports on or commits live_prices/. It saved every price change to `bbe-history` public/data/current/live_prices/ and wrote
-# live_price_report.json each morning. The files already saved stay, and so does bots/live_price_log.py. The live edge is unchanged.
+# live_price_report.json each morning. The files already saved stay, and so does bots/live_price_log.py. (The live edge kept running until 12-29, above.)
 # To turn it back on: set PRICE_LOG to "on".
 
 # ONE RUNNER (2026-11-09, L4). live-prices.yml and live-edge.yml polled through the same evening windows on two runners and were 94% of the
@@ -20,17 +26,17 @@ name: Live markets (live edge; live price log off)
 # games in progress). The live-prices loop keeps going to 2:30 am ET: after the last game it still records price changes on the next day's
 # markets, so stopping it early would drop real ticks.
 on:
-  schedule:
-    # SLOT GATE (2026-11-05): each ET slot is listed at its EDT and its EST hour; .github/scripts/slot_gate.py keeps the one that matches today's clock.
-    - cron: '30 22 * * *'
-    - cron: '30 23 * * *'
-    - cron: '0 4 * * *'
-    - cron: '0 5 * * *'
-    - cron: '15 15 * * 0'
-    - cron: '15 16 * * 0'
-    - cron: '45 20 * * 0'
-    - cron: '45 21 * * 0'
-    - cron: '20 12 * * *'
+  # schedule:
+  #   # SLOT GATE (2026-11-05): each ET slot is listed at its EDT and its EST hour; .github/scripts/slot_gate.py keeps the one that matches today's clock.
+  #   - cron: '30 22 * * *'
+  #   - cron: '30 23 * * *'
+  #   - cron: '0 4 * * *'
+  #   - cron: '0 5 * * *'
+  #   - cron: '15 15 * * 0'
+  #   - cron: '15 16 * * 0'
+  #   - cron: '45 20 * * 0'
+  #   - cron: '45 21 * * 0'
+  #   - cron: '20 12 * * *'
   workflow_dispatch:
     inputs:
       slot:
