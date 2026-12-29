@@ -26,6 +26,7 @@ WRITES = {   # workflow -> the folders (and files) it writes under public/data/c
     "ev-scan.yml": ["ev_log"],
     "my-picks.yml": ["shadow_log"],      # + my_picks_report.txt, a file directly in public/data/current (a cone includes its parent's files)
     "odds-log.yml": ["odds_log"],
+    "mlb-retrosheet.yml": ["retrosheet"],
     "shadow-mlb.yml": ["shadow_log"],
     "shadow-nba.yml": ["shadow_log"],
     "shadow-nfl.yml": ["shadow_log"],

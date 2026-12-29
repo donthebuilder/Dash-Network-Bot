@@ -38,7 +38,7 @@ Every test file lives in exactly one.
 
 | Area | What it is | Tests | Workflows |
 | --- | --- | --- | --- |
-| `mlb` | MLB (MOONSHOT): the board, the model, the lock, grading | 59 | 9 |
+| `mlb` | MLB (MOONSHOT): the board, the model, the lock, grading | 60 | 10 |
 | `nfl` | NFL (TUDDY): the week file, the pick card, the game calls, grading | 38 | 5 |
 | `fantasy` | FRANCHISE: the fantasy stats file | 1 | 1 |
 | `nhl_nba` | NHL and NBA: odds fetch and shadow logs | 5 | 6 |
@@ -53,7 +53,7 @@ Area key: `mlb`. The home run model and its lanes, the daily board, the pregame 
 
 Files of record: `bots/mlb_dashboard.py`, `bots/pick_lock.py`, `bots/model_registry.py`, `bots/make_slim.py`, `bots/live_results_tracker.py`, `docs/MODELS.md`.
 
-Tests (59): `backfill_bbe_history`, `bbe_pitch_capture`, `blank_profile`, `board_slots`, `capture_completeness`, `comeback_board`, `config_fingerprint`, `crushed_homer_label`, `due_study`, `eval_report`, `freeze_pregame_rows`, `hr_gate_label`, `hr_label_shadow`, `hr_pace_flag`, `hr_tiers`, `hr_v3_shadow`, `lineup_confirm_player_level`, `lock_uses_real_lineup`, `locked_feature_join`, `meatball_hand_split`, `missed_signals`, `mlb_hits_data`, `mlb_not_scored`, `mlb_park_bearings`, `mlb_prior_shrink`, `model_foundation`, `moneyball`, `moneyline_bot`, `pick_lock_failed_read`, `pick_lock_por_rows`, `pick_lock_pregame_record`, `pick_lock_slate_date`, `pick_lock_tickets`, `pick_map_alignment_and_bom`, `pinched_restore`, `pitch_match_term`, `pitch_usage_scaling`, `pitcher_bb9`, `pitcher_xhr_registration`, `playable_games`, `playoff_odds`, `precision_study`, `prediction_of_record`, `probable_pitcher_precedence`, `regrade_stale`, `running_game`, `savant_feeds`, `shadow_picks`, `shrinkage_and_coverage`, `situational_splits`, `slate_eval`, `snapshot_and_sb`, `spray_archive`, `spring_training`, `statcast_profile_cache`, `tracker_designation_join`, `tracker_grading_fixes`, `tracker_locked_holder`, `v3_signal_convergence`.
+Tests (60): `backfill_bbe_history`, `bbe_pitch_capture`, `blank_profile`, `board_slots`, `capture_completeness`, `comeback_board`, `config_fingerprint`, `crushed_homer_label`, `due_study`, `eval_report`, `freeze_pregame_rows`, `hr_gate_label`, `hr_label_shadow`, `hr_pace_flag`, `hr_tiers`, `hr_v3_shadow`, `lineup_confirm_player_level`, `lock_uses_real_lineup`, `locked_feature_join`, `meatball_hand_split`, `missed_signals`, `mlb_hits_data`, `mlb_not_scored`, `mlb_park_bearings`, `mlb_prior_shrink`, `mlb_retrosheet`, `model_foundation`, `moneyball`, `moneyline_bot`, `pick_lock_failed_read`, `pick_lock_por_rows`, `pick_lock_pregame_record`, `pick_lock_slate_date`, `pick_lock_tickets`, `pick_map_alignment_and_bom`, `pinched_restore`, `pitch_match_term`, `pitch_usage_scaling`, `pitcher_bb9`, `pitcher_xhr_registration`, `playable_games`, `playoff_odds`, `precision_study`, `prediction_of_record`, `probable_pitcher_precedence`, `regrade_stale`, `running_game`, `savant_feeds`, `shadow_picks`, `shrinkage_and_coverage`, `situational_splits`, `slate_eval`, `snapshot_and_sb`, `spray_archive`, `spring_training`, `statcast_profile_cache`, `tracker_designation_join`, `tracker_grading_fixes`, `tracker_locked_holder`, `v3_signal_convergence`.
 
 ### NFL (TUDDY): the week file, the pick card, the game calls, grading
 
@@ -148,6 +148,7 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | `shadow-mlb.yml` | off | mlb | MLB lanes and the shadow log |
 | `today.yml` | off | mlb | the MLB day: board, lock, odds, slim files, tier picks |
 | `mlb-record-repair.yml` | manual | mlb | repair the MLB record (by hand) |
+| `mlb-retrosheet.yml` | manual | mlb | one season of baseball play by play from Retrosheet, to the history branch (by hand) |
 | `nfl-odds-probe.yml` | manual | nfl | probe the NFL odds providers, writes nothing (by hand) |
 | `nfl-regrade.yml` | manual | nfl | regrade an NFL week (by hand) |
 | `twitter-replies.yml` | manual | discord | the old X reply bot (by hand; schedule deleted 2026-10-20) |
