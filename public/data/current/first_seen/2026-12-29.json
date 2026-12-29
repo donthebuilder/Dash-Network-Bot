@@ -220,6 +220,36 @@
    "value": "Anthony Stolarz",
    "first_seen_utc": "2026-12-29T07:23:43Z",
    "mins_before_start": 1176
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893019",
+   "start_utc": "2026-12-30T00:00Z",
+   "team": "MTL",
+   "what": "goalie",
+   "value": "Jakub Dobes",
+   "first_seen_utc": "2026-12-29T20:06:41Z",
+   "mins_before_start": 233
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893022",
+   "start_utc": "2026-12-30T00:00Z",
+   "team": "NYR",
+   "what": "goalie",
+   "value": "Dylan Garand",
+   "first_seen_utc": "2026-12-29T20:06:41Z",
+   "mins_before_start": 233
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893023",
+   "start_utc": "2026-12-30T00:00Z",
+   "team": "PIT",
+   "what": "goalie",
+   "value": "Sergei Murashov",
+   "first_seen_utc": "2026-12-29T20:06:41Z",
+   "mins_before_start": 233
   }
  ]
 }
