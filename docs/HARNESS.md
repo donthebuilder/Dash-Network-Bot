@@ -118,7 +118,6 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | Workflow | State | Area | What it is for |
 | --- | --- | --- | --- |
 | `archive-accumulating.yml` | live | data | archives files the keep caps will drop |
-| `ev-scan.yml` | live | data | the EV log: snapshot, grade, report |
 | `first-seen.yml` | live | data | when a lineup, goalie or starter was first seen |
 | `injury-snapshot.yml` | live | picks | injury snapshots, lineups, the numerology log |
 | `nfl-fantasy-stats.yml` | live | fantasy | FRANCHISE box-score lines during and after games |
@@ -134,6 +133,7 @@ The state is read from each file: `live` has a schedule, `off` has its schedule 
 | `accountability.yml` | off | mlb | season memory and the weekly autopsy |
 | `archive-health.yml` | off | mlb | leak scan and the due study on the archive |
 | `boards.yml` | off | nhl_nba | cross-sport boards the site never read (off since 2026-11-23) |
+| `ev-scan.yml` | off | data | the EV log: snapshot, grade, report |
 | `hr-v3-shadow.yml` | off | mlb | the HR v3 shadow model: harvest, score, grade |
 | `live-markets.yml` | off | data | live edges and live prices from Kalshi (off: nothing reads them) |
 | `mlb-nightly-caches.yml` | off | mlb | pair history, companion, spray and context caches |
