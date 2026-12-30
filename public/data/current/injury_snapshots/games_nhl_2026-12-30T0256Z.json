@@ -1,0 +1,97 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401893030",
+  "start_utc": "2026-12-30T21:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NYI",
+    "probable_goalie": "Ilya Sorokin"
+   },
+   "away": {
+    "team": "WSH",
+    "probable_goalie": "Logan Thompson"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WSH -142",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893031",
+  "start_utc": "2026-12-31T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "FLA",
+    "probable_goalie": "Jacob Markstrom"
+   },
+   "away": {
+    "team": "BUF",
+    "probable_goalie": "Ukko-Pekka Luukkonen"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "FLA -170",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893032",
+  "start_utc": "2026-12-31T00:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "BOS",
+    "probable_goalie": "Michael DiPietro"
+   },
+   "away": {
+    "team": "EDM",
+    "probable_goalie": "Devon Levi"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "EDM -135",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893033",
+  "start_utc": "2026-12-31T02:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "VAN",
+    "probable_goalie": "Leevi Merilainen"
+   },
+   "away": {
+    "team": "SEA",
+    "probable_goalie": "Joey Daccord"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "VAN -108",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893034",
+  "start_utc": "2026-12-31T03:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "LA",
+    "probable_goalie": "Anton Forsberg"
+   },
+   "away": {
+    "team": "TOR",
+    "probable_goalie": "Sergei Bobrovsky"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "LA -180",
+  "total": 6.5
+ }
+]
