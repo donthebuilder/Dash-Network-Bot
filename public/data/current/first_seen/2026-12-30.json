@@ -1,0 +1,105 @@
+{
+ "day": "2026-12-30",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401893030",
+   "start_utc": "2026-12-30T21:00Z",
+   "team": "NYI",
+   "what": "goalie",
+   "value": "Ilya Sorokin",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 851
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893030",
+   "start_utc": "2026-12-30T21:00Z",
+   "team": "WSH",
+   "what": "goalie",
+   "value": "Logan Thompson",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 851
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893031",
+   "start_utc": "2026-12-31T00:00Z",
+   "team": "FLA",
+   "what": "goalie",
+   "value": "Jacob Markstrom",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 1031
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893031",
+   "start_utc": "2026-12-31T00:00Z",
+   "team": "BUF",
+   "what": "goalie",
+   "value": "Ukko-Pekka Luukkonen",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 1031
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893032",
+   "start_utc": "2026-12-31T00:30Z",
+   "team": "BOS",
+   "what": "goalie",
+   "value": "Michael DiPietro",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 1061
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893032",
+   "start_utc": "2026-12-31T00:30Z",
+   "team": "EDM",
+   "what": "goalie",
+   "value": "Devon Levi",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 1061
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893033",
+   "start_utc": "2026-12-31T02:30Z",
+   "team": "VAN",
+   "what": "goalie",
+   "value": "Leevi Merilainen",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 1181
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893033",
+   "start_utc": "2026-12-31T02:30Z",
+   "team": "SEA",
+   "what": "goalie",
+   "value": "Joey Daccord",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 1181
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893034",
+   "start_utc": "2026-12-31T03:00Z",
+   "team": "LA",
+   "what": "goalie",
+   "value": "Anton Forsberg",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 1211
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893034",
+   "start_utc": "2026-12-31T03:00Z",
+   "team": "TOR",
+   "what": "goalie",
+   "value": "Sergei Bobrovsky",
+   "first_seen_utc": "2026-12-30T06:49:14Z",
+   "mins_before_start": 1211
+  }
+ ]
+}
