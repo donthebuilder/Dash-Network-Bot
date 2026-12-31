@@ -100,6 +100,26 @@
    "value": "Sergei Bobrovsky",
    "first_seen_utc": "2026-12-30T06:49:14Z",
    "mins_before_start": 1211
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910222",
+   "start_utc": "2026-12-31T01:00Z",
+   "team": "CHI",
+   "what": "starters",
+   "value": "Confirmed:Isaac Okoro|Matas Buzelis|Nic Claxton|Norman Powell|Josh Giddey",
+   "first_seen_utc": "2026-12-31T01:07:05Z",
+   "mins_before_start": -7
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910222",
+   "start_utc": "2026-12-31T01:00Z",
+   "team": "BOS",
+   "what": "starters",
+   "value": "Confirmed:Paul George|Jayson Tatum|Neemias Queta|Derrick White|Jordan Walsh",
+   "first_seen_utc": "2026-12-31T01:07:05Z",
+   "mins_before_start": -7
   }
  ]
 }
