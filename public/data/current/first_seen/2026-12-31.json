@@ -160,6 +160,86 @@
    "value": "Joonas Korpisalo",
    "first_seen_utc": "2026-12-31T06:49:10Z",
    "mins_before_start": 1151
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893039",
+   "start_utc": "2026-12-31T20:00Z",
+   "team": "STL",
+   "what": "goalie",
+   "value": "Jordan Binnington",
+   "first_seen_utc": "2026-12-31T19:57:53Z",
+   "mins_before_start": 2
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893041",
+   "start_utc": "2027-01-01T02:00Z",
+   "team": "DAL",
+   "what": "goalie",
+   "value": "Casey DeSmith",
+   "first_seen_utc": "2026-12-31T19:57:53Z",
+   "mins_before_start": 362
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910227",
+   "start_utc": "2026-12-31T20:00Z",
+   "team": "ATL",
+   "what": "starters",
+   "value": "Confirmed:Onyeka Okongwu|Nickeil Alexander-Walker|Luguentz Dort|Dyson Daniels|Kingston Flemings",
+   "first_seen_utc": "2026-12-31T19:57:53Z",
+   "mins_before_start": 2
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910227",
+   "start_utc": "2026-12-31T20:00Z",
+   "team": "MIL",
+   "what": "starters",
+   "value": "Confirmed:Pete Nance|Kel'el Ware|Tyler Herro|AJ Green|Brayden Burries",
+   "first_seen_utc": "2026-12-31T19:57:53Z",
+   "mins_before_start": 2
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910228",
+   "start_utc": "2026-12-31T20:00Z",
+   "team": "CLE",
+   "what": "starters",
+   "value": "Confirmed:Jarrett Allen|Evan Mobley|James Harden|Donovan Mitchell|Sam Merrill",
+   "first_seen_utc": "2026-12-31T19:57:53Z",
+   "mins_before_start": 2
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910228",
+   "start_utc": "2026-12-31T20:00Z",
+   "team": "LAC",
+   "what": "starters",
+   "value": "Confirmed:Aaron Gordon|Brandon Ingram|Brook Lopez|Darius Garland|Kobe Sanders",
+   "first_seen_utc": "2026-12-31T19:57:53Z",
+   "mins_before_start": 2
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910229",
+   "start_utc": "2026-12-31T20:00Z",
+   "team": "IND",
+   "what": "starters",
+   "value": "Confirmed:Pascal Siakam|Ivica Zubac|Kelly Oubre Jr.|Andrew Nembhard|Aaron Nesmith",
+   "first_seen_utc": "2026-12-31T19:57:53Z",
+   "mins_before_start": 2
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910229",
+   "start_utc": "2026-12-31T20:00Z",
+   "team": "ORL",
+   "what": "starters",
+   "value": "Confirmed:Tristan da Silva|Nikola Vucevic|Wendell Carter Jr.|Desmond Bane|Jalen Suggs",
+   "first_seen_utc": "2026-12-31T19:57:53Z",
+   "mins_before_start": 2
   }
  ]
 }
