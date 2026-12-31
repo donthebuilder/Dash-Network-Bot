@@ -1,0 +1,173 @@
+[
+ {
+  "sport": "nba",
+  "game_id": "401910226",
+  "start_utc": "2026-12-31T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CHA",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "SA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "SA -8.5",
+  "total": 208.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910227",
+  "start_utc": "2026-12-31T20:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "ATL",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "MIL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "ATL -9.5",
+  "total": 228.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910228",
+  "start_utc": "2026-12-31T20:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CLE",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "LAC",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CLE -11.5",
+  "total": 229.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910229",
+  "start_utc": "2026-12-31T20:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "IND",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "ORL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "IND -2.5",
+  "total": 217.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910230",
+  "start_utc": "2026-12-31T21:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MIN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "DEN",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DEN -1.5",
+  "total": 229.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910231",
+  "start_utc": "2026-12-31T23:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SAC",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BKN",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BKN -4.5",
+  "total": 225.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910232",
+  "start_utc": "2027-01-01T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "NO",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "LAL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "LAL -12.5",
+  "total": 226.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910233",
+  "start_utc": "2027-01-01T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "OKC",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "MIA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "OKC -2.5",
+  "total": 229.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910234",
+  "start_utc": "2027-01-01T02:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "PHX",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "NY",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ }
+]

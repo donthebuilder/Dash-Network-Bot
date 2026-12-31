@@ -1,0 +1,21 @@
+[
+ {
+  "sport": "nfl",
+  "game_id": "401873156",
+  "start_utc": "2027-01-01T01:15Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CIN",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BAL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CIN -11.5",
+  "total": 51.5
+ }
+]
