@@ -100,6 +100,16 @@
    "value": "Jesper Wallstedt",
    "first_seen_utc": "2027-01-01T07:14:05Z",
    "mins_before_start": 946
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893043",
+   "start_utc": "2027-01-01T20:00Z",
+   "team": "CHI",
+   "what": "goalie",
+   "value": "Drew Commesso",
+   "first_seen_utc": "2027-01-01T19:58:52Z",
+   "mins_before_start": 1
   }
  ]
 }
