@@ -13,8 +13,9 @@ CHANCE OF PLAYING
           whether the player took a snap that week (QB/RB/WR/TE):
               Questionable 64%   Doubtful 0.5%   Out 0%   listed, no designation 92%
           Doubtful is Out. Questionable is two in three.
-  others  PRIORS, not measurements -- NBA/NHL/MLB feeds only say "Day-To-Day" or
-          "Out", and no history of their reports exists to measure against. Each
+  NHL     Day-To-Day MEASURED (2026-12-29): the last saved report before the game, Oct 25 to
+          Dec 28, joined to the box scores: he played 37% (92 of 248). "Out" stays 0.
+  others  PRIORS, not measurements -- NBA/MLB feeds only say "Day-To-Day" or "Out". Each
           nightly snapshot is saved (bbe-history branch, public/data/current/injury_snapshots/) so these can be
           measured after a few weeks. Until then the comment text sets the number:
           "game-time decision" / "questionable" / "probable" / "doubtful".
@@ -42,6 +43,7 @@ URL = "https://site.api.espn.com/apis/site/v2/sports/{}/injuries"
 NFL_P = {"out": 0.0, "doubtful": 0.005, "questionable": 0.64, "active": 0.92, "probable": 0.92}
 OTHER_P = {"out": 0.0, "injured reserve": 0.0, "suspension": 0.0, "60-day-il": 0.0, "15-day-il": 0.0,
            "10-day-il": 0.0, "7-day-il": 0.0, "day-to-day": 0.70, "active": 0.92}
+NHL_DAY_TO_DAY = 0.37     # measured: 92 of 248 (the note above); every day-to-day man, whatever his note says short of out / doubtful / probable
 OUT = 0.0
 
 
@@ -62,6 +64,10 @@ def chance(sport: str, status: str, comment: str = "", name: str = "") -> (float
     if sport == "nfl" and st in NFL_P:
         return NFL_P[st], "measured (NFL 2022-25)"
     p = OTHER_P.get(st, 0.70)
+    src = "prior (not yet measured)"
+    hockey_dtd = sport == "nhl" and st == "day-to-day"
+    if hockey_dtd:
+        p, src = NHL_DAY_TO_DAY, "measured (NHL 2026-27)"
     txt = (comment or "").lower()[:160]
     # The note has to be ABOUT him: it starts with his name ("Thiero (knee) is out ...").
     # Notes that mention a teammate's injury must not move his number.
@@ -69,14 +75,15 @@ def chance(sport: str, status: str, comment: str = "", name: str = "") -> (float
     about_him = bool(parts) and any(txt.startswith(t) for t in parts)
     if st in ("day-to-day",) and about_him:
         if OUT_WORDS.search(txt):
-            p = 0.0
+            p, src = 0.0, "prior (not yet measured)"
         elif "doubtful" in txt:
-            p = 0.10
+            p, src = 0.10, "prior (not yet measured)"
         elif GTD_WORDS.search(txt):
-            p = 0.50
+            if not hockey_dtd:          # hockey's note mostly repeats "day-to-day": the measured number already holds these men
+                p = 0.50
         elif YES_WORDS.search(txt):
-            p = 0.90
-    return p, "prior (not yet measured)"
+            p, src = 0.90, "prior (not yet measured)"
+    return p, src
 
 
 def fetch(sport: str) -> List[Dict[str, Any]]:

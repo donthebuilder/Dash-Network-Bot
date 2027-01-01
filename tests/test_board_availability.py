@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "bots"))
 import availability as av  # noqa: E402
-from injury_status import key  # noqa: E402
+from injury_status import chance, key  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 FUTURE, PAST = "2099-01-01T23:00:00Z", "2020-01-01T23:00:00Z"
@@ -32,6 +32,17 @@ def test_day_to_day_pregame_only_and_a_posted_lineup_keeps_him():
     assert not av.report_block("Test Man", "AAA", r, lineup_in=True)
     assert not av.report_block("Test Man", "AAA", r, started=True)
     assert av.report_block("Test Man", "AAA", [inj("Test Man", "Out")], lineup_in=True)       # never an OUT man
+
+
+def test_hockey_day_to_day_is_the_measured_number_and_nobody_else_moved():
+    assert chance("nhl", "Day-To-Day", "day-to-day", "Test Man") == (0.37, "measured (NHL 2026-27)")
+    assert chance("nhl", "Day-To-Day", "Man (knee) is day-to-day.", "Test Man")[0] == 0.37
+    assert chance("nhl", "Day-To-Day", "Man (knee) is out for Friday.", "Test Man")[0] == 0.0
+    assert chance("nhl", "Day-To-Day", "Man (knee) is probable for Friday.", "Test Man")[0] == 0.90
+    assert chance("nhl", "Out")[0] == 0.0
+    assert chance("nba", "Day-To-Day", "", "Test Man")[0] == 0.70
+    assert chance("nba", "Day-To-Day", "Man (knee) is questionable for Friday.", "Test Man")[0] == 0.50
+    assert chance("mlb", "Day-To-Day")[0] == 0.70
 
 
 def test_no_report_and_no_match_remove_nobody():
