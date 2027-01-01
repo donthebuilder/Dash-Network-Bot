@@ -1,0 +1,116 @@
+[
+ {
+  "sport": "nba",
+  "game_id": "401910235",
+  "start_utc": "2027-01-01T22:00Z",
+  "status": "End of Period",
+  "sides": {
+   "home": {
+    "team": "WSH",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "SA",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": null,
+  "total": null
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910236",
+  "start_utc": "2027-01-02T00:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "DET",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "ORL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DET -6.5",
+  "total": 213.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910237",
+  "start_utc": "2027-01-02T00:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "TOR",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "LAC",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TOR -9.5",
+  "total": 218.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910238",
+  "start_utc": "2027-01-02T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MIL",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "PHI",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "PHI -11.5",
+  "total": 229.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910239",
+  "start_utc": "2027-01-02T01:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "HOU",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "DAL",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "HOU -13.5",
+  "total": 219.5
+ },
+ {
+  "sport": "nba",
+  "game_id": "401910240",
+  "start_utc": "2027-01-02T02:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "UTAH",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "BOS",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "BOS -8.5",
+  "total": 224.5
+ }
+]
