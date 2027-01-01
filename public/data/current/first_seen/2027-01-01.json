@@ -1,0 +1,105 @@
+{
+ "day": "2027-01-01",
+ "events": [
+  {
+   "sport": "nhl",
+   "game_id": "401893042",
+   "start_utc": "2027-01-01T19:00Z",
+   "team": "NSH",
+   "what": "goalie",
+   "value": "Juuse Saros",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 706
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893042",
+   "start_utc": "2027-01-01T19:00Z",
+   "team": "FLA",
+   "what": "goalie",
+   "value": "Jacob Markstrom",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 706
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893043",
+   "start_utc": "2027-01-01T20:00Z",
+   "team": "CHI",
+   "what": "goalie",
+   "value": "Spencer Knight",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 766
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893043",
+   "start_utc": "2027-01-01T20:00Z",
+   "team": "BOS",
+   "what": "goalie",
+   "value": "Jeremy Swayman",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 766
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893044",
+   "start_utc": "2027-01-01T21:00Z",
+   "team": "ANA",
+   "what": "goalie",
+   "value": "Laurent Brossoit",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 826
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893044",
+   "start_utc": "2027-01-01T21:00Z",
+   "team": "NJ",
+   "what": "goalie",
+   "value": "Connor Hellebuyck",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 826
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893045",
+   "start_utc": "2027-01-01T21:00Z",
+   "team": "SJ",
+   "what": "goalie",
+   "value": "Alex Nedeljkovic",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 826
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893045",
+   "start_utc": "2027-01-01T21:00Z",
+   "team": "PHI",
+   "what": "goalie",
+   "value": "Joseph Woll",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 826
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893046",
+   "start_utc": "2027-01-01T23:00Z",
+   "team": "PIT",
+   "what": "goalie",
+   "value": "Sergei Murashov",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 946
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893046",
+   "start_utc": "2027-01-01T23:00Z",
+   "team": "MIN",
+   "what": "goalie",
+   "value": "Jesper Wallstedt",
+   "first_seen_utc": "2027-01-01T07:14:05Z",
+   "mins_before_start": 946
+  }
+ ]
+}
