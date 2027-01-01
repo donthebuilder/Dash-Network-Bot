@@ -1,0 +1,120 @@
+{
+ "season": 2026,
+ "credit": "The information used here was obtained free of charge from and is copyrighted by Retrosheet.  Interested parties may contact Retrosheet at \"www.retrosheet.org\".",
+ "tables": {
+  "games": {
+   "rows": 2469,
+   "columns": [
+    "game_id",
+    "game_pk",
+    "game_type",
+    "date",
+    "game_number",
+    "away",
+    "home",
+    "away_score",
+    "home_score",
+    "park_id",
+    "park",
+    "city",
+    "start_time",
+    "day_night",
+    "temp_f",
+    "wind_dir",
+    "wind_mph",
+    "sky",
+    "precip",
+    "field_cond",
+    "ump_home",
+    "ump_1b",
+    "ump_2b",
+    "ump_3b",
+    "ump_lf",
+    "ump_rf",
+    "attendance",
+    "minutes",
+    "win_pitcher",
+    "loss_pitcher",
+    "save_pitcher"
+   ]
+  },
+  "plate_appearances": {
+   "rows": 186777,
+   "columns": [
+    "game_id",
+    "game_type",
+    "pa",
+    "inning",
+    "half",
+    "bat_team",
+    "fld_team",
+    "batter",
+    "bat_hand",
+    "bat_order",
+    "pitcher",
+    "pit_hand",
+    "outs",
+    "on1",
+    "on2",
+    "on3",
+    "bat_score",
+    "fld_score",
+    "balls",
+    "strikes",
+    "pitches",
+    "event",
+    "result",
+    "ball_type",
+    "location",
+    "runs",
+    "rbi",
+    "outs_made"
+   ]
+  },
+  "running_plays": {
+   "rows": 6353,
+   "columns": [
+    "game_id",
+    "game_type",
+    "before_pa",
+    "inning",
+    "half",
+    "bat_team",
+    "fld_team",
+    "batter",
+    "pitcher",
+    "outs",
+    "on1",
+    "on2",
+    "on3",
+    "event",
+    "runs",
+    "outs_made"
+   ]
+  },
+  "lineups": {
+   "rows": 49380,
+   "columns": [
+    "game_id",
+    "game_type",
+    "team",
+    "home",
+    "bat_order",
+    "player",
+    "position"
+   ]
+  },
+  "people": {
+   "rows": 1563,
+   "columns": [
+    "retro_id",
+    "kind",
+    "name",
+    "bats",
+    "throws",
+    "birth_date",
+    "mlb_id"
+   ]
+  }
+ }
+}
