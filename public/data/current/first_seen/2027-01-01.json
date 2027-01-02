@@ -110,6 +110,46 @@
    "value": "Drew Commesso",
    "first_seen_utc": "2027-01-01T19:58:52Z",
    "mins_before_start": 1
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910238",
+   "start_utc": "2027-01-02T01:00Z",
+   "team": "MIL",
+   "what": "starters",
+   "value": "Confirmed:Nate Ament|Kel'el Ware|Tyler Herro|AJ Green|Brayden Burries",
+   "first_seen_utc": "2027-01-02T01:15:23Z",
+   "mins_before_start": -15
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910238",
+   "start_utc": "2027-01-02T01:00Z",
+   "team": "PHI",
+   "what": "starters",
+   "value": "Confirmed:LeBron James|Dean Wade|Joel Embiid|Jaylen Brown|Tyrese Maxey",
+   "first_seen_utc": "2027-01-02T01:15:23Z",
+   "mins_before_start": -15
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910239",
+   "start_utc": "2027-01-02T01:30Z",
+   "team": "HOU",
+   "what": "starters",
+   "value": "Confirmed:Kevin Durant|Jabari Smith Jr.|Alperen Sengun|Fred VanVleet|Amen Thompson",
+   "first_seen_utc": "2027-01-02T01:15:23Z",
+   "mins_before_start": 15
+  },
+  {
+   "sport": "nba",
+   "game_id": "401910239",
+   "start_utc": "2027-01-02T01:30Z",
+   "team": "DAL",
+   "what": "starters",
+   "value": "Confirmed:Naji Marshall|Morez Johnson Jr.|Zaccharie Risacher|Moussa Cisse|Walter Clayton Jr.",
+   "first_seen_utc": "2027-01-02T01:15:23Z",
+   "mins_before_start": 15
   }
  ]
 }
