@@ -41,7 +41,8 @@ WINDOWS = {"l5": 5, "l10": 10, "l20": 20}
 #   g_patd  passing TDs (the site's "career passing TDs" milestone and its hit rate)
 # ADDITIVE (2026-11-03, Donovan: yes to targets in the log): targets drive the two strongest TUDDY card flags (targets up 20% over
 # the last 3: +15% TDs; down 20%: -17%; 2024-25 nflverse, the site's lib/nfl/playerFlags.js).
-LOG_ONLY = {"g_patd": "passing_tds", "g_tgt": "targets"}
+#   g_int  interceptions thrown (2027-01-01, the site's research tabs), same rule: on the row, never a market
+LOG_ONLY = {"g_patd": "passing_tds", "g_tgt": "targets", "g_int": "passing_interceptions"}
 # ADDITIVE (2026-12-20, Donovan: red-zone targets a game, game by game, in TUDDY's splits and game log): red-zone targets
 # (a target at or inside the opponent's 20) and red-zone carries, per player-week, from the play-by-play
 # (nfl_features.usage). Not in the weekly stats file, so they join in _shape; a season whose play-by-play cannot be read
