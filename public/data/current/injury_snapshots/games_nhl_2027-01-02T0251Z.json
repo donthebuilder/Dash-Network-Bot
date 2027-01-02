@@ -1,0 +1,268 @@
+[
+ {
+  "sport": "nhl",
+  "game_id": "401893048",
+  "start_utc": "2027-01-02T18:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "FLA",
+    "probable_goalie": "Jacob Markstrom"
+   },
+   "away": {
+    "team": "MTL",
+    "probable_goalie": "Jacob Fowler"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "FLA -135",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893047",
+  "start_utc": "2027-01-02T20:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "DET",
+    "probable_goalie": "Michal Postava"
+   },
+   "away": {
+    "team": "EDM",
+    "probable_goalie": "Devon Levi"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "EDM -142",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893049",
+  "start_utc": "2027-01-03T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "TB",
+    "probable_goalie": "Andrei Vasilevskiy"
+   },
+   "away": {
+    "team": "BUF",
+    "probable_goalie": "Ukko-Pekka Luukkonen"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TB -125",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893050",
+  "start_utc": "2027-01-03T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "WSH",
+    "probable_goalie": "Logan Thompson"
+   },
+   "away": {
+    "team": "OTT",
+    "probable_goalie": "Linus Ullmark"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WSH -135",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893051",
+  "start_utc": "2027-01-03T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CAR",
+    "probable_goalie": "Pyotr Kochetkov"
+   },
+   "away": {
+    "team": "NSH",
+    "probable_goalie": "Juuse Saros"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CAR -360",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893052",
+  "start_utc": "2027-01-03T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "CBJ",
+    "probable_goalie": "Jet Greaves"
+   },
+   "away": {
+    "team": "BOS",
+    "probable_goalie": "Michael DiPietro"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "CBJ -142",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893053",
+  "start_utc": "2027-01-03T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "MIN",
+    "probable_goalie": "Filip Gustavsson"
+   },
+   "away": {
+    "team": "STL",
+    "probable_goalie": "Jordan Binnington"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "MIN -155",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893054",
+  "start_utc": "2027-01-03T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "WPG",
+    "probable_goalie": "Stuart Skinner"
+   },
+   "away": {
+    "team": "CGY",
+    "probable_goalie": "Dustin Wolf"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "WPG -175",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893055",
+  "start_utc": "2027-01-03T00:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SJ",
+    "probable_goalie": "Yaroslav Askarov"
+   },
+   "away": {
+    "team": "TOR",
+    "probable_goalie": "Anthony Stolarz"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "TOR -148",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893056",
+  "start_utc": "2027-01-03T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "DAL",
+    "probable_goalie": "Jake Oettinger"
+   },
+   "away": {
+    "team": "CHI",
+    "probable_goalie": "Spencer Knight"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "DAL -310",
+  "total": 5.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893057",
+  "start_utc": "2027-01-03T02:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "LA",
+    "probable_goalie": "Anton Forsberg"
+   },
+   "away": {
+    "team": "NJ",
+    "probable_goalie": "Jake Allen"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "LA -110",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893058",
+  "start_utc": "2027-01-03T03:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "UTA",
+    "probable_goalie": "Karel Vejmelka"
+   },
+   "away": {
+    "team": "VAN",
+    "probable_goalie": "Leevi Merilainen"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "UTAH -325",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893059",
+  "start_utc": "2027-01-03T03:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "VGK",
+    "probable_goalie": "Carter Hart"
+   },
+   "away": {
+    "team": "COL",
+    "probable_goalie": "Scott Wedgewood"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "COL -135",
+  "total": 6.5
+ },
+ {
+  "sport": "nhl",
+  "game_id": "401893060",
+  "start_utc": "2027-01-03T03:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "SEA",
+    "probable_goalie": "Philipp Grubauer"
+   },
+   "away": {
+    "team": "NYI",
+    "probable_goalie": "Ilya Sorokin"
+   }
+  },
+  "lineup_posted": false,
+  "spread": "NYI -130",
+  "total": 6.5
+ }
+]

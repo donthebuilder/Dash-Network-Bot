@@ -1,0 +1,40 @@
+[
+ {
+  "sport": "nfl",
+  "game_id": "401873160",
+  "start_utc": "2027-01-02T21:30Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "JAX",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "WSH",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "JAX -6.5",
+  "total": 43.5
+ },
+ {
+  "sport": "nfl",
+  "game_id": "401873158",
+  "start_utc": "2027-01-03T01:00Z",
+  "status": "Scheduled",
+  "sides": {
+   "home": {
+    "team": "LAC",
+    "probable_goalie": null
+   },
+   "away": {
+    "team": "KC",
+    "probable_goalie": null
+   }
+  },
+  "lineup_posted": false,
+  "spread": "KC -7",
+  "total": 43.5
+ }
+]
