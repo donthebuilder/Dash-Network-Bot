@@ -239,6 +239,7 @@ PUBLISH_FILES=(
 for _t in ARI ATL BAL BUF CAR CHI CIN CLE DAL DEN DET GB HOU IND JAX KC \
           LA LAC LV MIA MIN NE NO NYG NYJ PHI PIT SEA SF TB TEN WAS; do
   PUBLISH_FILES+=("nfl_field_${_t}.json")
+  PUBLISH_FILES+=("nfl_quarters_${_t}.json")   # quarter and half splits, one a club (bots/nfl/nfl_quarters.py)
 done
 
 # Nightly graded files, kept so the backtest has more than one day to look at.

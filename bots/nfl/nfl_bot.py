@@ -1871,6 +1871,18 @@ def main() -> int:
         except Exception as exc:
             print(f"club touchdowns unavailable ({type(exc).__name__}: {exc})")
 
+    # QUARTER AND HALF SPLITS (nfl_quarters.py, 2027-01-02): one file a club from the play-by-play, for the chips on the player page. This week's
+    # build only; a game whose quarters do not add up to the box is left out; a failure costs the slate nothing and the published files stay.
+    if not a.prefix.endswith("next_"):
+        try:
+            import nfl_quarters
+            _season = int(payload.get("season") or a.season)
+            _n = nfl_quarters.write(sorted({stat_season - 1, stat_season, _season}),
+                                    {p["player_id"]: p["team"] for p in payload["players"] if p.get("team")}, out, a.prefix)
+            print(f"  wrote {_n} {a.prefix}quarters_<TEAM>.json files")
+        except Exception as exc:
+            print(f"quarter splits unavailable ({type(exc).__name__}: {exc})")
+
     # SIGNAL FLAGS (B10(b)/(e), 2026-09-16). NFL has had zero flags like
     # MLB's SignalAudit.js grades (weak_spot_flag, hrw_score, ...) -- these
     # are the first two, chosen because both are honest with data this run
