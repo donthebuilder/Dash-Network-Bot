@@ -280,6 +280,46 @@
    "value": "Ilya Sorokin",
    "first_seen_utc": "2027-01-02T06:45:17Z",
    "mins_before_start": 1215
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893049",
+   "start_utc": "2027-01-03T00:00Z",
+   "team": "BUF",
+   "what": "goalie",
+   "value": "Alex Lyon",
+   "first_seen_utc": "2027-01-02T18:31:46Z",
+   "mins_before_start": 328
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893053",
+   "start_utc": "2027-01-03T00:00Z",
+   "team": "STL",
+   "what": "goalie",
+   "value": "Joel Hofer",
+   "first_seen_utc": "2027-01-02T18:31:46Z",
+   "mins_before_start": 328
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893054",
+   "start_utc": "2027-01-03T00:00Z",
+   "team": "WPG",
+   "what": "goalie",
+   "value": "Nico Daws",
+   "first_seen_utc": "2027-01-02T18:31:46Z",
+   "mins_before_start": 328
+  },
+  {
+   "sport": "nhl",
+   "game_id": "401893056",
+   "start_utc": "2027-01-03T01:00Z",
+   "team": "DAL",
+   "what": "goalie",
+   "value": "Casey DeSmith",
+   "first_seen_utc": "2027-01-02T18:31:46Z",
+   "mins_before_start": 388
   }
  ]
 }
