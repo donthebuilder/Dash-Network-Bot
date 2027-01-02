@@ -22,7 +22,8 @@ import nfl_team_td_games as T  # noqa: E402
 import sealed_data as sealed  # noqa: E402
 
 # nfl_logs.json as main wrote it on this fixture BEFORE the club file existed (commit 02e4ed34a, the same block of nfl_bot.py).
-LOGS_SHA256 = "2f757f58f83b2ea2f3c74930962530138a4719732f1011a8712e55e5630a493f"
+# 2027-01-01: re-pinned for the one added log field, g_int. With it taken out again the file hashes to the old pin (2f757f58...), so nothing else moved.
+LOGS_SHA256 = "d97df8b5669058376a99157d5b46ae430951780473ea3f1295b9cc4362b20c69"
 
 COLS = ["player_id", "player_display_name", "position", "team", "opponent_team", "week", "season_type", "rushing_tds", "receiving_tds",
         "passing_tds", "special_teams_tds", "def_tds", "fumble_recovery_tds", "rushing_yards", "receiving_yards", "receptions", "carries",
